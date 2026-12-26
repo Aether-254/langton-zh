@@ -1,0 +1,84 @@
+name: Sync and deploy
+
+# Every half hour: take over new data from nasqret/langton, check everything, put langton.abnt.it up to date.
+# Every push to main: check and deploy.
+# Only data and pictures come from upstream, no code. See tools/sync_upstream.py.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Take over new data
+        id: sync
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 -B tools/sync_upstream.py
+
+      - name: Check every start, with both programs
+        if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'true'
+        run: |
+          python3 -B tests/test_ant.py
+          python3 -B tests/test_fold.py
+          python3 -B tests/test_firsts.py
+          python3 -B tests/test_lists.py
+          python3 -B tests/test_i18n.py
+          python3 -B tests/test_sync.py
+          python3 -B tools/i18n.py check --strict
+          node tests/agree.mjs
+          node tests/firsts.mjs
+          node tests/climb.mjs
+          node tests/i18n.mjs
+
+      - name: Build
+        if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'true'
+        run: |
+          python3 -B tools/build.py --out build/public
+          if grep -rl --include=index.html '{{' build/public; then echo "::error::A page has an empty place"; exit 1; fi
+
+      - name: Push the new data
+        if: steps.sync.outputs.changed == 'true'
+        run: git push origin HEAD:main
+
+      - name: Deploy to Cloudflare
+        if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::The secret CLOUDFLARE_API_TOKEN is missing, nothing was deployed"; exit 1; fi
+          npx --yes wrangler@4.125.0 deploy
+
+      # A red run sends a mail. The data are already live at this point.
+      - name: Say if something is left to merge by hand
+        if: steps.sync.outputs.by_hand == 'true'
+        run: |
+          echo "::error::The data are live, but upstream also changed its page or programs. See the summary of this run."
+          exit 1
