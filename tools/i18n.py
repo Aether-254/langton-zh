@@ -242,7 +242,7 @@ class Translator:
                 out.append(b)
                 continue
             item = copy.deepcopy(b)
-            for field in ("story", "licence", "more", "where"):
+            for field in ("story", "licence", "more", "where", "tools", "tools_note"):
                 if patch.get(field):
                     item[field] = patch[field]
             if isinstance(patch.get("proofs"), list):

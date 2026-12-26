@@ -201,7 +201,10 @@ def detail(b, shown, tr=None, asset_prefix=""):
     for p in b["proofs"]:
         told = ' class="told"' if p["kind"] == "lean-reported" else ""
         proofs.append(f"<li{told}>{link(p['url'], p['label'])}</li>")
-    made = [tr.t("details.made_with", tools=b["tools"]) if b["tools"] else tr.t("details.tools_unknown")]
+    if b.get("tools_note"):
+        made = [b["tools_note"]]
+    else:
+        made = [tr.t("details.made_with", tools=b["tools"]) if b["tools"] else tr.t("details.tools_unknown")]
     if b["licence"]:
         lic = b["licence"]
         made.append(lic if lic.endswith((".", "。")) else tr.t("details.licence_prefix", licence=lic))
