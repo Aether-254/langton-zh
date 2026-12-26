@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "langton-zh",
+  "compatibility_date": "2026-12-26",
+  "assets": {
+    "directory": "./build/public"
+  },
+  "routes": [
+    {
+      "pattern": "langton.abnt.it",
+      "custom_domain": true
+    }
+  ]
+}
