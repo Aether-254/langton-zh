@@ -79,6 +79,9 @@
   {"black": [[-149, -130], [-151, -141], [-178, -119], [-43, -182], [-43, -154], [-44, 27], [-92, 12]], "steps": 2086897, "by": "aussiemini", "when": "2026-12-26", "source": "https://github.com/Aussiemini/langton-spirals/tree/6b2c63d7d73a8753c3582a6adafdb813e6f85969/Nine3M"},
   {"black": [[-149, -130], [-151, -141], [-178, -119], [-153, -188], [41, -47], [-63, 10], [-30, 62], [19, -180]], "steps": 2601745, "by": "aussiemini", "when": "2026-12-26", "source": "https://github.com/Aussiemini/langton-spirals/tree/6b2c63d7d73a8753c3582a6adafdb813e6f85969/Nine3M"},
   {"black": [[-149, -130], [-151, -141], [-178, -119], [-58, -177], [98, -38], [-49, 110], [-101, 23], [72, -23], [91, 6]], "steps": 3031125, "by": "aussiemini", "when": "2026-12-26", "source": "https://github.com/Aussiemini/langton-spirals/tree/6b2c63d7d73a8753c3582a6adafdb813e6f85969/Nine3M"},
-  {"black": [[4, 11], [11, 16], [-11, 5], [1, -11]], "steps": 443580, "by": "naskrecki", "when": "2026-12-26", "source": "https://github.com/nasqret/langton/blob/main/data/busy.json"}
+  {"black": [[4, 11], [11, 16], [-11, 5], [1, -11]], "steps": 443580, "by": "naskrecki", "when": "2026-12-26", "source": "https://github.com/nasqret/langton/blob/main/data/busy.json"},
+  {"black": [[-149, -130], [-151, -141], [-178, -119], [-56, -148], [31, -77], [-115, -26]], "steps": 1689192, "by": "aussiemini", "when": "2026-12-26", "source": "https://github.com/Aussiemini/langton-spirals/tree/c64972c16c98f172c682327ff09d8f395bcce929/Eight-Hunt"},
+  {"black": [[-149, -130], [-151, -141], [-178, -119], [-38, -197], [-4, -108], [85, -98], [-59, 86]], "steps": 2202920, "by": "aussiemini", "when": "2026-12-26", "source": "https://github.com/Aussiemini/langton-spirals/tree/c64972c16c98f172c682327ff09d8f395bcce929/Eight-Hunt"},
+  {"black": [[-149, -130], [-151, -141], [-178, -119], [-59, -158], [-118, -198], [-37, 24], [-25, 43], [-12, 79]], "steps": 2622403, "by": "aussiemini", "when": "2026-12-26", "source": "https://github.com/Aussiemini/langton-spirals/tree/c64972c16c98f172c682327ff09d8f395bcce929/Eight-Hunt"}
  ]
 }
