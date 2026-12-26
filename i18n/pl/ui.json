@@ -263,6 +263,9 @@
   "ten": {
     "intro": "Pierwsze dwa znalazł offroad-ant. Pozostałych siedemnaście znalazł Henrique Balieiro, z czego czternaście jeszcze przed publikacją tamtych dwóch. Wszystkie dziewiętnaście zaczyna się od tych samych trzech pól, które napotyka mrówka, i przechodzi w kilka rodzajów spiral. Dla każdego udowodniliśmy, że autostrada nigdy nie powstaje. Kliknij miniaturę, aby obejrzeć."
   },
+  "eleven": {
+    "intro": "Wszystkie znalazł offroad-ant. Pierwsze jedenaście ma osiem pól wspólnych z pierwszymi dwoma stanami z 10 polami. Ostatnie cztery zaczynają się inaczej, a trzy z nich przechodzą w spirale, które zostawiają po sobie mniej czarnych pól. Dla każdego udowodniliśmy, że autostrada nigdy nie powstaje. Kliknij miniaturę, aby obejrzeć."
+  },
   "twelve": {
     "title": "Wszystkie opublikowane stany z {count} polami: {total}",
     "intro": "Peiyuan Cai znalazł pierwszy. Pozostałe 52 (offroad-ant) dzielą z nim pierwsze sześć pól i przechodzą w kilka rodzajów spiral. Dla każdego udowodniliśmy, że autostrada nigdy nie powstaje. Kliknij miniaturę, aby obejrzeć.",

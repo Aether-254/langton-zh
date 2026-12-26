@@ -117,13 +117,14 @@
       ]
     },
     "11": {
-      "story": "Jeden z jedenastu stanów początkowych z 11 polami, opublikowanych razem z dwoma 10-polowymi. Wszystkie dzielą z nimi osiem pól i dobierają trzy inne. Offroad-ant udowodnił trzy z nich w Lean, a pozostałe osiem uruchomił na 30 milionów kroków. My udowodniliśmy wszystkie jedenaście.",
+      "story": "Jeden z piętnastu stanów początkowych z 11 polami. Jedenaście ukazało się razem z dwoma 10-polowymi i ma z nimi osiem wspólnych pól. Pozostałe cztery pojawiły się tej samej nocy i zaczynają się inaczej. Offroad-ant udowodnił wszystkie piętnaście w Lean, a my również je udowodniliśmy.",
       "licence": "MIT",
-      "more": "11 stanów",
+      "more": "15 stanów",
       "proofs": [
         "Dowód autora w Lean 4"
       ],
       "links": [
+        "Wszystkie piętnaście, z dowodami",
         "Jak go znaleziono i czego próbowano dla 9 pól",
         "Repozytorium"
       ]
@@ -132,14 +133,16 @@
       "story": "Znaleziony w wyszukiwaniu komputerowym prowadzonym z Claude Code.",
       "where": "tej stronie",
       "licence": "Licencja BSD Zero Clause (0BSD)",
-      "proofs": [],
+      "proofs": [
+        "Dowód w Lean 4, autor: Henrique Balieiro"
+      ],
       "links": [
         "Plik z danymi"
       ]
     },
     "10c": {
       "story": "Pierwszy z siedemnastu stanów początkowych z 10 polami. Henrique Balieiro znalazł czternaście z nich wcześnie 25 grudnia, zanim ukazały się pierwsze dwa od offroad-ant, a wieczorem tego dnia opublikował szesnaście. Wszystkie dziewiętnaście zaczyna się od tych samych trzech pól, które napotyka mrówka: (2, 0), (3, 3) i (−2, 1). Udowodniliśmy wszystkie siedemnaście.",
-      "licence": "Nie podano licencji. Zamieszczono tutaj na prośbę autora.",
+      "licence": "MIT",
       "more": "17 stanów",
       "proofs": [
         "Dowód autora w Lean 4"
@@ -151,7 +154,7 @@
     },
     "10d": {
       "story": "Ostatni z siedemnastu stanów i jedyny z własnym rodzajem spirali. Z każdym podwójnym okrążeniem przybywa w nim 232 czarnych pól, a w pozostałych szesnastu 216. Udowodniliśmy go.",
-      "licence": "Nie podano licencji. Zamieszczono tutaj na prośbę autora.",
+      "licence": "MIT",
       "proofs": [
         "Dowód autora w Lean 4"
       ],
@@ -161,13 +164,24 @@
       ]
     },
     "9b": {
-      "story": "Drugi stan początkowy z 9 polami, 55 minut po pierwszym. Henrique Balieiro zachował pięć pól, które mrówka napotyka jako pierwsze w tamtym stanie, i wyszukał pozostałe. Siedem z dziewięciu pól jest wspólnych. To pierwszy stan z 9 polami, który ma opublikowany dowód w Lean. Nasz program go potwierdza.",
-      "licence": "Nie podano licencji. Zamieszczono tutaj na prośbę autora.",
+      "story": "Drugi stan początkowy z 9 polami, 55 minut po pierwszym. Henrique Balieiro zachował pięć pól, które mrówka napotyka jako pierwsze w tamtym stanie, i wypróbował 3 miliardy sposobów dodania czterech kolejnych. Siedem z dziewięciu pól jest wspólnych. To pierwszy stan z 9 polami, który ma opublikowany dowód w Lean. Nasz program go potwierdza.",
+      "licence": "MIT",
       "proofs": [
         "Dowód autora w Lean 4"
       ],
       "links": [
-        "Wszystkie stany i notatki",
+        "Wszystkie stany i jak je znaleziono",
+        "Repozytorium"
+      ]
+    },
+    "9c": {
+      "story": "Trzeci stan początkowy z 9 polami, z tego samego wyszukiwania. Z każdym z dwóch pozostałych ma siedem wspólnych pól. Po tych pierwszych pięciu polach wyszukiwanie znalazło tylko te trzy możliwości. Nasz program potwierdza również ten stan.",
+      "licence": "MIT",
+      "proofs": [
+        "Dowód autora w Lean 4"
+      ],
+      "links": [
+        "Wszystkie stany i jak je znaleziono",
         "Repozytorium"
       ]
     }
@@ -202,10 +216,12 @@
       },
       "9": {
         "says": "Dziewięć czarnych pól wystarcza.",
-        "note": "Pierwszy stan miał dowód przeprowadzony programem. Henrique Balieiro znalazł drugi, wychodząc od pierwszych pięciu pól tamtego, i udowodnił go w Lean. Nasz własny program potwierdza oba.",
+        "note": "Henrique Balieiro znalazł dwa kolejne stany, wychodząc od pierwszych pięciu pól pierwszego, i udowodnił wszystkie trzy w Lean. Nasz własny program potwierdza wszystkie trzy. Przeczytaliśmy twierdzenia w Lean, lecz nie kompilowaliśmy dowodów.",
         "links": [
           "Pierwszy stan",
-          "Dowód drugiego stanu w Lean"
+          "Jego dowód w Lean, autor: Henrique Balieiro",
+          "Dowód drugiego stanu",
+          "Dowód trzeciego stanu"
         ]
       },
       "10": {
@@ -937,7 +953,7 @@
     },
     "offroad": {
       "about": "Pseudonim",
-      "did": "Opublikował pierwszy stan poniżej 100 pól — z 97 polami — oraz zwarty dowód w Lean, który inni od tego czasu adaptują. Następnie znalazł 52 kolejne stany z 12 polami, a 25 grudnia pierwsze z 11 i 10.",
+      "did": "Opublikował pierwszy stan poniżej 100 pól — z 97 polami — oraz zwarty dowód w Lean, który inni od tego czasu adaptują. Następnie znalazł 52 kolejne stany z 12 polami, a 25 grudnia pierwsze dwa z 10 polami i piętnaście z 11.",
       "links": [
         "10 pól",
         "Kod i dowód w Lean"
@@ -1129,7 +1145,7 @@
       ]
     },
     "balieiro": {
-      "did": "Znalazł siedemnaście kolejnych stanów z 10 polami, większość jeszcze przed publikacją pierwszych dwóch, oraz drugi stan z 9 polami. Każdy ma dowód w Lean.",
+      "did": "Znalazł siedemnaście kolejnych stanów z 10 polami, większość jeszcze przed publikacją pierwszych dwóch, oraz dwa kolejne z 9 polami. Każdy ma dowód w Lean, a teraz ma go także pierwszy stan z 9 polami.",
       "links": [
         "Stany i dowody w Lean"
       ]
@@ -1195,6 +1211,12 @@
     },
     "2026-12-26T03:22:53Z|9": {
       "note": "Drugi stan, z dowodem w Lean"
+    },
+    "2026-12-25T23:45:39Z|11": {
+      "note": "Cztery kolejne stany z 11 polami, z nowymi początkami"
+    },
+    "2026-12-26T03:38:09Z|9": {
+      "note": "Trzeci stan, z tego samego wyszukiwania"
     }
   },
   "links": {
@@ -1240,7 +1262,7 @@
         ],
         [
           "henriquebalieiro/langton-ant-10-squares",
-          "Siedemnaście stanów z 10 polami i jeden z 9, Lean 4 bez bibliotek"
+          "Siedemnaście stanów z 10 polami i dwa z 9, Lean 4 bez bibliotek"
         ],
         [
           "Peiyuan-Cai/langton-ant-spiral-12",

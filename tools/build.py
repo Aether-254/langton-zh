@@ -490,7 +490,7 @@ def compare(boards, tr=None):
 
 
 def published(name, tr=None):
-    """Title and thumbnails of all published starts with one number of squares, 10 or 12."""
+    """Title and thumbnails of all published starts with one number of squares, 10, 11 or 12."""
     tr = _tr(tr)
     data = json.loads((DATA / name).read_text(encoding="utf-8"))
     cells = []
@@ -727,6 +727,7 @@ def page(boards, people, private, tr=None, locales=None, default_locale="en", as
     title, rows = race(people, tr)
     rows_n = firsts(boards)
     ten_title, tens = published("ten.json", tr)
+    eleven_title, elevens = published("eleven.json", tr)
     twelve_title, twelves = published("twelve.json", tr)
     small = min((b for b in boards if b["published"]), key=lambda b: b["facts"]["read"])
     data = [{"id": b["id"], "credit": b["credit"], "ant": b["ant"], "heading": b["heading"], "black": b["black"],
@@ -753,6 +754,7 @@ def page(boards, people, private, tr=None, locales=None, default_locale="en", as
         "groups": groups(rows_n, people, tr, asset_prefix),
         "low": rows_n[0]["count"], "high": rows_n[-1]["count"],
         "compare": compare(boards, tr), "ten_title": ten_title, "ten": tens,
+        "eleven_title": eleven_title, "eleven": elevens,
         "twelve_title": twelve_title, "twelve": twelves,
         "race_title": title, "race": rows,
         "people": people_list(people, tr), "links": links(tr), "climb": climb(boards, tr),
@@ -766,7 +768,7 @@ def page(boards, people, private, tr=None, locales=None, default_locale="en", as
         ]),
     }
     raw = {
-        "sign", "details", "road", "groups", "compare", "ten", "twelve", "race", "people", "links",
+        "sign", "details", "road", "groups", "compare", "ten", "eleven", "twelve", "race", "people", "links",
         "private_notice", "footer_links", "climb", "results", "open", "theorem_link",
         "hreflang_links", "locale_switcher", "locale_redirect",
     }
@@ -858,7 +860,7 @@ def write(out, private, locale=None, default_locale=None):
         {"about": "Starts from which Langton's ant never builds a highway: the first one and those with fewer than 100 black squares. "
                   "White: turn right. Black: turn left. x grows to the east, y to the north. Headings 0 to 3 are north, east, south, west.",
          "boards": listing}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    for name in ("race.json", "people.json", "links.json", "ten.json", "twelve.json", "firsts.json", "delay.json"):
+    for name in ("race.json", "people.json", "links.json", "ten.json", "eleven.json", "twelve.json", "firsts.json", "delay.json"):
         shutil.copy(DATA / name, out / "data" / name)
     images = ROOT / "media"
     for b in base_boards:

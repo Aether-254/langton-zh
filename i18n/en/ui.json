@@ -262,6 +262,9 @@
   "ten": {
     "intro": "The first two are by offroad-ant. The other seventeen are by Henrique Balieiro, who had found fourteen of them before those two came out. All nineteen begin with the same three squares that the ant meets, and end in spirals of a few different kinds. We proved for each one that the highway never comes. Click a picture to watch it."
   },
+  "eleven": {
+    "intro": "All of them are by offroad-ant. The first eleven share eight squares with the first two starts with 10. The last four begin differently, and three of these four end in spirals that leave fewer black squares behind. We proved for each one that the highway never comes. Click a picture to watch it."
+  },
   "twelve": {
     "title": "All {total} published starts with {count} squares",
     "intro": "Peiyuan Cai found the first one. The other 52, by offroad-ant, share its first six squares. They end in spirals of a few different kinds. We proved for each one that the highway never comes. Click a picture to watch it.",
