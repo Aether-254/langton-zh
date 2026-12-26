@@ -1,6 +1,23 @@
 {
  "leads": [
   {
+   "url": "https://github.com/hggy6frdch-hue/langton-wall-memory",
+   "title": "hggy6frdch-hue/langton-wall-memory",
+   "source": "GitHub repositories",
+   "seen": "2026-12-26T19:42:36Z",
+   "status": "new",
+   "best": 19,
+   "changed": "2026-12-26T19:42:31Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8101637461",
+   "title": "Answer by Aussiemini in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-26T19:42:36Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8101198561",
    "title": "Answer by Aussiemini in our repository",
    "source": "GitHub issues and answers to us",
@@ -175,15 +192,6 @@
    "seen": "2026-12-26T17:01:07Z",
    "status": "new",
    "best": null
-  },
-  {
-   "url": "https://github.com/hggy6frdch-hue/langton-wall-memory",
-   "title": "hggy6frdch-hue/langton-wall-memory",
-   "source": "GitHub repositories",
-   "seen": "2026-12-26T16:49:33Z",
-   "status": "new",
-   "best": 19,
-   "changed": "2026-12-26T16:49:37Z"
   },
   {
    "url": "https://github.com/blueprint202609/langton-ant-19",
