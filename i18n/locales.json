@@ -1,0 +1,22 @@
+{
+  "default": "zh-CN",
+  "fallback": "en",
+  "locales": {
+    "en": {
+      "name": "English",
+      "nativeName": "English",
+      "htmlLang": "en",
+      "intlLocale": "en-GB",
+      "dir": "ltr",
+      "hreflang": "en"
+    },
+    "zh-CN": {
+      "name": "Simplified Chinese",
+      "nativeName": "简体中文",
+      "htmlLang": "zh-CN",
+      "intlLocale": "zh-CN",
+      "dir": "ltr",
+      "hreflang": "zh-Hans"
+    }
+  }
+}

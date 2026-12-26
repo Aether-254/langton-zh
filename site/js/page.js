@@ -1,13 +1,16 @@
 import { HEADINGS, Walk } from './ant.js';
 import { connect } from './climb.js';
 import { Folding } from './folding.js';
+import { bindLocaleSwitcher, i18n } from './i18n.js';
 import { Viewer, frame, still } from './viewer.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-const num = (n) => n.toLocaleString('en-GB');
+const num = (n) => i18n.num(n);
+const t = (key, params) => i18n.t(key, params);
 const boards = new Map(JSON.parse($('#boards').textContent).map((b) => [b.id, b]));
 const record = Math.min(...[...boards.values()].map((b) => b.black.length));
+bindLocaleSwitcher();
 
 // --- background checks -------------------------------------------------------
 
@@ -21,10 +24,10 @@ const ask = (task, board, cert) => new Promise((done) => {
 });
 const certs = new Map();
 const certificate = async (id) => {
-  if (!certs.has(id)) certs.set(id, fetch(`data/certificates/${id}.json`).then((r) => r.json()));
+  if (!certs.has(id)) certs.set(id, fetch(i18n.asset(`data/certificates/${id}.json`)).then((r) => r.json()));
   return certs.get(id);
 };
-const ms = (t) => (t < 1 ? 'under 1 ms' : `${Math.round(t)} ms`);
+const ms = (elapsed) => i18n.ms(elapsed);
 
 // --- the viewer ----------------------------------------------------------------
 
@@ -37,11 +40,11 @@ const viewer = new Viewer($('#board'), (v) => {
   const { walk } = v;
   $('#step').textContent = num(walk.time);
   $('#black').textContent = num(walk.black);
-  $('#pose').textContent = `(${walk.x}, ${walk.y}) facing ${HEADINGS[walk.heading]}`.replace(/-/g, '−');
+  $('#pose').textContent = t('pose', { x: walk.x, y: walk.y, heading: i18n.heading(walk.heading) }).replace(/-/g, '−');
   if (document.activeElement !== scrub || v.playing) scrub.value = Math.round(v.progress * 1000);
-  scrub.setAttribute('aria-valuetext', `step ${num(walk.time)}`);
+  scrub.setAttribute('aria-valuetext', t('scrub_value', { step: num(walk.time) }));
   playButton.setAttribute('aria-pressed', v.playing);
-  playButton.lastElementChild.textContent = v.playing ? 'Pause' : 'Play';
+  playButton.lastElementChild.textContent = v.playing ? t('pause') : t('play');
   for (const c of $$('#chapters button')) c.setAttribute('aria-current', Number(c.dataset.step) === walk.time);
 });
 
@@ -102,7 +105,7 @@ async function go(n, options) {
     d = await files.get(n);
   } catch {
     files.delete(n);
-    if (mine === asked) $('#shown').textContent = `The start with ${n} squares could not be loaded. Try again.`;
+    if (mine === asked) $('#shown').textContent = t('load_error', { n });
     return;
   }
   if (mine !== asked) return;
@@ -116,12 +119,12 @@ async function go(n, options) {
 /** Who and how many, over the board, with the way to the neighbours. */
 function caption(b) {
   const n = b.black.length, bold = document.createElement('b');
-  bold.textContent = `${n} squares`;
+  bold.textContent = t('squares_count', { n });
   $('#shown').replaceChildren(bold, ` ${b.credit}`);
   for (const [button, m, text] of [[$('#less'), n - 1, `‹ ${n - 1}`], [$('#more'), n + 1, `${n + 1} ›`]]) {
     button.textContent = text;
     button.disabled = !slots.has(m);
-    button.title = slots.has(m) ? `Show the start with ${m} squares` : 'No start is known';
+    button.title = slots.has(m) ? t('show_start', { m }) : t('no_start_known');
     button.onclick = () => go(m, { play: viewer.playing || !calm(), push: true });
   }
   for (const [m, a] of slots) {
@@ -142,11 +145,11 @@ function describe(d) {
   }));
   const f = d.facts;
   field('facts').replaceChildren(...[
-    ['Box of the start', `${f.box[0]} × ${f.box[1]}`],
-    ['Ant', minus(`(${d.ant.join(', ')}), facing ${HEADINGS[d.heading]}`)],
-    ['Pattern sets in at step', num(f.settles)],
-    ['Black squares gained per double lap', f.gain],
-    ['Extra steps per double lap', f.lap_growth],
+    [i18n.fact('box'), `${f.box[0]} × ${f.box[1]}`],
+    [i18n.fact('ant'), minus(i18n.fact('ant_val', { pos: `(${d.ant.join(', ')})`, heading: i18n.heading(d.heading) }))],
+    [i18n.fact('settles'), num(f.settles)],
+    [i18n.fact('gain'), f.gain],
+    [i18n.fact('lap_growth'), f.lap_growth],
   ].map(([name, value]) => {
     const row = document.createElement('div');
     row.append(Object.assign(document.createElement('dt'), { textContent: name }), Object.assign(document.createElement('dd'), { textContent: value }));
@@ -215,7 +218,7 @@ function edit(on) {
   panel.classList.toggle('editing', on);
   verdict.hidden = !on;
   if (on) {
-    verdict.textContent = 'Click a square to paint it black or white.';
+    verdict.textContent = t('edit_hint');
     viewer.pause();
     viewer.fit();
     viewer.toStep(0);
@@ -230,19 +233,19 @@ let editing = 0;
 viewer.onEdit = async (board) => {
   const mine = ++editing;
   viewer.load(board, 60000);
-  verdict.textContent = 'Checking.';
+  verdict.textContent = t('checking');
   const answer = await ask('judge', board);
   if (mine !== editing) return;
-  verdict.textContent = `${board.black.length} black squares. ${say(answer)}`;
+  verdict.textContent = t('black_squares_verdict', { n: board.black.length, verdict: say(answer) });
   if (answer.verdict === 'highway') viewer.end = Math.max(12000, Math.round(answer.from * 1.25));
 };
 
 const say = (a) => ({
-  highway: `Highway from step ${num(a.from ?? 0)}.`,
-  spiral: 'Never builds a highway, proved just now in your browser.',
-  open: `Undecided after ${num(a.steps ?? 0)} steps: no highway yet, and no spiral of the known kind.`,
-  rejected: `The check failed: ${a.why}.`,
-  error: `The check stopped with an error: ${a.why}.`,
+  highway: t('verdict_highway', { step: num(a.from ?? 0) }),
+  spiral: t('verdict_spiral'),
+  open: t('verdict_open', { steps: num(a.steps ?? 0) }),
+  rejected: t('verdict_rejected', { why: a.why }),
+  error: t('verdict_error', { why: a.why }),
 }[a.verdict]);
 
 // --- details of a board --------------------------------------------------------
@@ -250,10 +253,10 @@ const say = (a) => ({
 for (const button of $$('.board [data-check]')) {
   button.onclick = async () => {
     const id = button.dataset.check, out = button.nextElementSibling;
-    out.textContent = 'Checking.';
+    out.textContent = t('checking');
     const answer = await ask('check', boards.get(id) ?? current, await certificate(id));
     out.textContent = answer.verdict === 'spiral'
-      ? `Passed in ${ms(answer.ms)}. ${num(answer.facts.labels)} positions in the pattern fold correctly, and none of the ${num(answer.facts.differ)} leftover squares is ever read.`
+      ? t('check_passed', { ms: ms(answer.ms), labels: num(answer.facts.labels), differ: num(answer.facts.differ) })
       : say(answer);
   };
 }
@@ -262,10 +265,10 @@ for (const button of $$('[data-copy]')) {
     const said = button.textContent;
     try {
       await navigator.clipboard.writeText($(button.dataset.copy).textContent);
-      button.textContent = 'Copied';
+      button.textContent = t('copied');
     } catch {
       getSelection().selectAllChildren($(button.dataset.copy));
-      button.textContent = 'Selected, press copy';
+      button.textContent = t('selected_copy');
     }
     setTimeout(() => { button.textContent = said; }, 1600);
   };
@@ -303,9 +306,9 @@ $('.compare tbody').addEventListener('click', (e) => {
 connect(boards.get('12'), (board, n, steps) => {
   edit(false);
   viewer.load({ ...board, edited: true }, steps + 60000);
-  caption({ ...board, id: 'climb', credit: steps ? 'on the way to Peiyuan Cai’s start' : 'Peiyuan Cai' });
+  caption({ ...board, id: 'climb', credit: steps ? t('climb_credit_way') : t('climb_credit_cai') });
   verdict.hidden = false;
-  verdict.textContent = steps ? `After ${num(steps)} ${steps === 1 ? 'step' : 'steps'} the ant reaches Cai’s 12 squares, then it spirals forever.` : 'Cai’s 12 squares.';
+  verdict.textContent = steps ? t('climb_verdict', { count: steps, steps: num(steps) }) : t('climb_verdict_zero');
   toBoard();
   if (!calm()) viewer.play();
 });
@@ -327,13 +330,13 @@ let twelve = null;
 $('.thumbs').addEventListener('click', async (e) => {
   const button = e.target.closest('[data-start]');
   if (!button) return;
-  twelve ??= fetch('data/twelve.json').then((r) => r.json());
+  twelve ??= fetch(i18n.asset('data/twelve.json')).then((r) => r.json());
   const i = Number(button.dataset.start), start = (await twelve).starts[i];
   edit(false);
   for (const b of $$('.thumbs button')) b.setAttribute('aria-pressed', b === button);
   viewer.load({ black: start.black, ant: [0, 0], heading: 0, edited: true }, start.settles + 60000);
   verdict.hidden = false;
-  verdict.textContent = `Start ${i + 1} by ${start.by}. The pattern sets in at step ${num(start.settles)}.`;
+  verdict.textContent = t('twelve_verdict', { index: i + 1, by: start.by, settles: num(start.settles) });
   panel.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
   if (!calm()) viewer.play();
 });
@@ -342,14 +345,14 @@ $('.thumbs').addEventListener('click', async (e) => {
 
 for (const button of $$('[data-watch]')) {
   button.onclick = async () => {
-    const d = await fetch(button.dataset.watch).then((r) => r.json());
+    const d = await fetch(i18n.asset(button.dataset.watch)).then((r) => r.json());
     const black = [], [left, top] = d.corner;
     d.rows.forEach((r, j) => [...r].forEach((c, i) => { if (c === 'X') black.push([left + i, top - j]); }));
     edit(false);
     viewer.load({ black, ant: d.ant, heading: d.heading, edited: true }, d.T + 20000);
-    $('#shown').replaceChildren(Object.assign(document.createElement('b'), { textContent: `${num(black.length)} squares` }), ` ${d.credit}`);
+    $('#shown').replaceChildren(Object.assign(document.createElement('b'), { textContent: t('squares_count', { n: num(black.length) }) }), ` ${d.credit}`);
     verdict.hidden = false;
-    verdict.textContent = `The highway begins at step ${num(d.T)}.`;
+    verdict.textContent = t('delay_verdict', { step: num(d.T) });
     toBoard();
     if (!calm()) viewer.play();
   };
@@ -393,25 +396,25 @@ form.onsubmit = async (e) => {
   const out = $('#tried'), text = form.squares.value.trim();
   const got = readBoard(text);
   const tell = (...parts) => out.replaceChildren(...parts);
-  if (!got) { tell('Give each black square as two whole numbers, x and y. An odd number of values was found.'); return; }
+  if (!got) { tell(t('parse_error')); return; }
   const unique = new Map(got.black.map((c) => [String(c), c.map(Number)]));
   const black = [...unique.values()];
   if (black.length > 40000 || black.some(([x, y]) => Math.abs(x) > 2000 || Math.abs(y) > 2000)) {
-    tell('This page checks up to 40,000 squares, each within 2,000 of the origin.');
+    tell(t('limit_error'));
     return;
   }
   if (got.ant) { [form.x.value, form.y.value] = got.ant; }
   if (got.heading !== undefined) form.heading.value = got.heading;
   const board = { black, ant: [Number(form.x.value) || 0, Number(form.y.value) || 0], heading: Number(form.heading.value), T: got.T };
-  tell('Checking.');
+  tell(t('checking'));
   const answer = await ask('judge', board);
   const line = document.createElement('p');
   line.className = `result ${answer.verdict}`;
-  line.textContent = `${black.length} black squares. ${say(answer)}`;
-  if (answer.verdict === 'spiral' && black.length < record) line.textContent += ` That is fewer than ${record}, the current record.`;
+  line.textContent = t('black_squares_verdict', { n: black.length, verdict: say(answer) });
+  if (answer.verdict === 'spiral' && black.length < record) line.textContent += t('fewer_than_record', { record });
   const watch = document.createElement('button');
   watch.type = 'button';
-  watch.textContent = 'Watch it run';
+  watch.textContent = t('watch_run');
   watch.onclick = () => {
     viewer.load({ ...board, edited: true }, answer.verdict === 'highway' ? Math.max(12000, Math.min(Math.round(answer.from * 1.25), answer.from + 90000)) : 80000);
     panel.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
@@ -422,7 +425,7 @@ form.onsubmit = async (e) => {
     const report = document.createElement('a');
     const body = `Ant: (${board.ant.join(', ')}), heading ${HEADINGS[board.heading]}\nBlack squares: ${black.map((c) => `(${c.join(', ')})`).join(' ')}\n\nFound by:\nFirst published at:\n`;
     report.href = `${form.dataset.repo}/issues/new?${new URLSearchParams({ title: `A start with ${black.length} black squares`, body })}`;
-    report.textContent = 'Report it on GitHub';
+    report.textContent = t('report_github');
     parts.push(report);
   }
   tell(...parts);
@@ -455,7 +458,7 @@ $('#checkall').onclick = async () => {
     const f = answer.facts;
     const row = body.insertRow();
     const cells = answer.verdict === 'spiral'
-      ? [b.black.length, b.credit, num(f.from), num(f.labels), num(f.read), num(f.differ), `Passed, ${ms(answer.ms)}`]
+      ? [b.black.length, b.credit, num(f.from), num(f.labels), num(f.read), num(f.differ), t('checkall_passed', { ms: ms(answer.ms) })]
       : [b.black.length, b.credit, '', '', '', '', say(answer)];
     for (const c of cells) row.insertCell().textContent = c;
   }
@@ -463,16 +466,10 @@ $('#checkall').onclick = async () => {
 
 // --- updates --------------------------------------------------------------------------------
 
-const ago = (iso) => {
-  const m = Math.round((Date.now() - new Date(iso)) / 60000);
-  if (m < 2) return 'just now';
-  if (m < 120) return `${m} minutes ago`;
-  if (m < 2880) return `${Math.round(m / 60)} hours ago`;
-  return `${Math.round(m / 1440)} days ago`;
-};
-const stamp = (iso) => `${new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' })} UTC`;
+const ago = (iso) => i18n.ago(iso);
+const stamp = (iso) => i18n.stamp(iso);
 
-fetch('data/watch.json', { cache: 'no-cache' }).then((r) => r.json()).then((w) => {
+fetch(i18n.asset('data/watch.json'), { cache: 'no-cache' }).then((r) => r.json()).then((w) => {
   for (const el of $$('.swept')) {
     el.textContent = ago(w.time);
     el.title = stamp(w.time);
@@ -485,7 +482,7 @@ fetch('data/watch.json', { cache: 'no-cache' }).then((r) => r.json()).then((w) =
     a.textContent = s.name;
     name.append(a);
     found.textContent = s.ok ? num(s.items) : '';
-    state.textContent = s.ok ? 'Read' : `Not reached: ${s.error}`;
+    state.textContent = s.ok ? t('source_read') : t('source_missed', { error: s.error });
     row.className = s.ok ? '' : 'missed';
     return row;
   }));
@@ -499,11 +496,13 @@ fetch('data/watch.json', { cache: 'no-cache' }).then((r) => r.json()).then((w) =
       a.rel = 'nofollow noopener';
       a.textContent = l.url.replace(/^https?:\/\//, '');
       const note = document.createElement('span');
-      note.textContent = l.changed ? `${l.source}, changed ${stamp(l.changed)}, not read again yet` : `${l.source}, seen ${stamp(l.seen)}`;
+      note.textContent = l.changed
+        ? t('lead_changed', { source: l.source, time: stamp(l.changed) })
+        : t('lead_seen', { source: l.source, time: stamp(l.seen) });
       li.append(a, note);
       if (l.best && !l.changed) {
         const best = document.createElement('strong');
-        best.textContent = `Contains a start with ${l.best} black squares that passes our check.`;
+        best.textContent = t('lead_best', { best: l.best });
         li.append(best);
       }
       return li;
@@ -516,7 +515,7 @@ fetch('data/watch.json', { cache: 'no-cache' }).then((r) => r.json()).then((w) =
     }
   }
 }).catch(() => {
-  for (const el of $$('.swept')) el.textContent = 'time not available';
+  for (const el of $$('.swept')) el.textContent = t('sweep_unavailable');
 });
 
 // --- start -----------------------------------------------------------------------------------

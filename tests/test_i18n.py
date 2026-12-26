@@ -1,0 +1,109 @@
+"""Tests for the langton-zh i18n core and multi-locale site build."""
+
+import json
+import re
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import build  # noqa: E402
+import i18n  # noqa: E402
+
+
+class I18nCoreTests(unittest.TestCase):
+    def test_check_locales_strict(self):
+        errors, warnings = i18n.check_locales()
+        self.assertEqual(errors, [], f"Locale errors: {errors}")
+        self.assertEqual(warnings, [], f"Locale warnings: {warnings}")
+
+    def test_lookup_interpolation_and_plural(self):
+        en = i18n.Translator("en")
+        zh = i18n.Translator("zh-CN")
+
+        self.assertEqual(en.t("nav.every"), "Every number")
+        self.assertEqual(zh.t("nav.every"), "任意数量")
+
+        self.assertEqual(en.t("first.free_heading", count=1, free="one"), "This one place is free")
+        self.assertEqual(en.t("first.free_heading", count=6, free="six"), "These six places are free")
+        self.assertEqual(zh.t("first.free_heading", count=6, free="6"), "这 6 个位置目前空缺")
+
+        self.assertEqual(en.heading(0), "north")
+        self.assertEqual(zh.heading(0), "北")
+
+    def test_date_and_since_formatting(self):
+        en = i18n.Translator("en")
+        zh = i18n.Translator("zh-CN")
+
+        self.assertEqual(en.day("2026-12-16T23:47:31Z"), "16 December 2026")
+        self.assertEqual(en.day("2026-12-16T23:47:31Z", year=False), "16 December")
+        self.assertEqual(zh.day("2026-12-16T23:47:31Z"), "2026年12月16日")
+        self.assertEqual(zh.day("2026-12-16T23:47:31Z", year=False), "12月16日")
+
+        self.assertEqual(en.since("2026-12-16"), "16 Dec 2026")
+        self.assertEqual(zh.since("2026-12-16"), "2026年12月16日")
+        self.assertEqual(zh.since("2026-12"), "2026年12月")
+        self.assertEqual(zh.since("1992"), "1992年")
+
+    def test_data_overlay_preserves_untranslated_fallback(self):
+        zh = i18n.Translator("zh-CN")
+        boards = build.load(private=False, tr=zh)
+        b12 = next(b for b in boards if b["id"] == "12")
+        b14 = next(b for b in boards if b["id"] == "14")
+        self.assertIn("14 格构型", b12["story"])
+        self.assertTrue(b14["story"])  # falls back cleanly to English source
+
+    def test_client_bundle(self):
+        zh = i18n.Translator("zh-CN")
+        bundle = zh.client_bundle(asset_prefix="../")
+        self.assertEqual(bundle["locale"], "zh-CN")
+        self.assertEqual(bundle["assetPrefix"], "../")
+        self.assertEqual(bundle["headings"], ["北", "东", "南", "西"])
+        self.assertIn("play", bundle["messages"])
+        self.assertIn("pause", bundle["messages"])
+
+    def test_multilocale_build_and_guard(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "public"
+            boards = build.write(out, private=False)
+            self.assertGreater(len(boards), 0)
+            build.guard(out)
+
+            zh_html = (out / "index.html").read_text(encoding="utf-8")
+            en_html = (out / "en/index.html").read_text(encoding="utf-8")
+
+            self.assertIn('<html lang="zh-CN" dir="ltr">', zh_html)
+            self.assertIn('<html lang="en" dir="ltr">', en_html)
+            self.assertNotIn("{{", en_html)
+            self.assertNotIn("{{", zh_html)
+            self.assertIn('href="site.css?v=', zh_html)
+            self.assertIn('href="../site.css?v=', en_html)
+            self.assertIn('src="../js/page.js?v=', en_html)
+            self.assertIn('data-locale-switch', en_html)
+            self.assertIn('data-locale-switch', zh_html)
+
+            # Inline i18n JSON parses cleanly
+            m = re.search(r'<script type="application/json" id="i18n">(.*?)</script>', zh_html, re.S)
+            self.assertIsNotNone(m)
+            parsed = json.loads(m.group(1))
+            self.assertEqual(parsed["locale"], "zh-CN")
+            self.assertEqual(parsed["assetPrefix"], "")
+
+            m_en = re.search(r'<script type="application/json" id="i18n">(.*?)</script>', en_html, re.S)
+            self.assertIsNotNone(m_en)
+            parsed_en = json.loads(m_en.group(1))
+            self.assertEqual(parsed_en["locale"], "en")
+            self.assertEqual(parsed_en["assetPrefix"], "../")
+
+            # Locale-specific data/firsts generated
+            zh_first = json.loads((out / "data/firsts/13.json").read_text(encoding="utf-8"))
+            self.assertEqual(zh_first["heading_name"], "北")
+            self.assertIn("格", zh_first["title"])
+            en_first = json.loads((out / "en/data/firsts/13.json").read_text(encoding="utf-8"))
+            self.assertEqual(en_first["heading_name"], "north")
+
+
+if __name__ == "__main__":
+    unittest.main()

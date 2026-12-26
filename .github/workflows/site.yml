@@ -39,9 +39,12 @@ jobs:
           python3 -B tests/test_fold.py
           python3 -B tests/test_firsts.py
           python3 -B tests/test_lists.py
+          python3 -B tests/test_i18n.py
+          python3 -B tools/i18n.py check --strict
           node tests/agree.mjs
           node tests/firsts.mjs
           node tests/climb.mjs
+          node tests/i18n.mjs
 
       - name: Look for new starts on the web
         env:

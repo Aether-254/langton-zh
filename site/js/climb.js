@@ -1,6 +1,7 @@
 // A start for every number: the walk backwards from one start passes through all of them.
 
 import { STEP, Walk } from './ant.js';
+import { i18n } from './i18n.js';
 import { frame, still } from './viewer.js';
 
 /** Undo the steps of a start. An ordinary ant that begins one square behind and
@@ -44,9 +45,12 @@ export function connect(start, watch) {
     mark.removeAttribute('hidden');
     $('climbboard').replaceChildren(still(new Walk(board), frame(board), 440, 330));
     const words = document.createElement('b');
-    words.textContent = `${n} black squares`;
-    $('climbsaid').replaceChildren(words, steps ? `, ${steps.toLocaleString('en-GB')} ${steps === 1 ? 'step' : 'steps'} before Cai’s start.` : ', Cai’s start itself.');
-    slider.setAttribute('aria-valuetext', `${n} black squares`);
+    words.textContent = i18n.t('climb_bold', { n });
+    $('climbsaid').replaceChildren(
+      words,
+      steps ? i18n.t('climb_before', { count: steps, steps: i18n.num(steps) }) : i18n.t('climb_itself'),
+    );
+    slider.setAttribute('aria-valuetext', i18n.t('climb_aria', { n }));
   };
   slider.oninput = show;
   $('climbgo').onclick = () => {

@@ -1,194 +1,196 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{html_lang}}" dir="{{dir}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Langton's ant without a highway</title>
+<title>{{t:meta.title}}</title>
 <meta name="description" content="{{description}}">
 <meta name="theme-color" content="#005b8c">
-<link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="canonical" href="https://nasqret.github.io/langton/">
+<link rel="icon" href="{{asset_prefix}}mark.svg" type="image/svg+xml">
+<link rel="canonical" href="{{canonical_url}}">
+{{hreflang_links}}
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://nasqret.github.io/langton/">
-<meta property="og:title" content="Langton's ant without a highway">
+<meta property="og:url" content="{{canonical_url}}">
+<meta property="og:title" content="{{t:meta.title}}">
 <meta property="og:description" content="{{description}}">
-<meta property="og:image" content="https://nasqret.github.io/langton/img/card.png">
+<meta property="og:image" content="https://langton.abnt.it/img/card.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&amp;display=swap">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="{{asset_prefix}}site.css">
 <script>document.documentElement.className = 'js'</script>
-<script type="module" src="js/page.js"></script>
+<script type="module" src="{{asset_prefix}}js/page.js"></script>
 </head>
 <body id="top">
-<a class="skip" href="#viewer">Skip to the board</a>
+<a class="skip" href="#viewer">{{t:common.skip}}</a>
 <header class="top">
-  <a class="brand" href="#top"><img src="mark.svg" alt="" width="36" height="36">No highway</a>
-  <nav aria-label="Sections">
-    <a href="#every">Every number</a>
-    <a href="#proved">What is proved</a>
-    <a href="#open">What is open</a>
-    <a href="#check">Check a start</a>
-    <a href="#race">The race</a>
-    <a href="#compare">Compare</a>
-    <a href="#people">People</a>
-    <a href="#updates">Updates</a>
-    <a href="#links">Links</a>
+  <a class="brand" href="#top"><img src="{{asset_prefix}}mark.svg" alt="" width="36" height="36">{{t:common.brand}}</a>
+  <nav aria-label="{{t:nav.aria_label}}">
+    <a href="#every">{{t:nav.every}}</a>
+    <a href="#proved">{{t:nav.proved}}</a>
+    <a href="#open">{{t:nav.open}}</a>
+    <a href="#check">{{t:nav.check}}</a>
+    <a href="#race">{{t:nav.race}}</a>
+    <a href="#compare">{{t:nav.compare}}</a>
+    <a href="#people">{{t:nav.people}}</a>
+    <a href="#updates">{{t:nav.updates}}</a>
+    <a href="#links">{{t:nav.links}}</a>
   </nav>
+  {{locale_switcher}}
 </header>
 {{private_notice}}
 <main>
-<p class="flag" id="flag" hidden>The latest sweep found a start with <b id="flagcount"></b> black squares that passes our check. Nobody has reviewed it yet. <a href="#updates">See the lead</a></p>
+<p class="flag" id="flag" hidden>{{tr:flag.lead_found}}</p>
 
-<section class="cockpit" aria-label="Boards">
+<section class="cockpit" aria-label="{{t:hero.aria_label}}">
   <div class="intro">
-    <h1>Langton's ant without a highway</h1>
-    <p>The ant turns right on a white square and left on a black one, flips the square and steps forward. From an empty grid it ends up on the highway, the same 104 turns repeated forever. For over thirty years nobody knew a finite start that avoids it.</p>
-    <p class="founder">On 16 December 2026 <b>Benjamin Gundersen</b> found the first one, with 741 black squares, and proved that it never builds a highway. <a href="https://hexagonmath.org/abs/2612.04270v1">Read the paper</a></p>
+    <h1>{{t:hero.title}}</h1>
+    <p>{{t:hero.intro}}</p>
+    <p class="founder">{{tr:hero.founder}}</p>
   </div>
 
-  <nav class="sign" aria-label="Starts, by number of black squares">
+  <nav class="sign" aria-label="{{t:sign.aria_label}}">
     {{sign}}
   </nav>
 
   <div class="viewer" id="viewer" tabindex="-1">
     <div class="shown">
       <p id="shown" role="status"></p>
-      <div class="pair" role="group" aria-label="Neighbouring numbers of squares"><button type="button" id="less"></button><button type="button" id="more"></button></div>
+      <div class="pair" role="group" aria-label="{{t:viewer.neighbours_aria}}"><button type="button" id="less"></button><button type="button" id="more"></button></div>
     </div>
     <div class="stage">
-      <canvas id="board" role="img" aria-label="The ant running from the chosen start. Its position and the number of black squares are given below."></canvas>
-      <noscript><img class="still" src="img/{{best}}-3.png" alt="The board of the smallest start after the pattern has set in"><p>The ant runs only with JavaScript switched on. Every start below links to a film.</p></noscript>
-      <div class="lens" role="group" aria-label="Board">
-        <button type="button" id="edit" aria-pressed="false">Edit squares</button>
-        <button type="button" id="in" aria-label="Zoom in">+</button>
-        <button type="button" id="out" aria-label="Zoom out">−</button>
-        <button type="button" id="fit">Fit</button>
+      <canvas id="board" role="img" aria-label="{{t:viewer.canvas_aria}}"></canvas>
+      <noscript><img class="still" src="{{asset_prefix}}img/{{best}}-3.png" alt="{{t:viewer.noscript_alt}}"><p>{{t:viewer.noscript_text}}</p></noscript>
+      <div class="lens" role="group" aria-label="{{t:viewer.lens_aria}}">
+        <button type="button" id="edit" aria-pressed="false">{{t:viewer.edit}}</button>
+        <button type="button" id="in" aria-label="{{t:viewer.zoom_in}}">+</button>
+        <button type="button" id="out" aria-label="{{t:viewer.zoom_out}}">−</button>
+        <button type="button" id="fit">{{t:viewer.fit}}</button>
       </div>
       <p id="verdict" role="status" hidden></p>
     </div>
     <div class="deck">
-      <button type="button" id="play" class="go" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="tri" d="M2 0.800v10.400L11 6z"/><path class="bars" d="M1.500 1h3v10h-3zM7.500 1h3v10h-3z"/></svg><span>Play</span></button>
-      <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Position in the run">
-      <div class="pair" role="group" aria-label="Single steps">
-        <button type="button" id="back" title="One step back. Hold Shift for 100.">−1</button>
-        <button type="button" id="forward" title="One step on. Hold Shift for 100.">+1</button>
+      <button type="button" id="play" class="go" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="tri" d="M2 0.800v10.400L11 6z"/><path class="bars" d="M1.500 1h3v10h-3zM7.500 1h3v10h-3z"/></svg><span>{{t:viewer.play}}</span></button>
+      <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="{{t:viewer.scrub_aria}}">
+      <div class="pair" role="group" aria-label="{{t:viewer.single_steps_aria}}">
+        <button type="button" id="back" title="{{t:viewer.back_title}}">−1</button>
+        <button type="button" id="forward" title="{{t:viewer.forward_title}}">+1</button>
       </div>
-      <label class="speed">Speed
+      <label class="speed">{{t:viewer.speed}}
         <select id="speed"><option value="0.25">¼</option><option value="0.5">½</option><option value="1" selected>1</option><option value="3">3</option><option value="8">8</option></select>
       </label>
     </div>
     <dl class="gauges">
-      <div><dt>Step</dt><dd id="step">0</dd></div>
-      <div><dt>Black squares</dt><dd id="black">0</dd></div>
-      <div><dt>Ant</dt><dd id="pose"></dd></div>
-      <form id="goto"><label for="gotostep">Go to step</label><input id="gotostep" type="number" min="0" max="5000000" step="1" inputmode="numeric"><button type="submit">Go</button></form>
+      <div><dt>{{t:viewer.gauge_step}}</dt><dd id="step">0</dd></div>
+      <div><dt>{{t:viewer.gauge_black}}</dt><dd id="black">0</dd></div>
+      <div><dt>{{t:viewer.gauge_ant}}</dt><dd id="pose"></dd></div>
+      <form id="goto"><label for="gotostep">{{t:viewer.goto_label}}</label><input id="gotostep" type="number" min="0" max="5000000" step="1" inputmode="numeric"><button type="submit">{{t:viewer.goto_button}}</button></form>
     </dl>
-    <div id="chapters" role="group" aria-label="Moments in the run"></div>
-    <p class="legend"><span class="key fresh"></span>painted in the last circuit <span class="key start"></span>area of the starting squares</p>
+    <div id="chapters" role="group" aria-label="{{t:viewer.chapters_aria}}"></div>
+    <p class="legend"><span class="key fresh"></span>{{t:viewer.legend_fresh}} <span class="key start"></span>{{t:viewer.legend_start}}</p>
   </div>
 </section>
 
-<section class="details" aria-label="About this start">
+<section class="details" aria-label="{{t:details.aria_label}}">
 {{details}}
 <article class="board" id="bnumber" hidden>
   <h2 data-field="title"></h2>
   <p data-field="date"></p>
   <div class="cols">
     <div>
-      <h3>Where it comes from</h3>
+      <h3>{{t:details.where_from}}</h3>
       <p data-field="story"></p>
       <ul class="plain refs" data-field="links"></ul>
     </div>
     <div>
-      <h3>What the ant does</h3>
+      <h3>{{t:details.what_ant_does}}</h3>
       <dl class="facts" data-field="facts"></dl>
     </div>
     <div>
-      <h3>How we know it never ends</h3>
-      <p>The certificate is part of the file. Our Python program and your browser check it.</p>
-      <button type="button" data-check="number">Check it now</button><output></output>
+      <h3>{{t:details.how_never_ends}}</h3>
+      <p>{{t:details.cert_in_file}}</p>
+      <button type="button" data-check="number">{{t:details.check_now}}</button><output></output>
       <p class="small" data-field="drop"></p>
     </div>
     <div>
-      <h3>Black squares</h3>
+      <h3>{{t:details.black_squares}}</h3>
       <p class="coords" id="cnumber" tabindex="0" data-field="coords"></p>
-      <div class="row"><button type="button" data-copy="#cnumber">Copy</button><a data-field="file" href="data/firsts.json">JSON</a> <a href="#first">All numbers</a></div>
+      <div class="row"><button type="button" data-copy="#cnumber">{{t:details.copy}}</button><a data-field="file" href="{{asset_prefix}}data/firsts.json">JSON</a> <a href="#first">{{t:details.all_numbers}}</a></div>
     </div>
   </div>
 </article>
 </section>
 
 <section id="every">
-  <h2>Every number from 12 up works</h2>
+  <h2>{{t:every.heading}}</h2>
   <div class="proof">
     <div class="steps">
-      <p class="theorem">For every whole number <i>n</i> ≥ 12 there is a start with exactly <i>n</i> black squares from which the turns of the ant never become periodic. In particular, the ant never builds a highway.</p>
+      <p class="theorem">{{tr:every.theorem}}</p>
       <ol>
-        <li>Take the 12 squares of Peiyuan Cai. From there the ant spirals forever.</li>
-        <li>Run the ant backwards. Each step back changes the number of black squares by one, up or down.</li>
-        <li>On its way back the ant soon follows a highway, and every 104 steps leave 12 more black squares. So the number climbs without end. It cannot skip a value on the way.</li>
-        <li>Stop where the number is <i>n</i>. From this board the ant walks back to the 12 squares and then spirals forever.</li>
+        <li>{{t:every.step1}}</li>
+        <li>{{t:every.step2}}</li>
+        <li>{{t:every.step3}}</li>
+        <li>{{tr:every.step4}}</li>
       </ol>
-      <p>Proved by Bartosz Naskręcki with OpenAI’s Codex on 24 December 2026, starting from Cai’s result. The whole proof is checked in Lean 4, down to its three standard axioms. It says nothing about fewer than 12. Since then offroad-ant has found starts with 11 and 10 squares, and <a href="#open-smallest">how low it goes is open</a>.</p>
+      <p>{{tr:every.credit}}</p>
       <p class="row">{{theorem_link}}</p>
     </div>
     <figure>
-      <h3>Black squares, going back from Cai’s start</h3>
-      <div class="climb">{{climb}}<div id="climbboard" role="img" aria-label="The board at the chosen moment"></div></div>
-      <label for="climbto">Choose the number of black squares</label>
+      <h3>{{t:every.figure_heading}}</h3>
+      <div class="climb">{{climb}}<div id="climbboard" role="img" aria-label="{{t:every.climbboard_aria}}"></div></div>
+      <label for="climbto">{{t:every.slider_label}}</label>
       <input type="range" id="climbto" min="12" max="200" value="100">
-      <figcaption id="climbsaid" role="status">Steps back from the start, left to right.</figcaption>
-      <button type="button" id="climbgo">Watch the ant from here</button>
+      <figcaption id="climbsaid" role="status">{{t:every.figcaption}}</figcaption>
+      <button type="button" id="climbgo">{{t:every.watch_button}}</button>
     </figure>
   </div>
 </section>
 
 <section id="first">
-  <h2>The first start for each number of squares</h2>
+  <h2>{{t:first.heading}}</h2>
   <p>{{firsts_text}}</p>
   {{road}}
   <div class="jump">
-    <h3>24 to {{high}}</h3>
-    <form id="jump"><label for="jumpto">Go to a number</label><input id="jumpto" type="number" min="{{low}}" max="{{high}}" step="1" inputmode="numeric" required><button type="submit">Show</button></form>
-    <p class="legend"><span class="key other"></span>published by others <span class="key ours"></span>built for this page</p>
+    <h3>{{first_range_heading}}</h3>
+    <form id="jump"><label for="jumpto">{{t:first.jump_label}}</label><input id="jumpto" type="number" min="{{low}}" max="{{high}}" step="1" inputmode="numeric" required><button type="submit">{{t:first.jump_button}}</button></form>
+    <p class="legend"><span class="key other"></span>{{t:first.legend_other}} <span class="key ours"></span>{{t:first.legend_ours}}</p>
   </div>
   {{groups}}
-  <p class="note" id="sizes"><b>What counts.</b> A single walk passes through many numbers of black squares. Run backwards, the 12 squares of Peiyuan Cai pass through every number from 12 to 741, and <a href="sizes/">a page of its own shows all of these boards</a>. So for the empty places we built starts with a walk of their own: on the whole walk, before and after, no board has fewer black squares, and if you remove any single square the highway comes back. Other people’s starts are shown as they published them, at the time of the post or commit, in UTC. We proved every board in this table with two programs. <a href="data/firsts.json">All of them as JSON</a></p>
-  <p class="note">Do you know an earlier one? <a href="{{repo}}/issues/new">Tell us</a> and the place goes to its finder.</p>
+  <p class="note" id="sizes">{{tr:first.what_counts}}</p>
+  <p class="note">{{tr:first.earlier_note}}</p>
 </section>
 
 <section id="proved">
-  <h2>What is proved</h2>
-  <p>Results about the ant by everyone in this community, with their sources. The mark tells how each proof was checked. As far as we know, none of the results from 2026 has been refereed yet.</p>
+  <h2>{{t:proved.heading}}</h2>
+  <p>{{t:proved.intro}}</p>
   {{results}}
-  <p class="note"><b>Lean</b> is a proof assistant: it checked every step of the whole proof. “With compiled code” means that long computations ran outside its small trusted core. <b>Program</b> means an argument written for people, with a finite part that a program checks, <a href="#proof">for example like this</a>. <b>On paper</b> means an argument written for people. Dates are those of the paper, post or commit.</p>
-  <p class="note">Is your result missing, or is something wrong? <a href="{{thread}}">Tell us in the open thread</a>. <a href="data/results.json">The list as JSON</a></p>
+  <p class="note">{{tr:proved.note_marks}}</p>
+  <p class="note">{{tr:proved.note_missing}}</p>
 </section>
 
 <section id="open">
-  <h2>What is open</h2>
-  <p>For decades the big question was the highway conjecture: from every finite start, the ant ends up on the highway. It is false. These questions are open, as far as we know. Pick one and make it yours.</p>
+  <h2>{{t:open.heading}}</h2>
+  <p>{{t:open.intro}}</p>
   {{open}}
-  <p class="note"><a href="data/open.json">The questions as JSON</a></p>
+  <p class="note"><a href="data/open.json">{{t:open.json_link}}</a></p>
 </section>
 
 <section id="check">
-  <h2>Check a start of your own</h2>
-  <p>Paste the black squares of any start. Your browser runs the ant and then either finds the highway or proves that it never comes. Files in the <a href="https://github.com/oliverboersma/langtons-ant-4x4/blob/main/certificates/FORMAT.md">common format for highways</a> work too. The onset, where the highway begins, is the least number of steps T from which the square, the direction on arrival and the colour all repeat.</p>
+  <h2>{{t:check.heading}}</h2>
+  <p>{{tr:check.intro}}</p>
   <form id="try" data-repo="https://github.com/nasqret/langton">
     <div class="paste">
-      <label for="squares">Black squares</label>
-      <textarea id="squares" name="squares" rows="9" spellcheck="false" placeholder="One square per line as x y, with y pointing up. Lists such as (−2, 1), (1, 9), drawings made of X and ., and board files that begin with the row, column and direction of the ant work too."></textarea>
+      <label for="squares">{{t:check.label_squares}}</label>
+      <textarea id="squares" name="squares" rows="9" spellcheck="false" placeholder="{{t:check.placeholder}}"></textarea>
     </div>
     <div class="side">
     <div class="pose">
-      <label>Ant at x <input name="x" type="number" value="0" step="1"></label>
-      <label>y <input name="y" type="number" value="0" step="1"></label>
-      <label>facing <select name="heading"><option value="0">north</option><option value="1">east</option><option value="2">south</option><option value="3">west</option></select></label>
+      <label>{{t:check.label_x}} <input name="x" type="number" value="0" step="1"></label>
+      <label>{{t:check.label_y}} <input name="y" type="number" value="0" step="1"></label>
+      <label>{{t:check.label_facing}} <select name="heading"><option value="0">{{t:common.headings.0}}</option><option value="1">{{t:common.headings.1}}</option><option value="2">{{t:common.headings.2}}</option><option value="3">{{t:common.headings.3}}</option></select></label>
     </div>
-    <div class="row"><button type="submit" class="go">Check</button><button type="button" id="fill">Use the start shown above</button></div>
+    <div class="row"><button type="submit" class="go">{{t:check.submit}}</button><button type="button" id="fill">{{t:check.fill}}</button></div>
     <div id="tried" role="status"></div>
     </div>
   </form>
@@ -196,100 +198,101 @@
 
 <section id="race">
   <h2>{{race_title}}</h2>
-  <p>Every small square below is one black square of a published start. Each row links to its source. Grey rows were not records when they appeared.</p>
+  <p>{{t:race.intro}}</p>
   {{race}}
-  <p class="note">Times are those of the post or commit, in UTC. Counts above 100 are given as their authors report them. We checked the first start and every one under 100 ourselves.</p>
+  <p class="note">{{t:race.note}}</p>
 </section>
 
 <section id="compare">
-  <h2>Compare the starts</h2>
+  <h2>{{t:compare.heading}}</h2>
   <div class="scroll"><table class="compare">
     <thead><tr>
-      <th scope="col" aria-sort="ascending"><button type="button">Squares</button></th>
-      <th scope="col"><button type="button">Found by</button></th>
-      <th scope="col"><button type="button">Published, UTC</button></th>
-      <th scope="col"><button type="button">Box</button></th>
-      <th scope="col"><button type="button">Pattern sets in at step</button></th>
-      <th scope="col"><button type="button">Squares gained per double lap</button></th>
-      <th scope="col"><button type="button">Squares that can go</button></th>
-      <th scope="col">Checked by</th>
+      <th scope="col" aria-sort="ascending"><button type="button">{{t:compare.col_squares}}</button></th>
+      <th scope="col"><button type="button">{{t:compare.col_found_by}}</button></th>
+      <th scope="col"><button type="button">{{t:compare.col_published}}</button></th>
+      <th scope="col"><button type="button">{{t:compare.col_box}}</button></th>
+      <th scope="col"><button type="button">{{t:compare.col_settles}}</button></th>
+      <th scope="col"><button type="button">{{t:compare.col_gain}}</button></th>
+      <th scope="col"><button type="button">{{t:compare.col_spare}}</button></th>
+      <th scope="col">{{t:compare.col_checked_by}}</th>
     </tr></thead>
     <tbody>
 {{compare}}
     </tbody>
   </table></div>
-  <p class="note">A double lap is two circuits of the spiral. “Squares that can go” counts the starting squares you can remove one at a time without bringing the highway back.</p>
+  <p class="note">{{t:compare.note}}</p>
 </section>
 
 <section id="twelve">
   <h2>{{twelve_title}}</h2>
-  <p>Peiyuan Cai found the first one. The other 52, by offroad-ant, share its first six squares. They end in spirals of a few different kinds. We proved for each one that the highway never comes. Click a picture to watch it.</p>
+  <p>{{t:twelve.intro}}</p>
   <div class="thumbs">{{twelve}}</div>
-  <p class="note"><a href="data/twelve.json">All coordinates as JSON</a></p>
+  <p class="note"><a href="{{asset_prefix}}data/twelve.json">{{t:twelve.json_link}}</a></p>
 </section>
 
 <section id="proof">
-  <h2>How a finite check settles an infinite walk</h2>
+  <h2>{{t:proof.heading}}</h2>
   <div class="proof">
     <div class="steps">
-      <p>From some step on, the ant walks around a square frame and rebuilds it a little farther out each time. Take two circuits together and call them a double lap. Double lap number <i>m</i> always reads the same recipe of turns:</p>
+      <p>{{tr:proof.p1}}</p>
       <p class="formula"><i>Q<sub>m</sub></i> = <i>V</i><sup> <i>a</i><sub>1</sub>+<i>k</i><sub>1</sub><i>m</i></sup> <i>W</i><sub>1</sub> <i>V</i><sup> <i>a</i><sub>2</sub>+<i>k</i><sub>2</sub><i>m</i></sup> <i>W</i><sub>2</sub> … <i>V</i><sup> <i>a<sub>n</sub></i>+<i>k<sub>n</sub>m</i></sup> <i>W<sub>n</sub></i></p>
-      <p>Here <i>V</i> is one block of 32 turns that carries the ant four squares along a wall, and the <i>W<sub>i</sub></i> are fixed pieces for corners and joints. The walls grow, the pieces stay.</p>
+      <p>{{tr:proof.p2}}</p>
       <ol>
-        <li><b>Fold.</b> Push the left and right parts of the board four squares inwards, then the top and bottom parts. Squares that overlap have the same colour, and the board after a double lap lands on the board before it.</li>
-        <li><b>Match.</b> At every square the ant makes the same turns, in the same order, as it made at the folded square one double lap earlier.</li>
-        <li><b>Leftovers.</b> A few squares do not match. The check follows them through all later folds and confirms that the ant never reads them.</li>
-        <li><b>Conclude.</b> So one correct double lap forces the next, forever. The runs of <i>V</i> get longer without limit while the pieces between them stay different from <i>V</i>, so the turns never repeat with any period. A highway repeats every 104 turns.</li>
+        <li>{{tr:proof.step1}}</li>
+        <li>{{tr:proof.step2}}</li>
+        <li>{{tr:proof.step3}}</li>
+        <li>{{tr:proof.step4}}</li>
       </ol>
-      <p>Benjamin Gundersen introduced the folding argument for the first example. The form with double laps comes from offroad-ant, and Peiyuan Cai's three-page note explains it for 12 squares. This page does not rely on their programs. It uses two of our own, one in Python and one in your browser. <a href="{{repo}}/blob/main/tools/fold.py">Read the Python program</a></p>
-      <p class="row"><button type="button" id="checkall" class="go">Check all starts now</button></p>
+      <p>{{tr:proof.p3}}</p>
+      <p class="row"><button type="button" id="checkall" class="go">{{t:proof.check_all}}</button></p>
     </div>
     <figure>
-      <canvas id="folding" role="img" aria-label="The board after one double lap. Moving the slider folds the outer parts four squares inwards onto the board of the double lap before."></canvas>
-      <label for="fold">Fold the last double lap away</label>
+      <canvas id="folding" role="img" aria-label="{{t:proof.canvas_aria}}"></canvas>
+      <label for="fold">{{t:proof.slider_label}}</label>
       <input type="range" id="fold" min="0" max="100" value="0" data-board="{{fold_board}}">
-      <figcaption>The {{fold_count}}-square start after the first double lap of our check. Dashed lines show where it is cut and pushed together. <span class="key read"></span>read in the next double lap <span class="key odd"></span>leftovers, never read again</figcaption>
+      <figcaption>{{tr:proof.figcaption}}</figcaption>
     </figure>
   </div>
   <div class="scroll"><table class="checked" hidden>
-    <thead><tr><th scope="col">Squares</th><th scope="col">Found by</th><th scope="col">Checked from step</th><th scope="col">Positions in the pattern</th><th scope="col">Squares read</th><th scope="col">Leftovers</th><th scope="col">Result</th></tr></thead>
+    <thead><tr><th scope="col">{{t:proof.col_squares}}</th><th scope="col">{{t:proof.col_found_by}}</th><th scope="col">{{t:proof.col_checked_from}}</th><th scope="col">{{t:proof.col_positions}}</th><th scope="col">{{t:proof.col_read}}</th><th scope="col">{{t:proof.col_leftovers}}</th><th scope="col">{{t:proof.col_result}}</th></tr></thead>
     <tbody id="checked"></tbody>
   </table></div>
 </section>
 
 <section id="people">
-  <h2>People</h2>
-  <p>Would you like to work on this too, or to talk to the people below? <a href="{{thread}}">Join the open thread on GitHub</a>.</p>
+  <h2>{{t:people.heading}}</h2>
+  <p>{{tr:people.intro}}</p>
   {{people}}
 </section>
 
 <section id="updates">
-  <h2>Updates</h2>
-  <p>A program looks for new starts every two hours. <span class="live">Last sweep: <b class="swept">loading</b>.</span> Anything new shows up here first and joins the list above after someone has read the source and the start has passed our check.</p>
+  <h2>{{t:updates.heading}}</h2>
+  <p>{{tr:updates.intro}}</p>
   <div class="updates">
     <div>
-      <h3>New leads</h3>
-      <ul id="leads"><li>No unread leads.</li></ul>
-      <h3>Know a smaller one?</h3>
-      <p><a href="{{repo}}/issues/new">Tell us on GitHub</a>, or answer in the <a href="{{thread}}">open thread</a>, with the coordinates, the finder's name and a link. Posts on X cannot be read by the sweep, so please report those.</p>
+      <h3>{{t:updates.new_leads}}</h3>
+      <ul id="leads"><li>{{t:updates.no_leads}}</li></ul>
+      <h3>{{t:updates.know_smaller}}</h3>
+      <p>{{tr:updates.know_smaller_body}}</p>
     </div>
     <div>
-      <h3>Where the sweep looks</h3>
-      <div class="scroll"><table class="sources"><thead><tr><th scope="col">Source</th><th scope="col">Items</th><th scope="col">Last sweep</th></tr></thead><tbody id="sources"></tbody></table></div>
+      <h3>{{t:updates.where_looks}}</h3>
+      <div class="scroll"><table class="sources"><thead><tr><th scope="col">{{t:updates.col_source}}</th><th scope="col">{{t:updates.col_items}}</th><th scope="col">{{t:updates.col_last_sweep}}</th></tr></thead><tbody id="sources"></tbody></table></div>
     </div>
   </div>
 </section>
 
 <section id="links">
-  <h2>Links</h2>
+  <h2>{{t:links.heading}}</h2>
   {{links}}
 </section>
 </main>
 
 <footer>
-  <p>Kept by <a href="https://x.com/nasqret">Bartosz Naskręcki</a>, built with Claude Code. Every start belongs to its finders, named above. All pictures are drawn from the coordinates.</p>
+  <p>{{tr:footer.credit}}</p>
   <p>{{footer_links}}</p>
 </footer>
 <script type="application/json" id="boards">{{boards_json}}</script>
+<script type="application/json" id="i18n">{{i18n_json}}</script>
 </body>
 </html>
