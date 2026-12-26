@@ -1,6 +1,41 @@
 {
  "leads": [
   {
+   "url": "https://github.com/oliverboersma/langtons-ant-4x4",
+   "title": "oliverboersma/langtons-ant-4x4",
+   "source": "GitHub repositories",
+   "seen": "2026-12-26T22:43:07Z",
+   "status": "new",
+   "best": 12,
+   "changed": "2026-12-26T22:43:12Z"
+  },
+  {
+   "url": "https://github.com/hggy6frdch-hue/langton-wall-memory",
+   "title": "hggy6frdch-hue/langton-wall-memory",
+   "source": "GitHub repositories",
+   "seen": "2026-12-26T22:43:07Z",
+   "status": "new",
+   "best": 19,
+   "changed": "2026-12-26T22:41:32Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8105197037",
+   "title": "Answer by hggy6frdch-hue in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-26T22:43:07Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8105048313",
+   "title": "Answer by To-marigi in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-26T22:43:07Z",
+   "status": "new",
+   "best": null,
+   "mentions": 6
+  },
+  {
    "url": "https://github.com/henriquebalieiro/langton-ant-10-squares",
    "title": "henriquebalieiro/langton-ant-10-squares",
    "source": "GitHub repositories",
@@ -8,15 +43,6 @@
    "status": "new",
    "best": 9,
    "changed": "2026-12-26T21:28:24Z"
-  },
-  {
-   "url": "https://github.com/hggy6frdch-hue/langton-wall-memory",
-   "title": "hggy6frdch-hue/langton-wall-memory",
-   "source": "GitHub repositories",
-   "seen": "2026-12-26T22:06:09Z",
-   "status": "new",
-   "best": 19,
-   "changed": "2026-12-26T21:58:39Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8104270744",
@@ -176,15 +202,6 @@
    "seen": "2026-12-26T18:54:18Z",
    "status": "new",
    "best": null
-  },
-  {
-   "url": "https://github.com/oliverboersma/langtons-ant-4x4",
-   "title": "oliverboersma/langtons-ant-4x4",
-   "source": "GitHub repositories",
-   "seen": "2026-12-26T17:43:34Z",
-   "status": "new",
-   "best": 12,
-   "changed": "2026-12-26T17:24:34Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8099080055",
