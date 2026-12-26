@@ -41,6 +41,14 @@ EN_MONTHS_SHORT = (
     "", "Jan", "Feb", "Mar", "Apr", "May", "Jun",
     "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 )
+PL_MONTHS = (
+    "", "stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca",
+    "lipca", "sierpnia", "września", "października", "listopada", "grudnia",
+)
+PL_MONTHS_SHORT = (
+    "", "sty", "lut", "mar", "kwi", "maj", "cze",
+    "lip", "sie", "wrz", "paź", "lis", "gru",
+)
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -124,6 +132,18 @@ class Translator:
     def is_zh(self) -> bool:
         return self.locale.lower().startswith("zh")
 
+    @property
+    def is_ja(self) -> bool:
+        return self.locale.lower().startswith("ja")
+
+    @property
+    def is_pl(self) -> bool:
+        return self.locale.lower().startswith("pl")
+
+    @property
+    def is_cjk(self) -> bool:
+        return self.is_zh or self.is_ja
+
     def has(self, key: str) -> bool:
         return _lookup(self.ui, key) is not None
 
@@ -161,7 +181,7 @@ class Translator:
         return f"{n:,}"
 
     def words(self, n: int, lower: bool = False) -> str:
-        if self.is_zh:
+        if not self.locale.lower().startswith("en"):
             return str(n)
         w = EN_WORDS[n] if 0 <= n < len(EN_WORDS) else str(n)
         return w.lower() if lower else w
@@ -186,8 +206,11 @@ class Translator:
 
     def day(self, iso: str, year: bool = True, short: bool = False) -> str:
         d = self.parse_iso(iso)
-        if self.is_zh:
+        if self.is_cjk:
             return f"{d.year}年{d.month}月{d.day}日" if year else f"{d.month}月{d.day}日"
+        if self.is_pl:
+            month = PL_MONTHS_SHORT[d.month] if short else PL_MONTHS[d.month]
+            return f"{d.day} {month}" + (f" {d.year}" if year else "")
         month = EN_MONTHS_SHORT[d.month] if short else EN_MONTHS[d.month]
         return f"{d.day} {month}" + (f" {d.year}" if year else "")
 
@@ -195,15 +218,16 @@ class Translator:
         """Format '1992', '2026-12' or '2026-12-16'."""
         parts = text.split("-")
         if len(parts) == 1:
-            return f"{parts[0]}年" if self.is_zh else text
+            return f"{parts[0]}年" if self.is_cjk else text
         y, m = int(parts[0]), int(parts[1])
-        if self.is_zh:
+        if self.is_cjk:
             if len(parts) == 3:
                 return f"{y}年{m}月{int(parts[2])}日"
             return f"{y}年{m}月"
+        months = PL_MONTHS_SHORT if self.is_pl else EN_MONTHS_SHORT
         if len(parts) == 3:
-            return f"{int(parts[2])} {EN_MONTHS_SHORT[m]} {y}"
-        return f"{EN_MONTHS_SHORT[m]} {y}"
+            return f"{int(parts[2])} {months[m]} {y}"
+        return f"{months[m]} {y}"
 
     # --- data overlays ----------------------------------------------------------
 

@@ -2,21 +2,41 @@
   "default": "zh-CN",
   "fallback": "en",
   "locales": {
-    "en": {
-      "name": "English",
-      "nativeName": "English",
-      "htmlLang": "en",
-      "intlLocale": "en-GB",
-      "dir": "ltr",
-      "hreflang": "en"
-    },
     "zh-CN": {
       "name": "Simplified Chinese",
       "nativeName": "简体中文",
       "htmlLang": "zh-CN",
       "intlLocale": "zh-CN",
       "dir": "ltr",
-      "hreflang": "zh-Hans"
+      "hreflang": "zh-Hans",
+      "match": ["zh"]
+    },
+    "en": {
+      "name": "English",
+      "nativeName": "English",
+      "htmlLang": "en",
+      "intlLocale": "en-GB",
+      "dir": "ltr",
+      "hreflang": "en",
+      "match": ["en"]
+    },
+    "ja": {
+      "name": "Japanese",
+      "nativeName": "日本語",
+      "htmlLang": "ja",
+      "intlLocale": "ja-JP",
+      "dir": "ltr",
+      "hreflang": "ja",
+      "match": ["ja"]
+    },
+    "pl": {
+      "name": "Polish",
+      "nativeName": "Polski",
+      "htmlLang": "pl",
+      "intlLocale": "pl-PL",
+      "dir": "ltr",
+      "hreflang": "pl",
+      "match": ["pl"]
     }
   }
 }

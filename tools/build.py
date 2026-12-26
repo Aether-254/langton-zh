@@ -480,7 +480,7 @@ def compare(boards, tr=None):
         ]
         tds = "".join(f'<td data-value="{e(v)}">{t}</td>' for v, t in cells)
         text = tr.join_list(checked)
-        if not tr.is_zh and text:
+        if not tr.is_cjk and text:
             text = text[0].upper() + text[1:]
         rows.append(f"      <tr>{tds}<td>{e(text)}</td></tr>")
     return "\n".join(rows)
@@ -679,6 +679,25 @@ def locale_switcher(tr, locales, default_locale):
     )
 
 
+def locale_redirect(tr, locales, default_locale):
+    """Inline head script on root locale page to redirect first-time visitors by navigator.languages."""
+    if tr.locale != default_locale or len(locales) <= 1:
+        return ""
+    reg = tr.registry["locales"]
+    match_map = {code: reg[code].get("match", [code.lower()]) for code in locales}
+    d_json = json.dumps(default_locale)
+    m_json = json.dumps(match_map, separators=(",", ":"))
+    return (
+        f'<script>(function(){{try{{var d={d_json},m={m_json},s=localStorage.getItem("langton-locale");'
+        'if(s){if(s!==d&&m[s])location.replace(s+"/"+location.hash);return;}'
+        'var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];'
+        'for(var i=0;i<ls.length;i++){var tag=String(ls[i]||"").toLowerCase();'
+        'for(var k in m){var ps=m[k];for(var j=0;j<ps.length;j++){'
+        'if(tag===ps[j]||tag.indexOf(ps[j]+"-")===0){if(k!==d)location.replace(k+"/"+location.hash);return;}}}}'
+        '}catch(e){}}})();</script>'
+    )
+
+
 def hreflang_links(tr, locales, default_locale):
     reg = tr.registry["locales"]
     tags = []
@@ -718,6 +737,7 @@ def page(boards, people, private, tr=None, locales=None, default_locale="en", as
         "canonical_url": canonical,
         "hreflang_links": hreflang_links(tr, locales, default_locale),
         "locale_switcher": locale_switcher(tr, locales, default_locale),
+        "locale_redirect": locale_redirect(tr, locales, default_locale),
         "description": tr.t("meta.description"),
         "private_notice": f'<p class="private">{tr.te("common.private_notice")}</p>' if private else "",
         "best": best["id"],
@@ -743,7 +763,7 @@ def page(boards, people, private, tr=None, locales=None, default_locale="en", as
     raw = {
         "sign", "details", "road", "groups", "compare", "twelve", "race", "people", "links",
         "private_notice", "footer_links", "climb", "results", "open", "theorem_link",
-        "hreflang_links", "locale_switcher",
+        "hreflang_links", "locale_switcher", "locale_redirect",
     }
     text = (SITE / "page.html").read_text(encoding="utf-8")
     text = T_TAG_RE.sub(

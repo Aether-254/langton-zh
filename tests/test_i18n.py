@@ -73,16 +73,24 @@ class I18nCoreTests(unittest.TestCase):
 
             zh_html = (out / "index.html").read_text(encoding="utf-8")
             en_html = (out / "en/index.html").read_text(encoding="utf-8")
+            ja_html = (out / "ja/index.html").read_text(encoding="utf-8")
+            pl_html = (out / "pl/index.html").read_text(encoding="utf-8")
 
             self.assertIn('<html lang="zh-CN" dir="ltr">', zh_html)
             self.assertIn('<html lang="en" dir="ltr">', en_html)
-            self.assertNotIn("{{", en_html)
-            self.assertNotIn("{{", zh_html)
+            self.assertIn('<html lang="ja" dir="ltr">', ja_html)
+            self.assertIn('<html lang="pl" dir="ltr">', pl_html)
+            for doc in (zh_html, en_html, ja_html, pl_html):
+                self.assertNotIn("{{", doc)
+                self.assertIn("data-locale-switch", doc)
+            # Browser language auto-redirect only on root page
+            self.assertIn("navigator.languages", zh_html)
+            self.assertNotIn("navigator.languages", en_html)
+            self.assertNotIn("navigator.languages", ja_html)
+            self.assertNotIn("navigator.languages", pl_html)
             self.assertIn('href="site.css?v=', zh_html)
             self.assertIn('href="../site.css?v=', en_html)
             self.assertIn('src="../js/page.js?v=', en_html)
-            self.assertIn('data-locale-switch', en_html)
-            self.assertIn('data-locale-switch', zh_html)
 
             # Inline i18n JSON parses cleanly
             m = re.search(r'<script type="application/json" id="i18n">(.*?)</script>', zh_html, re.S)
