@@ -123,7 +123,7 @@
     "step2": "Run the ant backwards. Each step back changes the number of black squares by one, up or down.",
     "step3": "On its way back the ant soon follows a highway, and every 104 steps leave 12 more black squares. So the number climbs without end. It cannot skip a value on the way.",
     "step4": "Stop where the number is <i>n</i>. From this board the ant walks back to the 12 squares and then spirals forever.",
-    "credit": "Proved by Bartosz Naskręcki with OpenAI’s Codex on 24 December 2026, starting from Cai’s result. The whole proof is checked in Lean 4, down to its three standard axioms. It says nothing about fewer than 12. Since then offroad-ant has found starts with 11 and 10 squares, and <a href=\"#open-smallest\">how low it goes is open</a>.",
+    "credit": "Proved by Bartosz Naskręcki with OpenAI’s Codex on 24 December 2026, starting from Cai’s result. The whole proof is checked in Lean 4, down to its three standard axioms. It says nothing about fewer than 12. Since then offroad-ant has found starts with 11 and 10 squares, and a search for this page one with <a href=\"#9\">9</a>. <a href=\"#open-smallest\">How low it goes is open</a>.",
     "read_proof": "Read the proof",
     "see_boards": "See the boards from 12 to 741",
     "figure_heading": "Black squares, going back from Cai’s start",
@@ -258,6 +258,9 @@
     "checked_lean": "Lean",
     "checked_lean_reported": "Lean (reported)",
     "note": "A double lap is two circuits of the spiral. “Squares that can go” counts the starting squares you can remove one at a time without bringing the highway back."
+  },
+  "ten": {
+    "intro": "The first two are by offroad-ant. The other seventeen are by Henrique Balieiro, who had found fourteen of them before those two came out. All nineteen begin with the same three squares that the ant meets, and end in spirals of a few different kinds. We proved for each one that the highway never comes. Click a picture to watch it."
   },
   "twelve": {
     "title": "All {total} published starts with {count} squares",

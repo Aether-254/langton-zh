@@ -127,6 +127,49 @@
         "Jak go znaleziono i czego próbowano dla 9 pól",
         "Repozytorium"
       ]
+    },
+    "9": {
+      "story": "Znaleziony w wyszukiwaniu komputerowym prowadzonym z Claude Code.",
+      "where": "ta strona",
+      "licence": "Licencja BSD Zero Clause (0BSD)",
+      "proofs": [],
+      "links": [
+        "Plik z danymi"
+      ]
+    },
+    "10c": {
+      "story": "Pierwszy z siedemnastu stanów początkowych z 10 polami. Henrique Balieiro znalazł czternaście z nich wcześnie 25 grudnia, zanim ukazały się pierwsze dwa od offroad-ant, a wieczorem tego dnia opublikował szesnaście. Wszystkie dziewiętnaście zaczyna się od tych samych trzech pól, które napotyka mrówka: (2, 0), (3, 3) i (−2, 1). Udowodniliśmy wszystkie siedemnaście.",
+      "licence": "Nie podano licencji. Zamieszczono tutaj na prośbę autora.",
+      "more": "17 stanów",
+      "proofs": [
+        "Dowód autora w Lean 4"
+      ],
+      "links": [
+        "Wszystkie stany i notatki",
+        "Repozytorium"
+      ]
+    },
+    "10d": {
+      "story": "Ostatni z siedemnastu stanów i jedyny z własnym rodzajem spirali. Z każdym podwójnym okrążeniem przybywa w nim 232 czarnych pól, a w pozostałych szesnastu 216. Udowodniliśmy go.",
+      "licence": "Nie podano licencji. Zamieszczono tutaj na prośbę autora.",
+      "proofs": [
+        "Dowód autora w Lean 4"
+      ],
+      "links": [
+        "Wszystkie stany i notatki",
+        "Repozytorium"
+      ]
+    },
+    "9b": {
+      "story": "Drugi stan początkowy z 9 polami, 55 minut po pierwszym. Henrique Balieiro zachował pięć pól, które mrówka napotyka jako pierwsze w tamtym stanie, i wyszukał pozostałe. Siedem z dziewięciu pól jest wspólnych. To pierwszy stan z 9 polami, który ma opublikowany dowód w Lean. Nasz program go potwierdza.",
+      "licence": "Nie podano licencji. Zamieszczono tutaj na prośbę autora.",
+      "proofs": [
+        "Dowód autora w Lean 4"
+      ],
+      "links": [
+        "Wszystkie stany i notatki",
+        "Repozytorium"
+      ]
     }
   },
   "results": {
@@ -155,6 +198,14 @@
         "links": [
           "Artykuł",
           "Dowód w Lean"
+        ]
+      },
+      "9": {
+        "says": "Dziewięć czarnych pól wystarcza.",
+        "note": "Pierwszy stan miał dowód przeprowadzony programem. Henrique Balieiro znalazł drugi, wychodząc od pierwszych pięciu pól tamtego, i udowodnił go w Lean. Nasz własny program potwierdza oba.",
+        "links": [
+          "Pierwszy stan",
+          "Dowód drugiego stanu w Lean"
         ]
       },
       "10": {
@@ -604,7 +655,7 @@
     "items": {
       "smallest": {
         "question": "Jak mało czarnych pól wystarczy, by uniknąć autostrady?",
-        "known": "Najmniejszy znany stan początkowy ma {best}. Każda liczba od 10 w górę działa. Przy co najwyżej trzech czarnych polach mrówka zawsze trafia na autostradę. Odpowiedź leży więc między 4 a {best}. Jeśli wystarczają cztery, pięć lub sześć pól, jedno z nich leży dalej niż sześć pól od mrówki wzdłuż wiersza lub kolumny. Przy siedmiu polach jedno leży dalej niż pięć, a przy ośmiu lub dziewięciu dalej niż cztery. Kenichi Osaki sprawdził wszystkie pozostałe stany. 12 pól Caia nie da się skrócić przez usunięcie dwóch pól i dodanie jednego. Usunięcie trzech i dodanie dwóch jest w ogólności otwarte; Baris Ari udowodnił dla dwóch dużych grup takich stanów, że wszystkie trafiają na autostradę. Dla 51 stanów z 12 polami Aether-254 usunął dwa pola i dodał jedno na trasie mrówki, za każdym razem trafiając na autostradę — nasz własny program to potwierdza. Stany z 11 i 10 polami nie leżą blisko tych układów: dzielą z każdym z nich co najwyżej trzy pola.",
+        "known": "Najmniejszy znany stan początkowy ma {best}. Każda liczba od {best} w górę działa. Przy co najwyżej trzech czarnych polach mrówka zawsze trafia na autostradę. Odpowiedź leży więc między 4 a {best}. Jeśli wystarczają cztery, pięć lub sześć pól, jedno z nich leży dalej niż sześć pól od mrówki wzdłuż wiersza lub kolumny. Przy siedmiu polach jedno leży dalej niż pięć, a przy ośmiu dalej niż cztery. Kenichi Osaki sprawdził wszystkie pozostałe stany. 12 pól Caia nie da się skrócić przez usunięcie dwóch pól i dodanie jednego. Usunięcie trzech i dodanie dwóch jest w ogólności otwarte; Baris Ari udowodnił dla dwóch dużych grup takich stanów, że wszystkie trafiają na autostradę. Dla 51 stanów z 12 polami Aether-254 usunął dwa pola i dodał jedno na trasie mrówki, za każdym razem trafiając na autostradę — nasz własny program to potwierdza. Stany z 11 i 10 polami nie leżą blisko tych układów: dzielą z każdym z nich co najwyżej trzy pola.",
         "settle": "Stan początkowy z {below} lub mniejszą liczbą pól albo dowód, że taki nie istnieje.",
         "links": [
           "Wolne miejsca",
@@ -812,7 +863,7 @@
       "1": {
         "question": "Czy dla każdej liczby czarnych pól powyżej najmniejszej znanej istnieje stan bez autostrady?",
         "answer": "Tak.",
-        "text": "Każda liczba od 12 w górę działa, a stany offroad-ant dokładają 10 i 11.",
+        "text": "Każda liczba od 12 w górę działa, stany offroad-ant dokładają 10 i 11, a stan znaleziony dla tej strony dokłada 9.",
         "link_label": "Dowód"
       }
     }
@@ -893,7 +944,7 @@
     },
     "naskrecki": {
       "about": "Uniwersytet im. Adama Mickiewicza w Poznaniu",
-      "did": "Zszedł z 97 do 18 pól, budując nową, wolniej rosnącą spiralę. Z OpenAI Codex udowodnił, że każda liczba od 12 w górę działa. Prowadzi tę stronę.",
+      "did": "Zszedł z 97 do 18 pól, budując nową, wolniej rosnącą spiralę. Z OpenAI Codex udowodnił, że każda liczba od 12 w górę działa. Prowadzi tę stronę. Później doszedł do 9.",
       "links": [
         "Artykuł",
         "X"
@@ -1067,6 +1118,12 @@
       "links": [
         "Argument"
       ]
+    },
+    "balieiro": {
+      "did": "Znalazł siedemnaście kolejnych stanów z 10 polami, większość jeszcze przed publikacją pierwszych dwóch, oraz drugi stan z 9 polami. Każdy ma dowód w Lean.",
+      "links": [
+        "Stany i dowody w Lean"
+      ]
     }
   },
   "race": {
@@ -1120,6 +1177,15 @@
     },
     "2026-12-25T10:31:26Z|10": {
       "note": "Dwa stany różniące się jednym polem"
+    },
+    "2026-12-25T18:44:07Z|10": {
+      "note": "Szesnaście kolejnych stanów z 10 polami i jeszcze jeden o 22:16 UTC"
+    },
+    "2026-12-26T02:27:52Z|9": {
+      "note": "Znaleziony z Claude Code"
+    },
+    "2026-12-26T03:22:53Z|9": {
+      "note": "Drugi stan, z dowodem w Lean"
     }
   },
   "links": {
@@ -1162,6 +1228,10 @@
         [
           "gtjmpaamgdgtpdj/langton-ant-97",
           "97, 11 i 10 pól, Lean 4 bez bibliotek"
+        ],
+        [
+          "henriquebalieiro/langton-ant-10-squares",
+          "Siedemnaście stanów z 10 polami i jeden z 9, Lean 4 bez bibliotek"
         ],
         [
           "Peiyuan-Cai/langton-ant-spiral-12",
@@ -1305,6 +1375,10 @@
         [
           "Powitanie dla wszystkich pracujących nad mrówką",
           "Nasz otwarty wątek na GitHubie. Zapraszamy do udziału"
+        ],
+        [
+          "Ta strona po chińsku, japońsku i polsku",
+          "Przetłumaczona kopia z przełącznikiem języka, autor: Aether-254, od 26 grudnia"
         ],
         [
           "Wątek na Wolfram Community",

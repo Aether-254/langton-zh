@@ -123,7 +123,7 @@
     "step2": "Puść mrówkę wstecz. Każdy krok wstecz zmienia liczbę czarnych pól o dokładnie jeden, w górę lub w dół.",
     "step3": "Cofając się, mrówka wkrótce wchodzi na autostradę i co 104 kroki przybywa 12 czarnych pól. Liczba rośnie więc bez końca i nie może pominąć żadnej wartości po drodze.",
     "step4": "Zatrzymaj się, gdy liczba wynosi <i>n</i>. Z tej planszy mrówka dochodzi do 12 pól, a potem kręci spiralę w nieskończoność.",
-    "credit": "Udowodnione przez Bartosza Naskręckiego z OpenAI Codex 24 grudnia 2026 roku, na bazie wyniku Caia. Cały dowód zweryfikowano w Lean 4 (tylko trzy standardowe aksjomaty). Twierdzenie nic nie mówi o liczbach mniejszych niż 12; od tego czasu offroad-ant znalazł stany z 11 i 10 polami, a <a href=\"#open-smallest\">najmniejsza możliwa liczba pozostaje otwarta</a>.",
+    "credit": "Udowodnione przez Bartosza Naskręckiego z OpenAI Codex 24 grudnia 2026 roku, na bazie wyniku Caia. Cały dowód zweryfikowano w Lean 4 (tylko trzy standardowe aksjomaty). Twierdzenie nic nie mówi o liczbach mniejszych niż 12; od tego czasu offroad-ant znalazł stany z 11 i 10 polami, a wyszukiwanie prowadzone dla tej strony — stan z <a href=\"#9\">9</a> polami. <a href=\"#open-smallest\">Najmniejsza możliwa liczba pozostaje otwarta</a>.",
     "read_proof": "Przeczytaj dowód",
     "see_boards": "Zobacz plansze od 12 do 741",
     "figure_heading": "Czarne pola podczas cofania się ze stanu Caia",
@@ -143,7 +143,7 @@
     "always_highway": "<b>Zawsze autostrada.</b> Udowodnione dla jednego czarnego pola przez Hao Ke, dla dwóch przez imfinna i dla trzech przez Qunxing.",
     "free_heading": {
       "one": "To {free} miejsce jest wolne",
-      "other": "Te {free} miejsc jest wolnych"
+      "other": "Tych {free} miejsc jest wolnych"
     },
     "free_body": "Nikt nie opublikował stanu z 4 do {max_free} czarnymi polami unikającego autostrady ani dowodu, że taki nie istnieje. Znajdź go, a to miejsce będzie nosić Twoje imię.",
     "free_hints": "Dwie wskazówki: nie mieści się w kwadracie 5 × 5 razem z mrówką ({proof_link}). Przy co najwyżej sześciu polach nie mieści się w ramce 13 × 13 wokół mrówki, przy siedmiu w 11 × 11, a przy ośmiu lub dziewięciu w 9 × 9 ({counts_link}).",
@@ -258,6 +258,9 @@
     "checked_lean": "Lean",
     "checked_lean_reported": "Lean (zgłoszony)",
     "note": "Podwójne okrążenie to dwa obiegi spirali. „Zbędne pola” to liczba pól początkowych, które można usuwać pojedynczo bez powrotu autostrady."
+  },
+  "ten": {
+    "intro": "Pierwsze dwa znalazł offroad-ant. Pozostałych siedemnaście znalazł Henrique Balieiro, z czego czternaście jeszcze przed publikacją tamtych dwóch. Wszystkie dziewiętnaście zaczyna się od tych samych trzech pól, które napotyka mrówka, i przechodzi w kilka rodzajów spiral. Dla każdego udowodniliśmy, że autostrada nigdy nie powstaje. Kliknij miniaturę, aby obejrzeć."
   },
   "twelve": {
     "title": "Wszystkie {total} opublikowane stany z {count} polami",
