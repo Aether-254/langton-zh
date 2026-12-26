@@ -1,6 +1,39 @@
 {
  "leads": [
   {
+   "url": "https://github.com/blueprint202609/langton-ant-19",
+   "title": "blueprint202609/langton-ant-19",
+   "source": "GitHub repositories",
+   "seen": "2026-12-26T16:38:46Z",
+   "status": "new",
+   "best": 11,
+   "changed": "2026-12-26T16:08:47Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8096836170",
+   "title": "Answer by Aussiemini in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-26T16:38:46Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8096607971",
+   "title": "Answer by henriquebalieiro in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-26T16:38:46Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8096251424",
+   "title": "Answer by To-marigi in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-26T16:38:46Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/Aether-254/langtonsant",
    "title": "Aether-254/langtonsant",
    "source": "GitHub repositories",
@@ -40,15 +73,6 @@
    "seen": "2026-12-26T14:01:52Z",
    "status": "new",
    "best": null
-  },
-  {
-   "url": "https://github.com/blueprint202609/langton-ant-19",
-   "title": "blueprint202609/langton-ant-19",
-   "source": "GitHub repositories",
-   "seen": "2026-12-26T13:39:44Z",
-   "status": "new",
-   "best": 11,
-   "changed": "2026-12-26T13:33:02Z"
   },
   {
    "url": "https://github.com/xjhocc-ctrl/euclidean-phoenix-highways",
