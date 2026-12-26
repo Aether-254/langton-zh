@@ -35,6 +35,7 @@ export function createI18n(bundle = {}) {
       const n = params.count ?? params.n;
       if (n === 1 && 'one' in val) val = val.one;
       else if (n === 0 && 'zero' in val) val = val.zero;
+      else if ('few' in val && [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100)) val = val.few;
       else val = val.other;
     }
     if (typeof val !== 'string') return String(val);

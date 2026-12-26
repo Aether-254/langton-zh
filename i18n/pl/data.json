@@ -88,7 +88,7 @@
     "16": {
       "story": "Znaleziony przez przeszukiwanie komputerowe uruchomione z OpenAI Codex. Dzieli 11 pól z 12-polowym stanem początkowym autorstwa offroad-ant.",
       "licence": "Licencja BSD Zero Clause (0BSD)",
-      "where": "ta strona",
+      "where": "tej stronie",
       "proofs": [],
       "links": [
         "Plik z danymi"
@@ -130,7 +130,7 @@
     },
     "9": {
       "story": "Znaleziony w wyszukiwaniu komputerowym prowadzonym z Claude Code.",
-      "where": "ta strona",
+      "where": "tej stronie",
       "licence": "Licencja BSD Zero Clause (0BSD)",
       "proofs": [],
       "links": [
@@ -336,6 +336,15 @@
           "Notatki",
           "Gotowe przykłady",
           "Problem otwarty"
+        ]
+      },
+      "message": {
+        "says": "Skończony stan początkowy może nieść wiadomość. Dla każdego ciągu nieujemnych liczb całkowitych istnieje stan, z którego mrówka napotyka te liczby jedna po drugiej, gdy jej spirala rośnie. Nigdy nie buduje autostrady.",
+        "note": "Liczby to odległości między parami znaczników w jednej ścianie spirali w kształcie L. Narożnik wewnętrzny przesuwa się wzdłuż tej ściany i pochłania parę za parą. Po ostatniej parze spirala rośnie regularnie na zawsze. Stan z napisem „Hi” ma 6 944 czarne pola. Uruchomiliśmy go własnym programem, który dowodzi, że od kroku 30 611 692 jest to regularna spirala. Przeczytaliśmy twierdzenia w Lean, lecz nie kompilowaliśmy dowodu.",
+        "links": [
+          "Dowód w Lean",
+          "Stan z napisem „Hi”",
+          "Co udowodniono"
         ]
       },
       "squares": {
@@ -966,7 +975,7 @@
     },
     "aether": {
       "about": "Nazwa na GitHubie",
-      "did": "Podał osobny dowód w Lean dla jednego czarnego pola. Pokazał, że żaden skończony stan nie kończy na autostradzie o okresie poniżej 140 poza znaną 104-krokową. Udowodnił w Lean, że dwie nieskończone rodziny narożników wewnętrznych powtarzają się z okrążenia na okrążenie. Znalazł w ścianie spirali znaczniki kopiowane przez każde kolejne okrążenie. Udowodnił w Lean, że takie znaczniki mogą nieść dowolny ciąg bitów, że inny znacznik porusza się wzdłuż ściany w nieskończoność, że spirala może zachować zarys L, T lub plusa, że narożnik wewnętrzny może pochłonąć dowolnie wiele znaczników oraz że mrówka może odbudowywać nieskończenie wiele różnych ścian.",
+      "did": "Podał osobny dowód w Lean dla jednego czarnego pola. Pokazał, że żaden skończony stan nie kończy na autostradzie o okresie poniżej 140 poza znaną 104-krokową. Udowodnił w Lean, że dwie nieskończone rodziny narożników wewnętrznych powtarzają się z okrążenia na okrążenie. Znalazł w ścianie spirali znaczniki kopiowane przez każde kolejne okrążenie. Udowodnił w Lean, że takie znaczniki mogą nieść dowolny ciąg bitów, że inny znacznik porusza się wzdłuż ściany w nieskończoność, że spirala może zachować zarys L, T lub plusa, że narożnik wewnętrzny może pochłonąć dowolnie wiele znaczników, że skończony stan może nieść dowolny ciąg liczb, które mrówka odczytuje, oraz że mrówka może odbudowywać nieskończenie wiele różnych ścian.",
       "links": [
         "Projekt w Lean"
       ]

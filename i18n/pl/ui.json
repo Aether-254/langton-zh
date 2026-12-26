@@ -143,6 +143,7 @@
     "always_highway": "<b>Zawsze autostrada.</b> Udowodnione dla jednego czarnego pola przez Hao Ke, dla dwóch przez imfinna i dla trzech przez Qunxing.",
     "free_heading": {
       "one": "To {free} miejsce jest wolne",
+      "few": "Te {free} miejsca są wolne",
       "other": "Tych {free} miejsc jest wolnych"
     },
     "free_body": "Nikt nie opublikował stanu z 4 do {max_free} czarnymi polami unikającego autostrady ani dowodu, że taki nie istnieje. Znajdź go, a to miejsce będzie nosić Twoje imię.",
@@ -263,7 +264,7 @@
     "intro": "Pierwsze dwa znalazł offroad-ant. Pozostałych siedemnaście znalazł Henrique Balieiro, z czego czternaście jeszcze przed publikacją tamtych dwóch. Wszystkie dziewiętnaście zaczyna się od tych samych trzech pól, które napotyka mrówka, i przechodzi w kilka rodzajów spiral. Dla każdego udowodniliśmy, że autostrada nigdy nie powstaje. Kliknij miniaturę, aby obejrzeć."
   },
   "twelve": {
-    "title": "Wszystkie {total} opublikowane stany z {count} polami",
+    "title": "Wszystkie opublikowane stany z {count} polami: {total}",
     "intro": "Peiyuan Cai znalazł pierwszy. Pozostałe 52 (offroad-ant) dzielą z nim pierwsze sześć pól i przechodzą w kilka rodzajów spiral. Dla każdego udowodniliśmy, że autostrada nigdy nie powstaje. Kliknij miniaturę, aby obejrzeć.",
     "thumb_label": "Stan {index} ({by}), wzór od kroku {settles}",
     "json_link": "Wszystkie współrzędne jako JSON"
@@ -347,6 +348,7 @@
     "climb_bold": "{n} czarnych pól",
     "climb_before": {
       "one": ", {steps} krok przed stanem Caia.",
+      "few": ", {steps} kroki przed stanem Caia.",
       "other": ", {steps} kroków przed stanem Caia."
     },
     "climb_itself": ", sam stan Caia.",

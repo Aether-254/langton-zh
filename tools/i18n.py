@@ -163,6 +163,8 @@ class Translator:
                 val = val["one"]
             elif n == 0 and "zero" in val:
                 val = val["zero"]
+            elif "few" in val and isinstance(n, int) and n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
+                val = val["few"]  # Polish: 2 to 4, 22 to 24, but not 12 to 14
             else:
                 val = val["other"]
         if not isinstance(val, str):

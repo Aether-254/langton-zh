@@ -27,6 +27,10 @@ class I18nCoreTests(unittest.TestCase):
         self.assertEqual(zh.t("nav.every"), "任意数量")
 
         self.assertEqual(en.t("first.free_heading", count=1, free="one"), "This one place is free")
+        pl = i18n.Translator("pl")
+        self.assertEqual(pl.t("first.free_heading", count=4, free=4), "Te 4 miejsca są wolne")
+        for n in (5, 12):
+            self.assertEqual(pl.t("first.free_heading", count=n, free=n), f"Tych {n} miejsc jest wolnych")
         self.assertEqual(en.t("first.free_heading", count=6, free="six"), "These six places are free")
         self.assertEqual(zh.t("first.free_heading", count=6, free="6"), "这 6 个位置目前空缺")
 
