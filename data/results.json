@@ -686,23 +686,31 @@
     },
     {
      "id": "eleven",
-     "says": "Up to seven black squares in the 11 × 11 square around the ant, after at most 440,236 steps. These are 67,191,221,230 patterns.",
+     "says": "Up to eight black squares in the 11 × 11 square around the ant, after at most 497,007 steps. These are 966,940,701,145 patterns.",
      "by": [
       "tomarigi"
      ],
-     "when": "2026-12-25",
+     "when": "2026-12-26",
      "how": "program",
      "links": [
       [
-       "Results",
+       "What was run",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8105048313"
+      ],
+      [
+       "Exactly eight",
+       "https://github.com/To-marigi/langtons-ant-highway/tree/main/box11_k8"
+      ],
+      [
+       "Up to seven",
        "https://github.com/To-marigi/langtons-ant-highway/tree/main/box11_k7"
       ],
       [
-       "The plan, in Japanese",
-       "https://github.com/To-marigi/langtons-ant-highway/blob/dfddfc718a227ff315e69ee201ec454415a38afb/PREREG_box11_k7.md"
+       "The plan for eight, in Japanese",
+       "https://github.com/To-marigi/langtons-ant-highway/blob/e47a2ea/PREREG_box11_k8.md"
       ]
      ],
-     "note": "The slowest start has seven squares. Our own program confirms it, and ran a million others with seven, chosen at random. Nobody has repeated the whole count yet, and it has not been refereed."
+     "note": "With up to seven squares it takes at most 440,236 steps. The slowest start has eight. Our own program confirms both, and ran a million others with seven and a million with eight, chosen at random. Nobody has repeated the whole count yet, and it has not been refereed."
     },
     {
      "id": "around",
@@ -789,52 +797,61 @@
     },
     {
      "id": "box6",
-     "says": "Every pattern in a 6 × 6 square, for two places of the ant next to its middle. Each time these are 68,719,476,736 starts.",
+     "says": "Everything that fits into a 6 × 6 square together with the ant, after at most 500,148 steps. One pattern needs that many. With the four directions of the ant these are 9,895,604,649,984 starts.",
      "by": [
+      "tomarigi",
       "whosedreams",
       "mira"
      ],
-     "when": "2026-10-21",
+     "when": "2026-12-26",
      "how": "program",
      "links": [
+      [
+       "What was run",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8105048313"
+      ],
+      [
+       "Results, with a table of the 36 places",
+       "https://github.com/To-marigi/langtons-ant-highway/tree/main/box6_all"
+      ],
       [
        "One place, by whosedreams",
        "https://github.com/elder-plinius/V3R1T4S/pull/613"
       ],
       [
-       "The other, by Mira",
+       "Another, by Mira",
        "https://github.com/prestonericson7-lang/miras-ant"
       ]
      ],
-     "note": "whosedreams published the first on 21 October, Mira the second on 26 November 2026. The longest delay is 385,888 steps."
+     "note": "whosedreams ran the first place of the ant on 21 October, Mira the second on 26 November 2026. Kenichi Osaki ran all 36 and finds the same longest delays for these two. Our own program confirms the slowest start for each of the 36 places, and ran a million others, chosen at random. Nobody has repeated the whole count yet, and it has not been refereed."
     },
     {
      "id": "exits",
-     "says": "The ant has just left a 6 × 6 square upwards, through the left end of the top row. Whatever pattern the square then holds, the highway begins after at most 432,430 more steps. These are 68,719,476,736 patterns.",
+     "says": "The ant has just left a 6 × 6 square for the first time. Whatever pattern the square then holds, the highway begins after at most 500,146 more steps. Up to turns there are six places where it can leave, so these are 412,316,860,416 patterns.",
      "by": [
       "tomarigi"
      ],
-     "when": "2026-12-25",
+     "when": "2026-12-26",
      "how": "program",
      "links": [
       [
-       "What was run",
+       "Results",
+       "https://github.com/To-marigi/langtons-ant-highway/tree/main/box6_all"
+      ],
+      [
+       "The first of the six places",
        "https://github.com/nasqret/langton/issues/1#issuecomment-8069326316"
       ],
       [
-       "The program",
+       "The program for it",
        "https://github.com/To-marigi/langton-exit-checker"
       ],
       [
-       "Results",
-       "https://github.com/To-marigi/langton-exit-checker/tree/main/evidence"
-      ],
-      [
-       "The open question",
-       "#open-box6"
+       "What follows for the 6 × 6 square",
+       "#proved-box6"
       ]
      ],
-     "note": "The top row has six places where the ant can leave, and this is the first. The other three sides are the same, only turned. So the other five places would settle the whole 6 × 6 square, with the ant anywhere inside. It was Oliver Boersma's idea, for the 5 × 5 square, that first exits are enough. Our own program confirms the slowest pattern, and ran a million others, chosen at random. Nobody has repeated the whole count yet, and it has not been refereed."
+     "note": "The top row has six places where the ant can leave. The other three sides are the same, only turned. So these runs settle the whole 6 × 6 square, with the ant anywhere inside. It was Oliver Boersma's idea, for the 5 × 5 square, that first exits are enough."
     },
     {
      "id": "bars",
