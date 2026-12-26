@@ -1489,6 +1489,26 @@
       ]
      ],
      "note": "The squares repeat from step 1,076,356,698, the directions one step later, and the colours from step 1,076,356,750. Our own program finds the same three steps and proves that the highway lasts."
+    },
+    {
+     "id": "four-colours",
+     "says": "The four-colour ants LRRR and RLRR draw squares that grow for ever from suitable starts with one painted cell: 4 such starts for LRRR and 85 for RLRR. So from these starts they never build a highway.",
+     "by": [
+      "balieiro"
+     ],
+     "when": "2026-12-26",
+     "how": "program",
+     "links": [
+      [
+       "Starts, proof and programs",
+       "https://github.com/henriquebalieiro/langton-ant-10-squares/tree/a70c9c2d0cfeb75bfa86a4fc6c8346e1a7323928/four-colours"
+      ],
+      [
+       "Growing squares for longer rules, by Gajardo, Lutfalla and Rao",
+       "https://arxiv.org/abs/2409.10124"
+      ]
+     ],
+     "note": "What these two ants do on the empty grid is not known. Our own program walks all 89 starts for two million steps and finds the steps and the box of every cycle as in the table."
     }
    ]
   }
