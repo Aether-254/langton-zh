@@ -146,7 +146,7 @@ def sign(boards):
     first = [row(b, "The first", False) for b in boards if b.get("first")]
     best = boards[0]
     rest = [row(b, "Record" if (b["count"], b["published"]) == (best["count"], best["published"]) else "", b is best)
-            for b in boards if not b.get("first")]
+            for b in boards if not b.get("first") and not b.get("beside")]
     return "\n    ".join(["<h2>First start without a highway</h2>"] + first + ["<h2>Smallest starts since</h2>"] + rest)
 
 
@@ -571,7 +571,7 @@ def page(boards, people, private):
     small = min((b for b in boards if b["published"]), key=lambda b: b["facts"]["read"])
     slow, asked_by = busy(people)
     data = [{"id": b["id"], "credit": b["credit"], "ant": b["ant"], "heading": b["heading"], "black": b["black"],
-             "end": b["end"], "chapters": b["chapters"]} for b in boards]
+             "end": b["end"], "chapters": b["chapters"], **({"beside": b["beside"]} if b.get("beside") else {})} for b in boards]
     fields = {
         "description": ("In December 2026 Benjamin Gundersen found the first start from which Langton's ant never builds a highway. "
                         "Watch it and the smallest starts found since, see who found them and check every proof in your browser."),

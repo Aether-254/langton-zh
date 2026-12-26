@@ -576,7 +576,7 @@
    "short": "Aussiemini",
    "about": "GitHub name",
    "role": "lower",
-   "did": "Gave the full list of the squares that the ant never visits, for the first start with 10 black squares and for the three with nine, with an argument for the whole plane. Also showed that parts of the three starts with nine, plus one square anywhere, always lead to the highway, and how much one moving square can delay it. On the first evening of the busy ant found 22 slow starts, which took 24 places of the table.",
+   "did": "Gave the full list of the squares that the ant never visits, for the first start with 10 black squares and for the first three with nine, with an argument for the whole plane. Also showed that parts of these three, plus one square anywhere, always lead to the highway, and how much one moving square can delay it. On the first evening of the busy ant found 22 slow starts, which took 24 places of the table.",
    "links": [
     [
      "GitHub",

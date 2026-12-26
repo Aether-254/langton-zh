@@ -168,7 +168,7 @@
     },
     {
      "id": "unvisited9",
-     "says": "From each of the three starts with nine squares the ant never visits infinitely many squares, and all of them are known. From radius 15 on there are exactly four in every square ring around its first square.",
+     "says": "From each of the first three starts with nine squares the ant never visits infinitely many squares, and all of them are known. From radius 15 on there are exactly four in every square ring around its first square.",
      "by": [
       "aussiemini"
      ],
@@ -196,7 +196,7 @@
     },
     {
      "id": "backwards",
-     "says": "No other start with at most nine black squares makes the turns 400 to 11,999 of one of the three starts with nine, if they begin at its own turn 640 or earlier.",
+     "says": "No other start with at most nine black squares makes the turns 400 to 11,999 of one of the first three starts with nine, if they begin at its own turn 640 or earlier.",
      "by": [
       "aussiemini"
      ],
@@ -927,7 +927,7 @@
     },
     {
      "id": "near9",
-     "says": "Any of the three starts with nine squares without at least one of its squares, plus one black square anywhere, as long as this does not bring back the start itself.",
+     "says": "Any of the first three starts with nine squares without at least one of its squares, plus one black square anywhere, as long as this does not bring back the start itself.",
      "by": [
       "aussiemini"
      ],

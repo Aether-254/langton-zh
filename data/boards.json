@@ -4737,6 +4737,420 @@
     }
    ],
    "licence": "MIT"
+  },
+  {
+   "id": "9d",
+   "count": 9,
+   "visibility": "public",
+   "ant": [
+    0,
+    0
+   ],
+   "heading": 0,
+   "black": [
+    [
+     -11,
+     -1
+    ],
+    [
+     -7,
+     -1
+    ],
+    [
+     -2,
+     -4
+    ],
+    [
+     -2,
+     -2
+    ],
+    [
+     -1,
+     1
+    ],
+    [
+     -1,
+     3
+    ],
+    [
+     5,
+     -8
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     9,
+     2
+    ]
+   ],
+   "people": [
+    "naskrecki"
+   ],
+   "credit": "Bartosz Naskręcki",
+   "published": "2026-12-26T20:40:00Z",
+   "where": "this page",
+   "source": "https://nasqret.github.io/langton/#9d",
+   "tools": "Claude Code",
+   "story": "Found by a computer search run with Claude Code. It is one of four starts that have six of their nine squares in common. With the ant in the same place, none of them shares a black square with the first three starts with nine.",
+   "proofs": [],
+   "links": [
+    {
+     "label": "Start 5 with 9 squares",
+     "url": "https://nasqret.github.io/langton/#9e"
+    },
+    {
+     "label": "Start 6 with 9 squares",
+     "url": "https://nasqret.github.io/langton/#9f"
+    },
+    {
+     "label": "Start 7 with 9 squares",
+     "url": "https://nasqret.github.io/langton/#9g"
+    },
+    {
+     "label": "Data file",
+     "url": "https://github.com/nasqret/langton/blob/main/data/certificates/9d.json"
+    }
+   ],
+   "licence": "BSD Zero Clause License",
+   "more": "4 starts"
+  },
+  {
+   "id": "9e",
+   "count": 9,
+   "visibility": "public",
+   "ant": [
+    0,
+    0
+   ],
+   "heading": 0,
+   "black": [
+    [
+     -11,
+     -1
+    ],
+    [
+     -7,
+     -1
+    ],
+    [
+     -2,
+     -6
+    ],
+    [
+     -2,
+     -2
+    ],
+    [
+     -1,
+     1
+    ],
+    [
+     -1,
+     3
+    ],
+    [
+     5,
+     -8
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     9,
+     2
+    ]
+   ],
+   "people": [
+    "naskrecki"
+   ],
+   "credit": "Bartosz Naskręcki",
+   "published": "2026-12-26T20:40:00Z",
+   "where": "this page",
+   "source": "https://nasqret.github.io/langton/#9e",
+   "tools": "Claude Code",
+   "story": "Found by the same search as the start before it. Only one square is different: (−2, −6) instead of (−2, −4).",
+   "proofs": [],
+   "links": [
+    {
+     "label": "Start 4 with 9 squares",
+     "url": "https://nasqret.github.io/langton/#9d"
+    },
+    {
+     "label": "Start 6 with 9 squares",
+     "url": "https://nasqret.github.io/langton/#9f"
+    },
+    {
+     "label": "Start 7 with 9 squares",
+     "url": "https://nasqret.github.io/langton/#9g"
+    },
+    {
+     "label": "Data file",
+     "url": "https://github.com/nasqret/langton/blob/main/data/certificates/9e.json"
+    }
+   ],
+   "licence": "BSD Zero Clause License",
+   "beside": "9d"
+  },
+  {
+   "id": "9f",
+   "count": 9,
+   "visibility": "public",
+   "ant": [
+    0,
+    0
+   ],
+   "heading": 0,
+   "black": [
+    [
+     -11,
+     -3
+    ],
+    [
+     -8,
+     -2
+    ],
+    [
+     -2,
+     -4
+    ],
+    [
+     -2,
+     -2
+    ],
+    [
+     -1,
+     1
+    ],
+    [
+     -1,
+     3
+    ],
+    [
+     5,
+     -8
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     9,
+     2
+    ]
+   ],
+   "people": [
+    "naskrecki"
+   ],
+   "credit": "Bartosz Naskręcki",
+   "published": "2026-12-26T20:40:00Z",
+   "where": "this page",
+   "source": "https://nasqret.github.io/langton/#9f",
+   "tools": "Claude Code",
+   "story": "Found by the same search. Two squares are different from the first of these four: (−8, −2) and (−11, −3) instead of (−7, −1) and (−11, −1).",
+   "proofs": [],
+   "links": [
+    {
+     "label": "Start 4 with 9 squares",
+     "url": "https://nasqret.github.io/langton/#9d"
+    },
+    {
+     "label": "Start 5 with 9 squares",
+     "url": "https://nasqret.github.io/langton/#9e"
+    },
+    {
+     "label": "Start 7 with 9 squares",
+     "url": "https://nasqret.github.io/langton/#9g"
+    },
+    {
+     "label": "Data file",
+     "url": "https://github.com/nasqret/langton/blob/main/data/certificates/9f.json"
+    }
+   ],
+   "licence": "BSD Zero Clause License",
+   "beside": "9d"
+  },
+  {
+   "id": "9g",
+   "count": 9,
+   "visibility": "public",
+   "ant": [
+    0,
+    0
+   ],
+   "heading": 0,
+   "black": [
+    [
+     -11,
+     -3
+    ],
+    [
+     -8,
+     -2
+    ],
+    [
+     -2,
+     -6
+    ],
+    [
+     -2,
+     -2
+    ],
+    [
+     -1,
+     1
+    ],
+    [
+     -1,
+     3
+    ],
+    [
+     5,
+     -8
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     9,
+     2
+    ]
+   ],
+   "people": [
+    "naskrecki"
+   ],
+   "credit": "Bartosz Naskręcki",
+   "published": "2026-12-26T20:40:00Z",
+   "where": "this page",
+   "source": "https://nasqret.github.io/langton/#9g",
+   "tools": "Claude Code",
+   "story": "Found by the same search. It takes the changed square of the second one and the two changed squares of the third one of these four.",
+   "proofs": [],
+   "links": [
+    {
+     "label": "Start 4 with 9 squares",
+     "url": "https://nasqret.github.io/langton/#9d"
+    },
+    {
+     "label": "Start 5 with 9 squares",
+     "url": "https://nasqret.github.io/langton/#9e"
+    },
+    {
+     "label": "Start 6 with 9 squares",
+     "url": "https://nasqret.github.io/langton/#9f"
+    },
+    {
+     "label": "Data file",
+     "url": "https://github.com/nasqret/langton/blob/main/data/certificates/9g.json"
+    }
+   ],
+   "licence": "BSD Zero Clause License",
+   "beside": "9d"
+  },
+  {
+   "id": "18b",
+   "count": 18,
+   "visibility": "public",
+   "ant": [
+    0,
+    0
+   ],
+   "heading": 0,
+   "black": [
+    [
+     -1,
+     1
+    ],
+    [
+     -1,
+     2
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     6
+    ]
+   ],
+   "people": [
+    "naskrecki"
+   ],
+   "credit": "Bartosz Naskręcki",
+   "published": "2026-12-26T20:40:00Z",
+   "where": "this page",
+   "source": "https://nasqret.github.io/langton/#18b",
+   "tools": "Claude Code",
+   "story": "Found by a computer search run with Claude Code. Together with the ant it fits into a 9 × 9 square. Every other start in this collection needs at least an 11 × 11 square.",
+   "proofs": [],
+   "links": [
+    {
+     "label": "Data file",
+     "url": "https://github.com/nasqret/langton/blob/main/data/certificates/18b.json"
+    }
+   ],
+   "licence": "BSD Zero Clause License",
+   "more": "smallest square"
   }
  ]
 }

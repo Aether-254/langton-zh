@@ -56,7 +56,7 @@ function open(b, { play = false, push = false } = {}) {
   current = b;
   edit(false);
   for (const a of $$('.sign a')) {
-    if (a.dataset.board === b.id) a.setAttribute('aria-current', 'true');
+    if (a.dataset.board === (b.beside ?? b.id)) a.setAttribute('aria-current', 'true');
     else a.removeAttribute('aria-current');
   }
   for (const a of $$('.board')) {
