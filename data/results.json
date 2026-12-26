@@ -372,7 +372,7 @@
     },
     {
      "id": "written",
-     "says": "A mark that every later lap copies into the new wall can be made during a run. Flip three squares in a wall of the 19-square spiral after 1,200,000 steps. After every two laps the mark is back, four squares farther out, for ever. This is proved for 18 places in the west wall, for 79 in the north wall and for all 55 of one kind in the east wall, each alone, and for rows of three to twelve marks at once. One flip next to a mark reads it: the ant then comes 28 steps later than without the mark.",
+     "says": "A mark that every later lap copies into the new wall can be made during a run. Flip three squares in a wall of the 19-square spiral after 1,200,000 steps. After every two laps the mark is back, four squares farther out, for ever. This is proved for 18 places in the west wall, for 79 in the north wall and for all 55 of one kind in the east wall, each alone, for rows of three to twelve marks at once, and in the south wall for rows of any length. One flip next to a mark reads it: the ant then comes 28 steps later than without the mark.",
      "by": [
       "ellwood"
      ],
@@ -388,12 +388,12 @@
        "https://github.com/hggy6frdch-hue/langton-wall-memory/blob/45404c7b56dc1b4c7f6449483cb4ac819b8fb3e2/lean/V213CopyClosure.lean"
       ],
       [
-       "All examples, sections 7 to 16",
-       "https://github.com/hggy6frdch-hue/langton-wall-memory/blob/16a21090bf9b97fafd6b9267e68daaafb22381f8/README.md#7-copy-type-joint-permanence-for-one-instance-class-b-external-dependency-annotated"
+       "All examples, sections 7 to 17",
+       "https://github.com/hggy6frdch-hue/langton-wall-memory/blob/64fb689d6e48250f2dd71866ad70e08c8837fd81/README.md#7-copy-type-joint-permanence-for-one-instance-class-b-external-dependency-annotated"
       ],
       [
        "What is proved, and what is not",
-       "https://github.com/nasqret/langton/issues/1#issuecomment-8098230209"
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8101684302"
       ],
       [
        "The first example, by Aether-254",
@@ -408,7 +408,7 @@
        "https://github.com/nasqret/langton/issues/1#issuecomment-8055673868"
       ]
      ],
-     "note": "Aether-254 found this kind of mark and gave the first example, Maren Ellwood proved it. The marks of a row are 12 squares apart. In the north wall one argument now covers 55 places in a row, 23 of them new. The proof about reading has a condition that the author names: the marked wall must already look as expected. Nothing is published yet on rows of 13 and more, on how marks act on each other, and on reading several marks. Kenichi Osaki built three of the proofs again and confirms them. In our own simulation the first 78 examples and the 23 new places hold for 56 million steps, and reading works in each of 400 double laps in a row. We have read the main statements about the north wall and about reading, but not built these files. For the 55 places in the east wall and the longer rows we have read only the author's summary."
+     "note": "Aether-254 found this kind of mark and gave the first example, Maren Ellwood proved it. The marks of a row are 12 squares apart. In the north wall one argument now covers 55 places in a row, 23 of them new. A row in the south wall may have any number of marks. They are all made at one step, late enough for the wall to have room for them. For up to 20 marks step 1,381,800 is late enough. The general proof about reading has a condition that the author names: the marked wall must already look as expected. For one place in the west wall it is proved that the mark can be read after every two laps, for ever. Still open are how marks act on each other, and reading several marks. Kenichi Osaki built three of the proofs again and confirms them. In our own simulation the first 78 examples and the 23 new places hold for 56 million steps, rows of 12 to 30 marks in the south wall hold for 30 to 60 double laps, and reading works in each of 400 double laps in a row. We have read the main statements about the north wall, the south wall and reading, but not built these files. For the 55 places in the east wall and the longer rows we have read only the author's summary."
     },
     {
      "id": "moving",
@@ -1039,6 +1039,10 @@
        "https://github.com/Aussiemini/langton-spirals/blob/5f5c979005551f4642c324491fa74b7038bec6f8/ReturnChains/End.md"
       ],
       [
+       "How fast a walk can cross that ground",
+       "https://github.com/Aussiemini/langton-spirals/blob/f04a396c762c463670745f53246c7156883a0675/Speed640/README.md"
+      ],
+      [
        "First posted here",
        "https://github.com/nasqret/langton/issues/1#issuecomment-8098411668"
       ],
@@ -1047,7 +1051,7 @@
        "#proved-jumps"
       ]
      ],
-     "note": "We checked both parts with programs of our own. One repeats the argument for every q. The other ran the first family for q = 0 to 150 and 43 rows of one to eight boards directly. Everything agrees. The second note looks at the ground that the thirteenth return leaves behind. Five known kinds of regular walks can cross it in 23 ways, and none of them comes back. Any other regular walk that reads the middle of this ground must move by a multiple of 32 columns and 32 rows in each of its periods. Our own programs find the same. The argument is not in Lean and has not been refereed. Whether one moving square can cause any number of returns is open."
+     "note": "We checked both parts with programs of our own. One repeats the argument for every q. The other ran the first family for q = 0 to 150 and 43 rows of one to eight boards directly. Everything agrees. The second note looks at the ground that the thirteenth return leaves behind. Five known kinds of regular walks can cross it in 23 ways, and none of them comes back. Any other regular walk that reads the middle of this ground must move by a multiple of 32 columns and 32 rows in each of its periods. Our own programs find the same. Aussiemini also proved that a walk that repeats on this ground needs at least 10 steps for every diagonal it moves forward. With a sharper count of the detours behind the front, two programs of our own get 11. The arguments are not in Lean and have not been refereed. Whether one moving square can cause any number of returns is open."
     },
     {
      "id": "random",
