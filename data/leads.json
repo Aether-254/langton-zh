@@ -1,11 +1,86 @@
 {
  "leads": [
   {
+   "url": "https://github.com/henriquebalieiro/langton-ant-10-squares",
+   "title": "henriquebalieiro/langton-ant-10-squares",
+   "source": "GitHub repositories",
+   "seen": "2026-12-26T17:43:34Z",
+   "status": "new",
+   "best": 9,
+   "changed": "2026-12-26T17:30:40Z"
+  },
+  {
+   "url": "https://github.com/oliverboersma/langtons-ant-4x4",
+   "title": "oliverboersma/langtons-ant-4x4",
+   "source": "GitHub repositories",
+   "seen": "2026-12-26T17:43:34Z",
+   "status": "new",
+   "best": 12,
+   "changed": "2026-12-26T17:24:34Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8099080055",
+   "title": "Answer by henriquebalieiro in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-26T17:43:34Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8099043192",
+   "title": "Answer by Aussiemini in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-26T17:43:34Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://hexagonmath.org/abs/2612.08547v1",
+   "title": "Two nine-square and seventeen ten-square initial configurations for Langton's ant without a highway",
+   "source": "Hexagon",
+   "seen": "2026-12-26T17:43:34Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8098543339",
+   "title": "Answer by hggy6frdch-hue in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-26T17:08:57Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8098411668",
+   "title": "Answer by Aussiemini in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-26T17:01:07Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8098230209",
+   "title": "Answer by hggy6frdch-hue in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-26T17:01:07Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/hggy6frdch-hue/langton-wall-memory",
+   "title": "hggy6frdch-hue/langton-wall-memory",
+   "source": "GitHub repositories",
+   "seen": "2026-12-26T16:49:33Z",
+   "status": "new",
+   "best": 19,
+   "changed": "2026-12-26T16:49:37Z"
+  },
+  {
    "url": "https://github.com/blueprint202609/langton-ant-19",
    "title": "blueprint202609/langton-ant-19",
    "source": "GitHub repositories",
-   "seen": "2026-12-26T16:38:46Z",
-   "status": "new",
+   "seen": "2026-12-26T16:40:06Z",
+   "status": "reviewed",
    "best": 11,
    "changed": "2026-12-26T16:08:47Z"
   },
@@ -13,24 +88,24 @@
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8096836170",
    "title": "Answer by Aussiemini in our repository",
    "source": "GitHub issues and answers to us",
-   "seen": "2026-12-26T16:38:46Z",
-   "status": "new",
+   "seen": "2026-12-26T15:47:34Z",
+   "status": "reviewed",
    "best": null
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8096607971",
    "title": "Answer by henriquebalieiro in our repository",
    "source": "GitHub issues and answers to us",
-   "seen": "2026-12-26T16:38:46Z",
-   "status": "new",
+   "seen": "2026-12-26T15:47:34Z",
+   "status": "reviewed",
    "best": null
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8096251424",
    "title": "Answer by To-marigi in our repository",
    "source": "GitHub issues and answers to us",
-   "seen": "2026-12-26T16:38:46Z",
-   "status": "new",
+   "seen": "2026-12-26T15:15:49Z",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -38,7 +113,7 @@
    "title": "Aether-254/langtonsant",
    "source": "GitHub repositories",
    "seen": "2026-12-26T14:52:32Z",
-   "status": "new",
+   "status": "reviewed",
    "best": 12,
    "changed": "2026-12-26T14:46:17Z"
   },
@@ -47,7 +122,7 @@
    "title": "Answer by Aussiemini in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-26T14:52:32Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -55,7 +130,7 @@
    "title": "Answer by Aussiemini in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-26T14:52:32Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -63,7 +138,7 @@
    "title": "Aussiemini/langton-spirals",
    "source": "GitHub repositories",
    "seen": "2026-12-26T14:01:52Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -71,7 +146,7 @@
    "title": "Answer by Aussiemini in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-26T14:01:52Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -79,7 +154,7 @@
    "title": "xjhocc-ctrl/euclidean-phoenix-highways",
    "source": "GitHub repositories",
    "seen": "2026-12-26T13:39:44Z",
-   "status": "new",
+   "status": "ignored",
    "best": null
   },
   {
@@ -87,7 +162,7 @@
    "title": "Answer by Aussiemini in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-26T13:39:44Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -95,7 +170,7 @@
    "title": "Answer by Aussiemini in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-26T13:39:44Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -103,50 +178,23 @@
    "title": "Answer by hggy6frdch-hue in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-26T13:39:44Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
-  },
-  {
-   "url": "https://github.com/oliverboersma/langtons-ant-4x4",
-   "title": "oliverboersma/langtons-ant-4x4",
-   "source": "GitHub repositories",
-   "seen": "2026-12-26T12:30:32Z",
-   "status": "new",
-   "best": 12,
-   "changed": "2026-12-26T11:37:26Z"
-  },
-  {
-   "url": "https://github.com/hggy6frdch-hue/langton-wall-memory",
-   "title": "hggy6frdch-hue/langton-wall-memory",
-   "source": "GitHub repositories",
-   "seen": "2026-12-26T12:30:32Z",
-   "status": "new",
-   "best": 19,
-   "changed": "2026-12-26T11:56:39Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8092361580",
    "title": "Answer by hggy6frdch-hue in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-26T12:30:32Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
-  },
-  {
-   "url": "https://github.com/henriquebalieiro/langton-ant-10-squares",
-   "title": "henriquebalieiro/langton-ant-10-squares",
-   "source": "GitHub repositories",
-   "seen": "2026-12-26T11:16:43Z",
-   "status": "new",
-   "best": 9,
-   "changed": "2026-12-26T10:56:47Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8084034383",
    "title": "Answer by henriquebalieiro in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-26T04:05:07Z",
-   "status": "new",
+   "status": "reviewed",
    "best": 9,
    "board": {
     "black": [
@@ -199,7 +247,7 @@
    "title": "Answer by Aether-254 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-26T03:54:39Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {

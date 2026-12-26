@@ -112,7 +112,7 @@
    "short": "Ellwood",
    "about": "Pen name",
    "role": "race",
-   "did": "Gave starts with 231, 221 and 220 squares, each with a Lean proof. Proved in Lean that a pattern written into a wall of a spiral stays there for ever, and that every later lap copies marks of the kind that Aether-254 found. So far this is proved for more than 120 single marks, and for rows of three to twelve at once.",
+   "did": "Gave starts with 231, 221 and 220 squares, each with a Lean proof. Proved in Lean that a pattern written into a wall of a spiral stays there for ever, and that every later lap copies marks of the kind that Aether-254 found. So far this is proved for more than 150 single marks, and for rows of three to twelve at once. Showed how one flip can read such a mark.",
    "links": [
     [
      "Code and Lean proof",
@@ -576,7 +576,7 @@
    "short": "Aussiemini",
    "about": "GitHub name",
    "role": "lower",
-   "did": "Gave the full list of the squares that the ant never visits, for the first start with 10 black squares and for the three with nine, with an argument for the whole plane. Also showed that parts of the three starts with nine, plus one square anywhere, always lead to the highway.",
+   "did": "Gave the full list of the squares that the ant never visits, for the first start with 10 black squares and for the three with nine, with an argument for the whole plane. Also showed that parts of the three starts with nine, plus one square anywhere, always lead to the highway, and how much one moving square can delay it.",
    "links": [
     [
      "GitHub",
