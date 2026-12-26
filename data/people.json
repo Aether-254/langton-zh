@@ -112,7 +112,7 @@
    "short": "Ellwood",
    "about": "Pen name",
    "role": "race",
-   "did": "Gave starts with 231, 221 and 220 squares, each with a Lean proof. Proved in Lean that a pattern written into a wall of a spiral stays there for ever, and that every later lap copies marks of the kind that Aether-254 found. So far this is proved for more than 150 single marks, and for rows of three to twelve at once. Showed how one flip can read such a mark.",
+   "did": "Gave starts with 231, 221 and 220 squares, each with a Lean proof. Proved in Lean that a pattern written into a wall of a spiral stays there for ever, and that every later lap copies marks of the kind that Aether-254 found. So far this is proved for more than 150 single marks, for rows of three to twelve at once, and in one wall for rows of any length. Showed how one flip can read such a mark.",
    "links": [
     [
      "Code and Lean proof",
@@ -576,7 +576,7 @@
    "short": "Aussiemini",
    "about": "GitHub name",
    "role": "lower",
-   "did": "Gave the full list of the squares that the ant never visits, for the first start with 10 black squares and for the three with nine, with an argument for the whole plane. Also showed that parts of the three starts with nine, plus one square anywhere, always lead to the highway, and how much one moving square can delay it.",
+   "did": "Gave the full list of the squares that the ant never visits, for the first start with 10 black squares and for the first three with nine, with an argument for the whole plane. Also showed that parts of these three, plus one square anywhere, always lead to the highway, and how much one moving square can delay it. On the first evening of the busy ant found 22 slow starts, which took 24 places of the table.",
    "links": [
     [
      "GitHub",
@@ -585,6 +585,38 @@
     [
      "The unvisited squares, ten",
      "https://github.com/nasqret/langton/issues/1#issuecomment-8067782045"
+    ]
+   ]
+  },
+  {
+   "id": "tarpin",
+   "name": "Malo Tarpin",
+   "short": "Malo Tarpin",
+   "about": "@MaloTarpin on Mastodon",
+   "role": "lower",
+   "did": "Asked for a busy ant number: how long can the ant go before it settles, for a given number of black squares? The table of the busy ant goes back to this question.",
+   "links": [
+    [
+     "The question",
+     "https://mathstodon.xyz/@MaloTarpin/117853395367565293"
+    ]
+   ]
+  },
+  {
+   "id": "cyj",
+   "name": "cyj-hashtag",
+   "short": "cyj-hashtag",
+   "about": "GitHub name",
+   "role": "lower",
+   "did": "Found a black line that the ant sweeps for ever, as long as one end finds a new black square in every cycle, and asks for an end that needs none. That would give a second highway.",
+   "links": [
+    [
+     "GitHub",
+     "https://github.com/cyj-hashtag"
+    ],
+    [
+     "The line",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8100774038"
     ]
    ]
   }

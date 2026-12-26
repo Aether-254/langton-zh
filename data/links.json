@@ -226,7 +226,7 @@
     [
      "Aussiemini/langton-spirals",
      "https://github.com/Aussiemini/langton-spirals",
-     "The three starts with nine squares: which squares the ant never visits, and what one more black square does. Also 16 families in which one moving square delays the highway. Notes, Java and Python"
+     "The first three starts with nine squares: which squares the ant never visits, and what one more black square does. Also 16 families in which one moving square delays the highway. Notes, Java and Python"
     ]
    ]
   },
@@ -237,11 +237,6 @@
      "Hello to everyone who works on the ant",
      "https://github.com/nasqret/langton/issues/1",
      "Our open thread on GitHub. Please join in"
-    ],
-    [
-     "This page in Chinese, Japanese and Polish",
-     "https://langton.abnt.it/",
-     "A translated copy with a language switch, by Aether-254, first taken on 26 December"
     ],
     [
      "Wolfram Community thread",

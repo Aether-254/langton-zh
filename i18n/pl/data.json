@@ -179,6 +179,53 @@
         "Wszystkie stany i jak je znaleziono",
         "Repozytorium"
       ]
+    },
+    "9d": {
+      "licence": "Licencja BSD Zero Clause (0BSD)",
+      "where": "tej stronie",
+      "links": [
+        null,
+        null,
+        null,
+        "Plik z danymi"
+      ]
+    },
+    "9e": {
+      "licence": "Licencja BSD Zero Clause (0BSD)",
+      "where": "tej stronie",
+      "links": [
+        null,
+        null,
+        null,
+        "Plik z danymi"
+      ]
+    },
+    "9f": {
+      "licence": "Licencja BSD Zero Clause (0BSD)",
+      "where": "tej stronie",
+      "links": [
+        null,
+        null,
+        null,
+        "Plik z danymi"
+      ]
+    },
+    "9g": {
+      "licence": "Licencja BSD Zero Clause (0BSD)",
+      "where": "tej stronie",
+      "links": [
+        null,
+        null,
+        null,
+        "Plik z danymi"
+      ]
+    },
+    "18b": {
+      "licence": "Licencja BSD Zero Clause (0BSD)",
+      "where": "tej stronie",
+      "links": [
+        "Plik z danymi"
+      ]
     }
   },
   "results": {
@@ -264,13 +311,19 @@
         ]
       },
       "unvisited9": {
-        "says": "Z każdego z trzech stanów z dziewięcioma polami mrówka nigdy nie odwiedza nieskończenie wielu pól i wszystkie są znane. Od promienia 15 w każdym kwadratowym pierścieniu wokół pola startowego mrówki są ich dokładnie cztery.",
         "note": "Dla każdego N ≥ 14 kwadrat od −N do N zawiera ich odpowiednio 4N − 31, 4N − 29 i 4N − 30 dla trzech stanów. Najczęściej odwiedzane jest pole (5, 3), 23 razy. Daleko od środka jedna czwarta wszystkich pól jest odwiedzana dwa razy, połowa cztery razy, a jedna czwarta sześć razy. Porównaliśmy listy i liczby z naszą własną symulacją do promienia 600. Dla całej płaszczyzny argument korzysta z regularnych podwójnych okrążeń, które nasz program dowodzi dla wszystkich trzech stanów. Argument nie jest zapisany w Lean i nie był recenzowany.",
         "links": [
           "Listy i argument",
           "Program",
           "Pierwsza publikacja",
           "Trzy stany początkowe"
+        ]
+      },
+      "backwards": {
+        "links": [
+          "Argument",
+          "Program",
+          "Pierwsza publikacja"
         ]
       },
       "outlines": {
@@ -532,13 +585,12 @@
         ]
       },
       "near9": {
-        "says": "Dowolny z trzech stanów z dziewięcioma polami bez co najmniej jednego ze swoich pól, plus jedno czarne pole w dowolnym miejscu, o ile nie odtwarza to samego stanu.",
-        "note": "Zatem stan z ośmioma polami, który unika autostrady, dzieli z każdym z tych trzech co najwyżej sześć pól, jeśli mrówka startuje w tym samym miejscu. Część skończoną, 2 481 008 plansz, powtórzyliśmy własnym programem, a każdą nieskończoną rodzinę uruchomiliśmy dla jej 60 najmniejszych odległości, co dało kolejne 1 685 640 plansz. Jedna z rodzin ma pięć czarnych pól. Za każdym przesunięciem jej ostatniego pola o (−2, −2) autostrada zaczyna się 416 kroków później, w kroku 174 207 + 416n. Sprawdziliśmy to dla każdego n do 400.",
         "links": [
           "Argument",
           "Program",
           "Pierwsza publikacja",
-          "Metoda, autor: Baris Ari"
+          "Metoda, autor: Baris Ari",
+          null
         ]
       },
       "delays": {
@@ -562,6 +614,7 @@
       "returns": {
         "links": [
           "Argument",
+          null,
           null,
           null,
           "Pierwsza publikacja",
@@ -608,6 +661,11 @@
         "links": [
           "Prędkość",
           "Prędkość i autostrady"
+        ]
+      },
+      "line": {
+        "links": [
+          "Pierwsza publikacja"
         ]
       },
       "unbounded": {
@@ -723,6 +781,12 @@
           "Certyfikat",
           "Druga weryfikacja, autor: Liam Welsh"
         ]
+      },
+      "four-colours": {
+        "links": [
+          null,
+          null
+        ]
       }
     }
   },
@@ -754,10 +818,10 @@
       },
       "second": {
         "question": "Czy istnieje druga autostrada?",
-        "known": "Powtarzałaby się po parzystej liczbie kroków, co najmniej 140, i za każdym razem zyskiwała wielokrotność czterech czarnych pól. Aether-254 nie znajduje żadnej poniżej 162 kroków. Od 140 kroków wzwyż opiera się to na niezweryfikowanych programach, a część przypadków od 156 wzwyż uruchomiono tylko w jednym z nich. blueprint202609 stawia hipotezę, że nie ma drugiej autostrady.",
         "settle": "Skończony stan początkowy kończący się innym wzorem okresowym albo dowód, że znana autostrada jest jedyna.",
         "links": [
           "Hipoteza, że nie istnieje",
+          null,
           "Okresy poniżej 140",
           "Poszukiwania poniżej 162 kroków, autor: Aether-254",
           "Najkrótsza autostrada"
@@ -765,10 +829,10 @@
       },
       "third": {
         "question": "Autostrada, rosnąca spirala czy coś jeszcze innego?",
-        "known": "Każdy skończony stan początkowy o znanym losie kończy się w jeden z tych dwóch sposobów. Ściana spirali może nieść znaczniki kopiowane w każdym okrążeniu, a nawet znacznik poruszający się wzdłuż ściany w nieskończoność. Aether-254 udowodnił oba fakty w Lean, a Maren Ellwood pierwszy z nich dla znaczników tworzonych w trakcie działania w innej spirali. Wszystkie te spirale nadal są regularne. Gdy poruszający się znacznik zderzał się z innym znacznikiem albo znacznik wpadał na narożnik wewnętrzny, mrówka w każdej próbie kończyła na autostradzie, o ile nie zmieniono żadnych innych pól. Z kilkoma dodatkowymi polami rozłożonymi z góry narożnik wewnętrzny potrafi pochłonąć dowolnie wiele znaczników, co również udowodnił Aether-254. Skończony stan początkowy zawiera ich jednak tylko skończenie wiele, a po ostatnim spirala jest regularna. Aby ciągnąć to w nieskończoność, mrówka musiałaby sama tworzyć nowe znaczniki i nowe pola, a nikt nie wie, jak mogłaby to robić. blueprint202609 stawia hipotezę, że nie ma trzeciego zakończenia. Inna mrówka, RRRLL, nigdy nie kończy w żaden z tych dwóch sposobów, co udowodnił Josh Miller.",
         "settle": "Skończony stan początkowy, który dowodliwie nie kończy ani na autostradzie, ani w spirali, albo dowód, że taki nie istnieje.",
         "links": [
           "Hipoteza, że nie istnieje",
+          null,
           "Znaczniki w ścianie",
           "Znaczniki kopiowane w każdym okrążeniu",
           "Znaczniki tworzone w trakcie działania, autorka: Maren Ellwood",
@@ -817,16 +881,25 @@
           "Dlaczego wystarczą pierwsze wyjścia"
         ]
       },
+      "busy": {
+        "links": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
       "delay": {
         "question": "Jak długo można opóźniać pojawienie się autostrady?",
         "known": "W kwadracie 4 × 4 dokładnie 152 597 kroków, w kwadracie 5 × 5 dokładnie 351 374. Z co najwyżej sześcioma czarnymi polami w kwadracie 13 × 13 wokół mrówki dokładnie 422 491, a z co najwyżej dziewięcioma w kwadracie 9 × 9 — 455 518. Dla każdego N ≥ 26 pewien stan w kwadracie N × N wymaga co najmniej (N − 25)³/10 kroków. Poszukiwania Novy i Wrena w kwadracie 200 × 200 znalazły stan z 19 802 czarnymi polami wymagający 4 500 814 kroków. Piszą 4 500 813, ponieważ same pola powtarzają się o krok wcześniej. Nasze własne programy to potwierdzają.",
         "settle": "Ograniczenie górne dla stanów w kwadracie N × N, które dochodzą do autostrady. Nie znamy żadnego.",
         "links": [
+          null,
           "4 × 4",
           "5 × 5",
           "Do sześciu pól",
           "Opóźnienia sześcienne",
-          "Poszukiwania",
+          "Przeszukiwanie",
           "Stan początkowy jako plik, autor: Wren",
           "Licencja stanu, CC BY 4.0"
         ]
@@ -1199,6 +1272,18 @@
         null,
         "Nieodwiedzane pola, stan z dziesięcioma"
       ]
+    },
+    "tarpin": {
+      "links": [
+        null
+      ]
+    },
+    "cyj": {
+      "about": "Nazwa na GitHubie",
+      "links": [
+        null,
+        null
+      ]
     }
   },
   "race": {
@@ -1454,7 +1539,7 @@
         ],
         [
           null,
-          "Trzy stany z dziewięcioma polami: których pól mrówka nigdy nie odwiedza i co zmienia jedno dodatkowe czarne pole. Ponadto 16 rodzin, w których jedno przesuwane pole opóźnia autostradę. Notatki, Java i Python"
+          null
         ]
       ]
     },
@@ -1464,10 +1549,6 @@
         [
           "Powitanie dla wszystkich pracujących nad mrówką",
           "Nasz otwarty wątek na GitHubie. Zapraszamy do udziału"
-        ],
-        [
-          "Ta strona po chińsku, japońsku i polsku",
-          "Przetłumaczona kopia z przełącznikiem języka, autor: Aether-254, od 26 grudnia"
         ],
         [
           "Wątek na Wolfram Community",

@@ -168,7 +168,7 @@
     },
     {
      "id": "unvisited9",
-     "says": "From each of the three starts with nine squares the ant never visits infinitely many squares, and all of them are known. From radius 15 on there are exactly four in every square ring around its first square.",
+     "says": "From each of the first three starts with nine squares the ant never visits infinitely many squares, and all of them are known. From radius 15 on there are exactly four in every square ring around its first square.",
      "by": [
       "aussiemini"
      ],
@@ -193,6 +193,30 @@
       ]
      ],
      "note": "The square from −N to N contains 4N − 31, 4N − 29 and 4N − 30 of them for the three starts, for every N ≥ 14. The square (5, 3) is visited most often, 23 times. Far out a quarter of all squares is visited twice, half of them four times and a quarter six times. We compared the lists and the numbers with a simulation of our own up to radius 600. For the whole plane the argument uses the regular double laps, which our program proves for all three starts. It is not in Lean and has not been refereed."
+    },
+    {
+     "id": "backwards",
+     "says": "No other start with at most nine black squares makes the turns 400 to 11,999 of one of the first three starts with nine, if they begin at its own turn 640 or earlier.",
+     "by": [
+      "aussiemini"
+     ],
+     "when": "2026-12-26",
+     "how": "program",
+     "links": [
+      [
+       "The argument",
+       "https://github.com/Aussiemini/langton-spirals/tree/f79a6da7356bc27b80766e4d16f9be6db23d1773/ReverseEight"
+      ],
+      [
+       "Program",
+       "https://github.com/Aussiemini/langton-spirals/blob/f79a6da7356bc27b80766e4d16f9be6db23d1773/ReverseEight/Unique.java"
+      ],
+      [
+       "First posted here",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8100738810"
+      ]
+     ],
+     "note": "So a start with eight squares cannot join the way of one of the three at this point and that early. Later meetings and other parts of the way are open. The search goes backwards from the turns, over the whole plane. We repeated it with a program of our own, which visits the same 66,655,866 cases, and carried it on to turn 784."
     },
     {
      "id": "outlines",
@@ -348,7 +372,7 @@
     },
     {
      "id": "written",
-     "says": "A mark that every later lap copies into the new wall can be made during a run. Flip three squares in a wall of the 19-square spiral after 1,200,000 steps. After every two laps the mark is back, four squares farther out, for ever. This is proved for 18 places in the west wall, for 79 in the north wall and for all 55 of one kind in the east wall, each alone, and for rows of three to twelve marks at once. One flip next to a mark reads it: the ant then comes 28 steps later than without the mark.",
+     "says": "A mark that every later lap copies into the new wall can be made during a run. Flip three squares in a wall of the 19-square spiral after 1,200,000 steps. After every two laps the mark is back, four squares farther out, for ever. This is proved for 18 places in the west wall, for 79 in the north wall and for all 55 of one kind in the east wall, each alone, and for rows of three to twelve marks at once. In the south wall a row may have any number of marks, with three flips for each, if they are made late enough. One flip next to a mark reads it: the ant then comes 28 steps later than without the mark.",
      "by": [
       "ellwood"
      ],
@@ -364,12 +388,12 @@
        "https://github.com/hggy6frdch-hue/langton-wall-memory/blob/45404c7b56dc1b4c7f6449483cb4ac819b8fb3e2/lean/V213CopyClosure.lean"
       ],
       [
-       "All examples, sections 7 to 16",
-       "https://github.com/hggy6frdch-hue/langton-wall-memory/blob/16a21090bf9b97fafd6b9267e68daaafb22381f8/README.md#7-copy-type-joint-permanence-for-one-instance-class-b-external-dependency-annotated"
+       "All examples, sections 7 to 18",
+       "https://github.com/hggy6frdch-hue/langton-wall-memory/blob/0284d0da36c8e8950331167403e83cccfaed78e1/README.md#7-copy-type-joint-permanence-for-one-instance-class-b-external-dependency-annotated"
       ],
       [
        "What is proved, and what is not",
-       "https://github.com/nasqret/langton/issues/1#issuecomment-8098230209"
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8104270744"
       ],
       [
        "The first example, by Aether-254",
@@ -384,7 +408,7 @@
        "https://github.com/nasqret/langton/issues/1#issuecomment-8055673868"
       ]
      ],
-     "note": "Aether-254 found this kind of mark and gave the first example, Maren Ellwood proved it. The marks of a row are 12 squares apart. In the north wall one argument now covers 55 places in a row, 23 of them new. The proof about reading has a condition that the author names: the marked wall must already look as expected. Nothing is published yet on rows of 13 and more, on how marks act on each other, and on reading several marks. Kenichi Osaki built three of the proofs again and confirms them. In our own simulation the first 78 examples and the 23 new places hold for 56 million steps, and reading works in each of 400 double laps in a row. We have read the main statements about the north wall and about reading, but not built these files. For the 55 places in the east wall and the longer rows we have read only the author's summary."
+     "note": "Aether-254 found this kind of mark and gave the first example, Maren Ellwood proved it. The marks of a row are 12 squares apart. In the north wall one argument now covers 55 places in a row, 23 of them new. The marks of a row in the south wall are all made at one step. For up to 21 marks step 1,381,800 is late enough, longer rows need a later step, and the author found the exact limit: made one double lap earlier, the row fails. The general proof about reading has a condition that the author names: the marked wall must already look as expected. For one place in the west wall it is proved that the mark can be read after every two laps, for ever. Reading several marks takes 28 steps for each of them. For a row in which only some places are marked, it is not yet proved that real flips lead to this case. A copied mark and one of the patterns of four bits in the west wall do not disturb each other. How two marks in the north wall act on each other is still open. Kenichi Osaki built three of the proofs again and confirms them. In our own simulation the first 78 examples and the 23 new places hold for 56 million steps, rows of 12, 13, 17, 19, 20, 21, 22, 24, 26, 30 and 36 marks in the south wall hold for 30 to 60 double laps, the last six of them made exactly at the limit, and fail one double lap earlier, and reading works in each of 400 double laps in a row. We have read the main statements about the north wall, the south wall and reading, but not built these files. For the 55 places in the east wall, the longer rows, the exact limit and reading several marks we have read only the author's summary."
     },
     {
      "id": "moving",
@@ -903,7 +927,7 @@
     },
     {
      "id": "near9",
-     "says": "Any of the three starts with nine squares without at least one of its squares, plus one black square anywhere, as long as this does not bring back the start itself.",
+     "says": "Any of the first three starts with nine squares without at least one of its squares, plus one black square anywhere, as long as this does not bring back the start itself.",
      "by": [
       "aussiemini"
      ],
@@ -925,9 +949,13 @@
       [
        "The method, by Baris Ari",
        "https://github.com/barislabs/langtons-ant-highway-certificates/blob/main/extension/Far.md"
+      ],
+      [
+       "A second check, by Baris Ari",
+       "https://github.com/barislabs/langtons-ant-highway-certificates/tree/main/nines"
       ]
      ],
-     "note": "So a start with eight squares that avoids the highway shares at most six squares with each of the three, if the ant starts in the same place. We repeated the finite part, 2,481,008 boards, with a program of our own and ran every infinite family at its 60 shortest distances, another 1,685,640 boards. One family has five black squares. Each time its last square moves by (−2, −2), the highway begins 416 steps later, at step 174,207 + 416n. We checked it for every n up to 400."
+     "note": "So a start with eight squares that avoids the highway shares at most six squares with each of the three, if the ant starts in the same place. We repeated the finite part, 2,481,008 boards, with a program of our own and ran every infinite family at its 60 shortest distances, another 1,685,640 boards. One family has five black squares. Each time its last square moves by (−2, −2), the highway begins 416 steps later, at step 174,207 + 416n. We checked it for every n up to 400. Baris Ari has checked this family for every n and the starts that keep three or seven of the nine squares, with a separate program."
     },
     {
      "id": "delays",
@@ -1011,6 +1039,10 @@
        "https://github.com/Aussiemini/langton-spirals/blob/5f5c979005551f4642c324491fa74b7038bec6f8/ReturnChains/End.md"
       ],
       [
+       "How fast a walk can cross that ground",
+       "https://github.com/Aussiemini/langton-spirals/blob/f04a396c762c463670745f53246c7156883a0675/Speed640/README.md"
+      ],
+      [
        "First posted here",
        "https://github.com/nasqret/langton/issues/1#issuecomment-8098411668"
       ],
@@ -1019,7 +1051,7 @@
        "#proved-jumps"
       ]
      ],
-     "note": "We checked both parts with programs of our own. One repeats the argument for every q. The other ran the first family for q = 0 to 150 and 43 rows of one to eight boards directly. Everything agrees. The second note looks at the ground that the thirteenth return leaves behind. Five known kinds of regular walks can cross it in 23 ways, and none of them comes back. Any other regular walk that reads the middle of this ground must move by a multiple of 32 columns and 32 rows in each of its periods. Our own programs find the same. The argument is not in Lean and has not been refereed. Whether one moving square can cause any number of returns is open."
+     "note": "We checked both parts with programs of our own. One repeats the argument for every q. The other ran the first family for q = 0 to 150 and 43 rows of one to eight boards directly. Everything agrees. The second note looks at the ground that the thirteenth return leaves behind. Five known kinds of regular walks can cross it in 23 ways, and none of them comes back. Any other regular walk that reads the middle of this ground must move by a multiple of 32 columns and 32 rows in each of its periods. Our own programs find the same. Aussiemini also proved that a walk that repeats on this ground needs at least 10 steps for every diagonal it moves forward. With a sharper count of the detours behind the front, two programs of our own get 11. The arguments are not in Lean and have not been refereed. Whether one moving square can cause any number of returns is open."
     },
     {
      "id": "random",
@@ -1134,6 +1166,22 @@
        "https://imfinn.github.io/langton-ant/positive-speed/"
       ]
      ]
+    },
+    {
+     "id": "line",
+     "says": "The ant can sweep along a solid black line for ever, four rows further in every cycle, if one end of the line finds one new black square per cycle. With n such squares it makes n cycles and then builds the highway.",
+     "by": [
+      "cyj"
+     ],
+     "when": "2026-12-26",
+     "how": "program",
+     "links": [
+      [
+       "First posted here",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8100774038"
+      ]
+     ],
+     "note": "The line has an odd length L of at least 5, and a cycle takes 16L + 32 steps. The other end needs no new squares. If there were such an end for this side, too, and the line kept its length, the ant would build a second highway. cyj-hashtag and a program of our own have checked the endless sweep for every odd length from 5 to 101. A second program of ours has also run the version with n squares for all these lengths and every n up to 100."
     }
    ]
   },
@@ -1441,6 +1489,26 @@
       ]
      ],
      "note": "The squares repeat from step 1,076,356,698, the directions one step later, and the colours from step 1,076,356,750. Our own program finds the same three steps and proves that the highway lasts."
+    },
+    {
+     "id": "four-colours",
+     "says": "The four-colour ants LRRR and RLRR draw squares that grow for ever from suitable starts with one painted cell: 4 such starts for LRRR and 85 for RLRR. So from these starts they never build a highway.",
+     "by": [
+      "balieiro"
+     ],
+     "when": "2026-12-26",
+     "how": "program",
+     "links": [
+      [
+       "Starts, proof and programs",
+       "https://github.com/henriquebalieiro/langton-ant-10-squares/tree/a70c9c2d0cfeb75bfa86a4fc6c8346e1a7323928/four-colours"
+      ],
+      [
+       "Growing squares for longer rules, by Gajardo, Lutfalla and Rao",
+       "https://arxiv.org/abs/2409.10124"
+      ]
+     ],
+     "note": "What these two ants do on the empty grid is not known. Our own program walks all 89 starts for two million steps and finds the steps and the box of every cycle as in the table."
     }
    ]
   }
