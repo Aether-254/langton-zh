@@ -97,6 +97,8 @@ corrections, questions.
 | `tools/highway.py` | proves that a start ends on the highway, from a file in the [common format](https://github.com/oliverboersma/langtons-ant-4x4/blob/main/certificates/FORMAT.md) |
 | `tools/walls.py` | twelve walls that the ant can rebuild lap after lap, six of them by Aether-254, and a check |
 | `site/js/fold.js` | the same check, written again for the browser |
+| `tools/busy.cpp` | counts the busy ant for small boxes (one file, no graphics card) |
+| `tools/busy-count/` | counts the busy ant on a graphics card, with complete tables up to (4, 20) and (5, 10) and two checking programs |
 | `tools/needed.cpp` | takes away one square at a time and looks for the highway |
 | `tools/watch.py` | the web sweep |
 | `tools/build.py` | builds the site |

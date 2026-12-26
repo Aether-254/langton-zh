@@ -1,0 +1,4 @@
+Table witnesses checked: 105, 4 20 record 443580
+Random boards: 2000, maximum 83242, marks (5,-6) (3,-3) (0,1) (0,9)
+Exhaustive boards at R=4 with at most four marks: 1752382, maximum 149266
+PASS

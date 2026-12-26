@@ -264,7 +264,7 @@
   {
    "id": "busy",
    "question": "How busy can the ant be with n black squares?",
-   "known": "Far squares can hold off the highway as long as you like, so the distance has to count too. For up to three squares the latest start of the highway is known for every distance, by Qunxing. For four squares it is known up to ten rows and columns away from the ant, for more squares only very close to it. The table of the busy ant shows every value.",
+   "known": "Far squares can hold off the highway as long as you like, so the distance has to count too. For up to three squares the latest start of the highway is known for every distance, by Qunxing. For four squares it is known up to twenty rows and columns away from the ant, for five squares up to ten, for more squares only very close to it. The table of the busy ant shows every value.",
    "settle": "The final number for one more place of the table, or a law for four squares at every distance.",
    "links": [
     [
