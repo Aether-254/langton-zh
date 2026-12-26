@@ -264,6 +264,8 @@
       "unvisited9": {
         "links": [
           null,
+          null,
+          null,
           null
         ]
       },
@@ -518,6 +520,17 @@
       },
       "near9": {
         "links": [
+          "Argument",
+          null,
+          null,
+          null
+        ]
+      },
+      "delays": {
+        "links": [
+          "Argument",
+          null,
+          null,
           null,
           null
         ]
@@ -1151,7 +1164,6 @@
       "about": "Nazwa na GitHubie",
       "links": [
         null,
-        null,
         null
       ]
     }
@@ -1402,6 +1414,10 @@
         [
           "rayhandestian/slow-ants",
           "Dlaczego niektóre mrówki z innymi regułami rozprzestrzeniają się tak wolno i hipotetyczny związek z modelem Isinga"
+        ],
+        [
+          null,
+          null
         ]
       ]
     },

@@ -264,6 +264,8 @@
       "unvisited9": {
         "links": [
           null,
+          null,
+          null,
           null
         ]
       },
@@ -518,6 +520,17 @@
       },
       "near9": {
         "links": [
+          "论证说明",
+          null,
+          null,
+          null
+        ]
+      },
+      "delays": {
+        "links": [
+          "论证说明",
+          null,
+          null,
           null,
           null
         ]
@@ -1151,7 +1164,6 @@
       "about": "GitHub 用户名",
       "links": [
         null,
-        null,
         null
       ]
     }
@@ -1402,6 +1414,10 @@
         [
           "rayhandestian/slow-ants",
           "部分多规则蚂蚁缓慢扩散的原因及与 Ising 模型的猜想联系"
+        ],
+        [
+          null,
+          null
         ]
       ]
     },

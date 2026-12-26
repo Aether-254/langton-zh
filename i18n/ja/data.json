@@ -264,6 +264,8 @@
       "unvisited9": {
         "links": [
           null,
+          null,
+          null,
           null
         ]
       },
@@ -518,6 +520,17 @@
       },
       "near9": {
         "links": [
+          "議論",
+          null,
+          null,
+          null
+        ]
+      },
+      "delays": {
+        "links": [
+          "議論",
+          null,
+          null,
           null,
           null
         ]
@@ -1151,7 +1164,6 @@
       "about": "GitHub 名",
       "links": [
         null,
-        null,
         null
       ]
     }
@@ -1402,6 +1414,10 @@
         [
           "rayhandestian/slow-ants",
           "一部の他ルールアリが極端に遅く広がる理由とイジング模型との予想される関連"
+        ],
+        [
+          null,
+          null
         ]
       ]
     },
