@@ -159,6 +159,26 @@
      "note": "It is the start with a black square on (9, −2). The ant begins on (0, 0) and faces north. Each of the squares that it never visits can also be black at the start, and not a single turn changes. The argument builds on the double laps in offroad-ant's Lean proof. We have checked it, above all the step from a finite box to the whole plane, and our own program gets the same list and the same numbers of visits from two different ways to cut the walk into double laps. Aussiemini writes that ChatGPT (Codex) derived the result. It is not in Lean and has not been refereed."
     },
     {
+     "id": "unvisited9",
+     "says": "From each of the three starts with nine squares the ant never visits infinitely many squares, and all of them are known. From radius 15 on there are exactly four in every square ring around its first square.",
+     "by": [
+      "aussiemini"
+     ],
+     "when": "2026-12-26",
+     "how": "program",
+     "links": [
+      [
+       "The lists, the argument and a program",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8094382708"
+      ],
+      [
+       "The three starts",
+       "#proved-9"
+      ]
+     ],
+     "note": "The square from −N to N contains 4N − 31, 4N − 29 and 4N − 30 of them for the three starts, for every N ≥ 14. The square (5, 3) is visited most often, 23 times. Far out a quarter of all squares is visited twice, half of them four times and a quarter six times. We compared the lists and the numbers with a simulation of our own up to radius 600. For the whole plane the argument uses the regular double laps, which our program proves for all three starts. It is not in Lean and has not been refereed."
+    },
+    {
      "id": "outlines",
      "says": "The spiral need not be a plain square. It can look like an L, a T, a plus or a staircase.",
      "by": [
@@ -308,11 +328,11 @@
        "https://github.com/Aether-254/langtonsant/tree/main/research/spiral-joints"
       ]
      ],
-     "note": "The step depends only on the number of bits, for one bit it is step 85,793. Three other flips clear a bit, and four flips bring back the clean wall. All flips come from outside. In our own simulation all rows of one, two and three bits were still there 20 laps later, and clearing worked too. The first proof, of 24 December, was about finite starts that already contain the bits. Maren Ellwood then proved it for marks made during a run in another spiral, first for single ones and now also for three and four at once. We have read the Lean statements, but not built the proofs."
+     "note": "The step depends only on the number of bits, for one bit it is step 85,793. Three other flips clear a bit, and four flips bring back the clean wall. All flips come from outside. In our own simulation all rows of one, two and three bits were still there 20 laps later, and clearing worked too. The first proof, of 24 December, was about finite starts that already contain the bits. Maren Ellwood then proved it for marks made during a run in another spiral, first for single ones and now also for rows of three to twelve at once. We have read the Lean statements, but not built the proofs."
     },
     {
      "id": "written",
-     "says": "A mark that every later lap copies into the new wall can be made during a run. Flip three squares in a wall of the 19-square spiral after 1,200,000 steps. After every two laps the mark is back, four squares farther out, for ever. This is proved for 76 marks, each alone, and for a row of four at once.",
+     "says": "A mark that every later lap copies into the new wall can be made during a run. Flip three squares in a wall of the 19-square spiral after 1,200,000 steps. After every two laps the mark is back, four squares farther out, for ever. This is proved for 18 places in the west wall, for all 56 that Maren Ellwood found in the north wall and for all 55 of one kind in the east wall, each alone, and for rows of three to twelve marks at once.",
      "by": [
       "ellwood"
      ],
@@ -328,12 +348,12 @@
        "https://github.com/hggy6frdch-hue/langton-wall-memory/blob/45404c7b56dc1b4c7f6449483cb4ac819b8fb3e2/lean/V213CopyClosure.lean"
       ],
       [
-       "All examples, sections 7 to 14",
-       "https://github.com/hggy6frdch-hue/langton-wall-memory/blob/80898987b997bf00f47a03a4f845755848ea793a/README.md#7-copy-type-joint-permanence-for-one-instance-class-b-external-dependency-annotated"
+       "All examples, sections 7 to 15",
+       "https://github.com/hggy6frdch-hue/langton-wall-memory/blob/25be886d21bd287384e5be954d8d8104cadc3bec/README.md#7-copy-type-joint-permanence-for-one-instance-class-b-external-dependency-annotated"
       ],
       [
        "What is proved, and what is not",
-       "https://github.com/nasqret/langton/issues/1#issuecomment-8072177636"
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8092361580"
       ],
       [
        "The first example, by Aether-254",
@@ -348,7 +368,7 @@
        "https://github.com/nasqret/langton/issues/1#issuecomment-8055673868"
       ]
      ],
-     "note": "Aether-254 found this kind of mark and gave the first example, Maren Ellwood proved it. Of the 76 marks 18 are in the west wall, 56 in the north wall and two in the east wall. The 56 are all that Maren Ellwood found there. The rows of three and of four marks are in the west wall, 12 squares apart. Not proved yet: any number of marks at once, the other places in the east wall, and how marks act on each other. Kenichi Osaki built three of the 78 proofs again and confirms them. In our own simulation all 78 examples hold for 56 million steps."
+     "note": "Aether-254 found this kind of mark and gave the first example, Maren Ellwood proved it. The marks of a row are 12 squares apart. Not proved yet: rows of 13 and more, how marks act on each other, and how they could be read. Kenichi Osaki built three of the proofs again and confirms them. In our own simulation the first 78 examples hold for 56 million steps. The Lean files for the 55 places in the east wall and for the longer rows came on 26 December in a zip file. Of these we have read only the author's summary."
     },
     {
      "id": "moving",
@@ -836,6 +856,26 @@
       ]
      ],
      "note": "These are 130,460 infinite families. In each of them the two new squares move out along the highway together. Our own program finds the same number and ran every family at its four shortest distances, 521,840 boards in all."
+    },
+    {
+     "id": "near9",
+     "says": "Any of the three starts with nine squares without at least one of its squares, plus one black square anywhere, as long as this does not bring back the start itself.",
+     "by": [
+      "aussiemini"
+     ],
+     "when": "2026-12-26",
+     "how": "program",
+     "links": [
+      [
+       "Argument and program",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8094254285"
+      ],
+      [
+       "The method, by Baris Ari",
+       "https://github.com/barislabs/langtons-ant-highway-certificates/blob/main/extension/Far.md"
+      ]
+     ],
+     "note": "So a start with eight squares that avoids the highway shares at most six squares with each of the three, if the ant starts in the same place. We repeated the finite part, 2,481,008 boards, with a program of our own and ran every infinite family at its 60 shortest distances, another 1,685,640 boards. One family has five black squares. Each time its last square moves by (−2, −2), the highway begins 416 steps later, at step 174,207 + 416n. We checked it for every n up to 400."
     },
     {
      "id": "random",
