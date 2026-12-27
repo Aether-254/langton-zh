@@ -732,7 +732,7 @@ def locale_redirect(tr, locales, default_locale):
         'for(var i=0;i<ls.length;i++){var tag=String(ls[i]||"").toLowerCase();'
         'for(var k in m){var ps=m[k];for(var j=0;j<ps.length;j++){'
         'if(tag===ps[j]||tag.indexOf(ps[j]+"-")===0){if(k!==d)location.replace(k+"/"+location.hash);return;}}}}'
-        '}catch(e){}}})();</script>'
+        '}catch(e){}})();</script>'
     )
 
 

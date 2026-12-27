@@ -37,6 +37,12 @@ class I18nCoreTests(unittest.TestCase):
         self.assertEqual(en.heading(0), "north")
         self.assertEqual(zh.heading(0), "北")
 
+    def test_locale_redirect_is_balanced(self):
+        """One brace too many once kept browsers from running this script at all."""
+        script = build.locale_redirect(i18n.Translator("zh-CN"), ["zh-CN", "en", "ja", "pl"], "zh-CN")
+        for a, b in ("{}", "()", "[]"):
+            self.assertEqual(script.count(a), script.count(b))
+
     def test_date_and_since_formatting(self):
         en = i18n.Translator("en")
         zh = i18n.Translator("zh-CN")
