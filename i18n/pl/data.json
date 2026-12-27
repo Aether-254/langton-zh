@@ -311,10 +311,10 @@
       },
       "everysquare": {
         "says": "Ze stanu z 15 czarnymi polami mrówka odwiedza każde pole płaszczyzny: pierwsze 13 razy, a każde inne od jednego do 12 razy. Jedno dodatkowe czarne pole, położone dowolnie daleko, może to zakończyć. Dla każdego z czterech kierunków ukośnych jest nieskończenie wiele miejsc na to pole, a autostrada zaczyna się dokładnie 174 kroki po tym, jak mrówka na nie trafi.",
-        "note": "Jedno z takich miejsc to (12, 17): mrówka trafia na nie w kroku 5483 i odchodzi na północny wschód. W ośmiu innych rodzinach miejsc dodatkowe pole tylko przesuwa trasę o kilka kroków, a mrówka nadal odwiedza wszystko. Udowodniono też, że dla każdej liczby czarnych pól od 15 wzwyż istnieje stan pokrywający płaszczyznę i że dla każdego k pewien stan omija dokładnie k pól. Przeczytaliśmy główne twierdzenia pliku Lean, lecz go nie kompilowaliśmy. Jego duże sprawdzenia używają native_decide. Nasz własny program zgadza się z liczbami odwiedzin do 745 wierszy i kolumn oraz z pierwszymi 41 miejscami wszystkich dwunastu rodzin. Poza Lean: co najmniej 3 z 32 pojedynczych pól prowadzą na autostradę, na dłuższą metę w coraz większych kwadratach. W obrębie 50 wierszy i kolumn robi to 10 098 z 10 186.",
         "also": "z OpenAI Codex",
         "links": [
-          "Preprint z załączonym dowodem w Lean",
+          "Preprint",
+          null,
           "Pierwsza publikacja",
           "Stan początkowy"
         ]
@@ -404,11 +404,10 @@
       },
       "written": {
         "says": "Znacznik kopiowany przez każde kolejne okrążenie do nowej ściany można utworzyć w trakcie działania. Odwróć trzy pola w ścianie 19-polowej spirali po 1 200 000 kroków. Po każdych dwóch okrążeniach znacznik pojawia się z powrotem, o cztery pola dalej na zewnątrz, w nieskończoność. Udowodniono to dla 18 miejsc w ścianie zachodniej, dla 79 w ścianie północnej i dla wszystkich 55 jednego rodzaju w ścianie wschodniej, dla każdego z osobna, a także dla szeregów od trzech do dwunastu znaczników naraz. W ścianie południowej szereg może mieć dowolnie wiele znaczników, po trzy odwrócenia na każdy, jeśli powstaną dostatecznie późno, a każde z jego miejsc można zostawić bez znacznika. Szereg może więc przechować dowolne słowo z zer i jedynek. Jedno odwrócenie obok znacznika pozwala go odczytać: mrówka przychodzi wtedy 28 kroków później niż bez znacznika.",
-        "note": "Aether-254 odkrył ten rodzaj znacznika i podał pierwszy przykład, a Maren Ellwood go udowodniła. Znaczniki w szeregu leżą w odstępach co 12 pól. W ścianie północnej jeden argument obejmuje teraz 55 miejsc z rzędu, z czego 23 są nowe. Wszystkie znaczniki szeregu w ścianie południowej powstają w jednym kroku. Dla co najwyżej 21 znaczników krok 1 381 800 jest dostatecznie późny, dłuższe szeregi wymagają późniejszego kroku, a autorka znalazła dokładną granicę: utworzony o jedno podwójne okrążenie wcześniej, szereg zawodzi. Ogólny dowód dotyczący odczytu ma warunek, który autorka podaje: ściana ze znacznikiem musi już wyglądać tak, jak oczekiwano. Dla jednego miejsca w ścianie zachodniej udowodniono, że znacznik można odczytywać co dwa okrążenia, w nieskończoność. Odczyt wielu znaczników zajmuje 28 kroków na każdy z nich. Dotyczy to także szeregu, w którym zaznaczono tylko niektóre miejsca. Kopiowany znacznik i jeden z czterobitowych wzorów w ścianie zachodniej nie zakłócają się nawzajem. Dla kopiowanego znacznika w ścianie północnej udowodniono to dla miejsc o numerach do 60. Udowodniono też, że dwa znaczniki w ścianie północnej oddalone o trzy miejsca pozostają. Dla czterech i więcej miejsc dowód jest otwarty. W naszej własnej symulacji 24 okrążeń, wśród pierwszych 61 miejsc, pozostaje wszystkie 1711 par oddalonych o co najmniej trzy miejsca i żadna ze 119 bliższych. Kenichi Osaki ponownie skompilował trzy z dowodów i je potwierdził. W naszej własnej symulacji pierwsze 78 przykładów i 23 nowe miejsca utrzymują się przez 56 milionów kroków, a szeregi 12, 13, 17, 19, 20, 21, 22, 24, 26, 30 i 36 znaczników w ścianie południowej przez 30 do 60 podwójnych okrążeń. Sześć ostatnich utworzono dokładnie na granicy, a o jedno podwójne okrążenie wcześniej zawodzą. Odczyt działa w każdym z 400 kolejnych podwójnych okrążeń. Pozostaje również 180 szeregów o długości do 34 miejsc, z losowo wybranymi zaznaczonymi miejscami. Przeczytaliśmy główne twierdzenia o ścianie północnej, ścianie południowej i odczycie, lecz nie kompilowaliśmy tych plików. O 55 miejscach w ścianie wschodniej, dłuższych szeregach, dokładnej granicy, odczycie wielu znaczników, szeregach z pustymi miejscami, znacznikach w dwóch ścianach naraz i parach w ścianie północnej przeczytaliśmy tylko streszczenie autorki.",
         "links": [
           "Dowód w Lean",
           "Drugi przykład",
-          "Wszystkie przykłady, sekcje 7–21",
+          null,
           "Co udowodniono, a czego nie",
           "Pierwszy przykład autorstwa Aether-254",
           "Skompilowane przez Kenichiego Osakiego",
@@ -1343,7 +1342,7 @@
       "did": "Rozpoczął z OpenAI Codex projekt o stanie z 15 polami. Projekt dowodzi w Lean, że mrówka odwiedza każde pole płaszczyzny i że jedno dodatkowe czarne pole, w miejscach położonych dowolnie daleko, wysyła ją w dowolnym z czterech kierunków ukośnych.",
       "links": [
         "Preprint",
-        "GitHub"
+        "Dowód i programy"
       ]
     }
   },
