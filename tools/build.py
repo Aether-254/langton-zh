@@ -178,7 +178,7 @@ def sign(boards, tr=None):
     first = [row(b, tr.t("sign.plate_first"), False) for b in boards if b.get("first")]
     best = boards[0]
     rest = [row(b, tr.t("sign.plate_record") if (b["count"], b["published"]) == (best["count"], best["published"]) else "", b is best)
-            for b in boards if not b.get("first")]
+            for b in boards if not b.get("first") and not b.get("beside")]
     return "\n    ".join(
         [f"<h2>{tr.te('sign.first_heading')}</h2>"] + first + [f"<h2>{tr.te('sign.smallest_heading')}</h2>"] + rest
     )
@@ -648,9 +648,44 @@ def questions(boards, people, tr=None):
     return f'<div class="asks">{asks}</div>\n  <h3>{tr.te("open.settled_heading")}</h3><ul class="plain settled">{done}</ul>'
 
 
-def links(tr=None):
+HOW = {"All starts counted by program": "busy.how_counted", "Theorem for every distance": "busy.how_theorem"}
+
+
+def busy(people, tr=None):
+    """The busy ant: for at most n squares within the distance R the slowest known start, and whether the number is final."""
     tr = _tr(tr)
-    groups_data = tr.overlay_links(json.loads((DATA / "links.json").read_text(encoding="utf-8"))["groups"])
+    data = json.loads((DATA / "busy.json").read_text(encoding="utf-8"))
+    final = {(n, r): x for x in data["exact"] for n in x["n"] for r in x["R"]}
+    far = [max(max(abs(x), abs(y)) for x, y in s["black"]) for s in data["starts"]]
+    head = "".join(f'<th scope="col">{r}</th>' for r in data["columns"])
+    body = []
+    for n in range(1, data["rows"] + 1):
+        row = [f'<th scope="row">{n}</th>']
+        for r in data["columns"]:
+            i, s = max(((i, s) for i, s in enumerate(data["starts"]) if len(s["black"]) <= n and far[i] <= r), key=lambda z: (z[1]["steps"], -len(z[1]["black"])))
+            sure = final.get((n, r))
+            said = {"by": people[s["by"]]["name"], "date": tr.since(s["when"])}
+            if sure:
+                how = tr.t(HOW[sure["how"]]) if sure["how"] in HOW else sure["how"]
+                title = tr.t("busy.title_final", how=how, who=people[sure["by"]]["name"], when=tr.since(sure["when"]), **said)
+            else:
+                title = tr.t("busy.title_open", **said)
+            row.append(f'<td{"" if sure else " class=open"}><button type="button" data-slow="{i}" title="{e(title)}">{"" if sure else "≥ "}{num(s["steps"], tr)}</button>'
+                       f'<small>{e(people[s["by"]]["short"])}</small></td>')
+        body.append(f'<tr>{"".join(row)}</tr>')
+    places, now = data["rows"] * len(data["columns"]), {}
+    for x in data["counting"]:
+        now.setdefault(x["by"], []).append(f"({x['n']}, {x['R']})")
+    now = tr.join_list([tr.te("busy.counting_by", places=also(v, tr), who=people[k]["name"]) for k, v in now.items()])
+    note = tr.te("busy.note", final=len(final), places=places) + (tr.t("busy.counting", list=now) if now else "")
+    return (f'<div class="scroll"><table class="busy"><thead><tr><th scope="col" rowspan="2">{tr.t("busy.col_squares")}</th><th scope="colgroup" colspan="{len(data["columns"])}">{tr.te("busy.col_far")}</th></tr>'
+            f'<tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>\n'
+            f'  <p class="note">{note}</p>'), data["asked"]
+
+
+def links(name="links", tr=None):
+    tr = _tr(tr)
+    groups_data = tr.overlay_links(json.loads((DATA / f"{name}.json").read_text(encoding="utf-8"))["groups"], name)
     return '<div class="groups">' + "".join(
         f"<section><h3>{e(g['title'])}</h3><ul class=\"plain\">"
         + "".join(f"<li>{link(u, t)}<span>{e(note)}</span></li>" for t, u, note in g["links"])
@@ -730,10 +765,12 @@ def page(boards, people, private, tr=None, locales=None, default_locale="en", as
     eleven_title, elevens = published("eleven.json", tr)
     twelve_title, twelves = published("twelve.json", tr)
     small = min((b for b in boards if b["published"]), key=lambda b: b["facts"]["read"])
+    slow, asked_by = busy(people, tr)
     data = [{"id": b["id"], "credit": b["credit"], "ant": b["ant"], "heading": b["heading"], "black": b["black"],
-             "end": b["end"], "chapters": b["chapters"]} for b in boards]
+             "end": b["end"], "chapters": b["chapters"], **({"beside": b["beside"]} if b.get("beside") else {})} for b in boards]
     canonical = SITE_URL if tr.locale == default_locale else f"{SITE_URL}{tr.locale}/"
-    tr_params = {"repo": REPO, "thread": THREAD, "fold_count": small["count"], "asset_prefix": asset_prefix}
+    tr_params = {"repo": REPO, "thread": THREAD, "fold_count": small["count"], "asset_prefix": asset_prefix, "busy_asked": asked_by,
+                 "mentions_read": tr.since(json.loads((DATA / "mentions.json").read_text(encoding="utf-8"))["read"])}
 
     fields = {
         "html_lang": tr.html_lang,
@@ -757,9 +794,9 @@ def page(boards, people, private, tr=None, locales=None, default_locale="en", as
         "eleven_title": eleven_title, "eleven": elevens,
         "twelve_title": twelve_title, "twelve": twelves,
         "race_title": title, "race": rows,
-        "people": people_list(people, tr), "links": links(tr), "climb": climb(boards, tr),
+        "people": people_list(people, tr), "links": links(tr=tr), "mentions": links("mentions", tr), "climb": climb(boards, tr),
         "results": results(boards, people, tr, asset_prefix), "open": questions(boards, people, tr),
-        "theorem_link": theorem_link(tr, asset_prefix), "repo": REPO, "thread": THREAD,
+        "theorem_link": theorem_link(tr, asset_prefix), "busy": slow, "repo": REPO, "thread": THREAD,
         "fold_board": small["id"], "fold_count": small["count"],
         "footer_links": " ".join([
             link(REPO, tr.t("footer.source_data")),
@@ -768,7 +805,7 @@ def page(boards, people, private, tr=None, locales=None, default_locale="en", as
         ]),
     }
     raw = {
-        "sign", "details", "road", "groups", "compare", "ten", "eleven", "twelve", "race", "people", "links",
+        "sign", "details", "road", "groups", "compare", "ten", "eleven", "twelve", "race", "people", "links", "mentions", "busy",
         "private_notice", "footer_links", "climb", "results", "open", "theorem_link",
         "hreflang_links", "locale_switcher", "locale_redirect",
     }
@@ -860,7 +897,7 @@ def write(out, private, locale=None, default_locale=None):
         {"about": "Starts from which Langton's ant never builds a highway: the first one and those with fewer than 100 black squares. "
                   "White: turn right. Black: turn left. x grows to the east, y to the north. Headings 0 to 3 are north, east, south, west.",
          "boards": listing}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    for name in ("race.json", "people.json", "links.json", "ten.json", "eleven.json", "twelve.json", "firsts.json", "delay.json"):
+    for name in ("race.json", "people.json", "links.json", "ten.json", "eleven.json", "twelve.json", "firsts.json", "delay.json", "busy.json", "mentions.json"):
         shutil.copy(DATA / name, out / "data" / name)
     images = ROOT / "media"
     for b in base_boards:

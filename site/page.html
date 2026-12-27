@@ -31,10 +31,12 @@
     <a href="#every">{{t:nav.every}}</a>
     <a href="#proved">{{t:nav.proved}}</a>
     <a href="#open">{{t:nav.open}}</a>
+    <a href="#busy">{{t:nav.busy}}</a>
     <a href="#check">{{t:nav.check}}</a>
     <a href="#race">{{t:nav.race}}</a>
     <a href="#compare">{{t:nav.compare}}</a>
     <a href="#people">{{t:nav.people}}</a>
+    <a href="#mentions">{{t:nav.mentions}}</a>
     <a href="#updates">{{t:nav.updates}}</a>
     <a href="#links">{{t:nav.links}}</a>
   </nav>
@@ -177,6 +179,18 @@
   <p class="note"><a href="data/open.json">{{t:open.json_link}}</a></p>
 </section>
 
+<section id="busy">
+  <h2>{{t:busy.heading}}</h2>
+  <p>{{tr:busy.intro}}</p>
+  <p class="theorem">{{t:busy.definition}}</p>
+  <p>{{t:busy.box}}</p>
+  {{busy}}
+  <p>{{t:busy.law}}</p>
+  <p>{{tr:busy.join}}</p>
+  <p class="row"><a class="go" href="{{thread}}">{{t:busy.cta}}</a></p>
+  <p class="note"><a href="{{asset_prefix}}data/busy.json">{{t:busy.json_link}}</a>, <a href="{{repo}}/blob/main/tools/busy.cpp">{{t:busy.small_program}}</a>, <a href="{{repo}}/tree/main/tools/busy-count">{{t:busy.fast_program}}</a></p>
+</section>
+
 <section id="check">
   <h2>{{t:check.heading}}</h2>
   <p>{{tr:check.intro}}</p>
@@ -278,6 +292,13 @@
   <h2>{{t:people.heading}}</h2>
   <p>{{tr:people.intro}}</p>
   {{people}}
+</section>
+
+<section id="mentions">
+  <h2>{{t:mentions.heading}}</h2>
+  <p>{{tr:mentions.intro}}</p>
+  {{mentions}}
+  <p class="note"><a href="{{asset_prefix}}data/mentions.json">{{t:mentions.json_link}}</a></p>
 </section>
 
 <section id="updates">

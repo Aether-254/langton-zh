@@ -351,8 +351,8 @@ class Translator:
             out.append(item)
         return out
 
-    def overlay_links(self, groups: list[dict[str, Any]]) -> list[dict[str, Any]]:
-        ov = self.data_overlay.get("links", {})
+    def overlay_links(self, groups: list[dict[str, Any]], name: str = "links") -> list[dict[str, Any]]:
+        ov = self.data_overlay.get(name, {})
         if not ov:
             return groups
         out = copy.deepcopy(groups)

@@ -23,7 +23,7 @@ from typing import Any, Iterator
 ROOT = Path(__file__).resolve().parent.parent
 UPSTREAM = "https://github.com/nasqret/langton.git"
 REF = "refs/remotes/upstream/main"
-FILES = ("boards", "people", "results", "open", "race", "links")
+FILES = ("boards", "people", "results", "open", "race", "links", "mentions")
 BOARD_FIELDS = ("story", "licence", "more", "where", "tools", "tools_note")
 NAMES = ("where", "tools", "tools_note")            # mostly names, not worth a report
 
@@ -77,11 +77,12 @@ def slots(d: dict[str, Any]) -> Iterator[Slot]:
         yield from labels(("people", p["id"]), p.get("links", []))
     for r in d["race"]["race"]:
         yield from fields(("race", f"{r['time']}|{r['count']}"), r, ("note",))
-    for i, g in enumerate(d["links"]["groups"]):
-        yield ("links", str(i), "title"), g["title"]
-        for j, (title, _, note) in enumerate(g["links"]):
-            yield ("links", str(i), "links", f"#{j}", "#0"), title
-            yield ("links", str(i), "links", f"#{j}", "#1"), note
+    for name in ("links", "mentions"):
+        for i, g in enumerate(d[name]["groups"]):
+            yield (name, str(i), "title"), g["title"]
+            for j, (title, _, note) in enumerate(g["links"]):
+                yield (name, str(i), "links", f"#{j}", "#0"), title
+                yield (name, str(i), "links", f"#{j}", "#1"), note
 
 
 def lookup(tree: Any, path: tuple[str, ...]) -> str | None:

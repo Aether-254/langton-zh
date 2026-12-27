@@ -20,7 +20,7 @@ let ticket = 0;
 worker.onmessage = ({ data }) => { waiting.get(data.id)?.(data.answer); waiting.delete(data.id); };
 const ask = (task, board, cert) => new Promise((done) => {
   waiting.set(++ticket, done);
-  worker.postMessage({ id: ticket, task, cert, board: { black: board.black, ant: board.ant, heading: board.heading, T: board.T } });
+  worker.postMessage({ id: ticket, task, cert, board: { black: board.black, ant: board.ant, heading: board.heading } });
 });
 const certs = new Map();
 const certificate = async (id) => {
@@ -36,6 +36,7 @@ const scrub = $('#scrub');
 const playButton = $('#play');
 const verdict = $('#verdict');
 
+let shows = null;   // what the button says now
 const viewer = new Viewer($('#board'), (v) => {
   const { walk } = v;
   $('#step').textContent = num(walk.time);
@@ -43,8 +44,11 @@ const viewer = new Viewer($('#board'), (v) => {
   $('#pose').textContent = t('pose', { x: walk.x, y: walk.y, heading: i18n.heading(walk.heading) }).replace(/-/g, '−');
   if (document.activeElement !== scrub || v.playing) scrub.value = Math.round(v.progress * 1000);
   scrub.setAttribute('aria-valuetext', t('scrub_value', { step: num(walk.time) }));
-  playButton.setAttribute('aria-pressed', v.playing);
-  playButton.lastElementChild.textContent = v.playing ? t('pause') : t('play');
+  if (shows !== v.playing) {   // not in every frame: Safari drops a click if the text is written again while the button is down
+    shows = v.playing;
+    playButton.setAttribute('aria-pressed', shows);
+    playButton.lastElementChild.textContent = shows ? t('pause') : t('play');
+  }
   for (const c of $$('#chapters button')) c.setAttribute('aria-current', Number(c.dataset.step) === walk.time);
 });
 
@@ -55,13 +59,14 @@ function open(b, { play = false, push = false } = {}) {
   current = b;
   edit(false);
   for (const a of $$('.sign a')) {
-    if (a.dataset.board === b.id) a.setAttribute('aria-current', 'true');
+    if (a.dataset.board === (b.beside ?? b.id)) a.setAttribute('aria-current', 'true');
     else a.removeAttribute('aria-current');
   }
   for (const a of $$('.board')) {
     a.hidden = a.id !== `b${b.id}`;
     a.removeAttribute('data-more');
   }
+  for (const a of $$('.thumbs [aria-pressed="true"]')) a.setAttribute('aria-pressed', 'false');
   $('#chapters').replaceChildren(...b.chapters.map(({ step, label, image, picture }) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -77,6 +82,15 @@ function open(b, { play = false, push = false } = {}) {
   caption(b);
   if (push) history.replaceState(null, '', `#${b.id === 'number' ? b.count : b.id}`);
   if (play) viewer.play();
+}
+
+/** Show a start that has no entry of its own above: its credit, and what is known about it. */
+function extra({ black, ant = [0, 0], heading = 0 }, end, credit, words) {
+  open({ id: 'extra', black, ant, heading, end, credit, chapters: [] });
+  verdict.hidden = false;
+  verdict.textContent = words;
+  toBoard();
+  if (!calm()) viewer.play();
 }
 
 function select(id, options) {
@@ -119,8 +133,9 @@ async function go(n, options) {
 /** Who and how many, over the board, with the way to the neighbours. */
 function caption(b) {
   const n = b.black.length, bold = document.createElement('b');
-  bold.textContent = t('squares_count', { n });
+  bold.textContent = t('squares_count', { count: n, n: num(n) });
   $('#shown').replaceChildren(bold, ` ${b.credit}`);
+  $('.shown .pair').hidden = b.id === 'extra';   // the neighbours belong to the list of spirals
   for (const [button, m, text] of [[$('#less'), n - 1, `‹ ${n - 1}`], [$('#more'), n + 1, `${n + 1} ›`]]) {
     button.textContent = text;
     button.disabled = !slots.has(m);
@@ -304,13 +319,8 @@ $('.compare tbody').addEventListener('click', (e) => {
 // --- a start for every number --------------------------------------------------------
 
 connect(boards.get('12'), (board, n, steps) => {
-  edit(false);
-  viewer.load({ ...board, edited: true }, steps + 60000);
-  caption({ ...board, id: 'climb', credit: steps ? t('climb_credit_way') : t('climb_credit_cai') });
-  verdict.hidden = false;
-  verdict.textContent = steps ? t('climb_verdict', { count: steps, steps: num(steps) }) : t('climb_verdict_zero');
-  toBoard();
-  if (!calm()) viewer.play();
+  extra(board, steps + 60000, steps ? t('climb_credit_way') : t('climb_credit_cai'),
+    steps ? t('climb_verdict', { count: steps, steps: num(steps) }) : t('climb_verdict_zero'));
 });
 
 // --- what is proved ------------------------------------------------------------------
@@ -333,14 +343,23 @@ for (const box of $$('.thumbs[data-starts]')) box.addEventListener('click', asyn
   const file = box.dataset.starts;
   lists[file] ??= fetch(i18n.asset(file)).then((r) => r.json());
   const i = Number(button.dataset.start), start = (await lists[file]).starts[i];
-  edit(false);
-  for (const b of $$('.thumbs button')) b.setAttribute('aria-pressed', b === button);
-  viewer.load({ black: start.black, ant: [0, 0], heading: 0, edited: true }, start.settles + 60000);
-  verdict.hidden = false;
-  verdict.textContent = t('twelve_verdict', { index: i + 1, by: start.by, settles: num(start.settles) });
-  panel.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
-  if (!calm()) viewer.play();
+  extra(start, start.settles + 60000, start.by, t('twelve_verdict', { index: i + 1, by: start.by, settles: num(start.settles) }));
+  button.setAttribute('aria-pressed', 'true');
 });
+
+// --- the busy ant ----------------------------------------------------------------------
+
+let slow;
+$('.busy').onclick = async (e) => {
+  const button = e.target.closest('[data-slow]');
+  if (!button) return;
+  slow ??= fetch(i18n.asset('data/busy.json')).then((r) => r.json());
+  const start = (await slow).starts[Number(button.dataset.slow)];
+  const place = button.closest('td'), R = $$('.busy thead tr:last-child th')[place.cellIndex - 1].textContent;
+  extra(start, start.steps + 20000, button.nextElementSibling.textContent,
+    t(place.matches('.open') ? 'busy_verdict_open' : 'busy_verdict_final',
+      { step: num(start.steps), rows: place.parentNode.cells[0].textContent, far: R, source: button.title }));
+};
 
 // --- a start that takes long ---------------------------------------------------------
 
@@ -349,13 +368,7 @@ for (const button of $$('[data-watch]')) {
     const d = await fetch(i18n.asset(button.dataset.watch)).then((r) => r.json());
     const black = [], [left, top] = d.corner;
     d.rows.forEach((r, j) => [...r].forEach((c, i) => { if (c === 'X') black.push([left + i, top - j]); }));
-    edit(false);
-    viewer.load({ black, ant: d.ant, heading: d.heading, edited: true }, d.T + 20000);
-    $('#shown').replaceChildren(Object.assign(document.createElement('b'), { textContent: t('squares_count', { n: num(black.length) }) }), ` ${d.credit}`);
-    verdict.hidden = false;
-    verdict.textContent = t('delay_verdict', { step: num(d.T) });
-    toBoard();
-    if (!calm()) viewer.play();
+    extra({ black, ant: d.ant, heading: d.heading }, d.T + 20000, d.credit, t('delay_verdict', { step: num(d.T) }));
   };
 }
 
@@ -368,7 +381,7 @@ function readBoard(text) {
     const black = Array.isArray(d) ? d : d.black ?? d.cells ?? d.seed;
     if (Array.isArray(black) && black.every((c) => Array.isArray(c) && c.length === 2)) {
       const h = d.heading ?? d.dir;
-      return { black, ant: d.pos ?? d.ant ?? d.start, heading: Number.isInteger(h) ? h & 3 : undefined, T: d.T };
+      return { black, ant: d.pos ?? d.ant ?? d.start, heading: Number.isInteger(h) ? h & 3 : undefined };
     }
   } catch { /* not JSON */ }
   const rows = text.split('\n').map((r) => r.trimEnd()).filter(Boolean);
@@ -384,11 +397,12 @@ function readBoard(text) {
     rows.forEach((r, j) => [...r].forEach((c, i) => { if (/[xX#█1]/.test(c)) black.push([i, -j]); }));
     return { black };
   }
-  const n = (text.match(/-?\d+/g) ?? []).map(Number);
+  const [, count, list] = text.match(/^\s*(\d+)\s*:(.*)$/s) ?? [text, undefined, text];   // 4: 2,2 -3,1 -3,0 -2,-4
+  const n = (list.match(/-?\d+/g) ?? []).map(Number);
   if (!n.length || n.length % 2) return null;
   const black = [];
   for (let i = 0; i < n.length; i += 2) black.push([n[i], n[i + 1]]);
-  return { black };
+  return { black, count: count && Number(count) };
 }
 
 const form = $('#try');
@@ -400,13 +414,14 @@ form.onsubmit = async (e) => {
   if (!got) { tell(t('parse_error')); return; }
   const unique = new Map(got.black.map((c) => [String(c), c.map(Number)]));
   const black = [...unique.values()];
+  if (got.count && got.count !== black.length) { tell(t('count_error', { said: num(got.count), n: num(black.length) })); return; }
   if (black.length > 40000 || black.some(([x, y]) => Math.abs(x) > 2000 || Math.abs(y) > 2000)) {
     tell(t('limit_error'));
     return;
   }
   if (got.ant) { [form.x.value, form.y.value] = got.ant; }
   if (got.heading !== undefined) form.heading.value = got.heading;
-  const board = { black, ant: [Number(form.x.value) || 0, Number(form.y.value) || 0], heading: Number(form.heading.value), T: got.T };
+  const board = { black, ant: [Number(form.x.value) || 0, Number(form.y.value) || 0], heading: Number(form.heading.value) };
   tell(t('checking'));
   const answer = await ask('judge', board);
   const line = document.createElement('p');
@@ -417,8 +432,7 @@ form.onsubmit = async (e) => {
   watch.type = 'button';
   watch.textContent = t('watch_run');
   watch.onclick = () => {
-    viewer.load({ ...board, edited: true }, answer.verdict === 'highway' ? Math.max(12000, Math.min(Math.round(answer.from * 1.25), answer.from + 90000)) : 80000);
-    panel.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
+    extra(board, answer.verdict === 'highway' ? Math.max(12000, Math.min(Math.round(answer.from * 1.25), answer.from + 90000)) : 80000, t('your_start'), say(answer));
     viewer.play();
   };
   const parts = [line, watch];
@@ -432,9 +446,10 @@ form.onsubmit = async (e) => {
   tell(...parts);
 };
 $('#fill').onclick = () => {
-  form.squares.value = current.black.map((c) => c.join(' ')).join('\n');
-  [form.x.value, form.y.value] = current.ant;
-  form.heading.value = current.heading;
+  const { black, ant, heading } = viewer.board;
+  form.squares.value = black.map((c) => c.join(' ')).join('\n');
+  [form.x.value, form.y.value] = ant;
+  form.heading.value = heading;
   form.squares.focus();
 };
 

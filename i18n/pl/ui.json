@@ -30,10 +30,12 @@
     "every": "Każda liczba",
     "proved": "Co udowodniono",
     "open": "Problemy otwarte",
+    "busy": "Pracowita mrówka",
     "check": "Sprawdź stan",
     "race": "Wyścig",
     "compare": "Porównanie",
     "people": "Ludzie",
+    "mentions": "Wzmianki",
     "updates": "Aktualizacje",
     "links": "Linki"
   },
@@ -227,6 +229,27 @@
     "settled_heading": "Rozstrzygnięte",
     "json_link": "Pytania jako JSON"
   },
+  "busy": {
+    "heading": "Pracowita mrówka",
+    "intro": "Jak długo mrówka może błądzić, zanim wejdzie na autostradę, jeśli zaczyna tylko z kilkoma czarnymi polami? 26 grudnia 2026 <a href=\"{busy_asked}\">Malo Tarpin zapytał</a> o taką „liczbę pracowitej mrówki”. Pole leżące daleko na autostradzie może ją opóźnić dowolnie długo, więc trzeba uwzględnić także odległość:",
+    "definition": "J(n, R) to największa liczba kroków przed początkiem autostrady wśród wszystkich stanów początkowych, które prowadzą na autostradę i mają co najwyżej n czarnych pól, z których żadne nie leży dalej niż R wierszy lub kolumn od mrówki.",
+    "box": "Pola leżą więc w kwadracie o 2R + 1 wierszach i kolumnach z mrówką pośrodku, a pole pod mrówką też może być czarne. Z pustej planszy autostrada zaczyna się w kroku 9977.",
+    "law": "Qunxing sklasyfikował wszystkie stany z co najwyżej trzema polami. Dla dużych odległości liczby te rosną bardzo regularnie. Przy jednym polu to 208 kroków na każde dwa wiersze, od R = 375: mrówka biegnie autostradą, trafia na pole i musi zawrócić. Przy dwóch polach to 520 kroków na każde dwa wiersze, od R = 1843, a przy trzech 33 580 kroków na każde 46 wierszy, od R = 1089. Dla czterech pól nikt nie zna reguły.",
+    "join": "Chcesz zająć miejsce w tabeli? Opublikuj swoje pola w otwartym wątku, z mrówką na 0,0 skierowaną na północ, na przykład <code>4: 2,2 -3,1 -3,0 -2,-4</code>. Możesz <a href=\"#check\">najpierw sprawdzić je w przeglądarce</a>. Potem dowodzimy liczby kroków <a href=\"{repo}/blob/main/tools/highway.py\">tym programem</a>, a miejsce przypada odkrywcy. Pełne przeliczenia są równie mile widziane jak powolne stany, bo tylko one ustalają ostateczną wartość. Od dziewięciu pól niektóre stany nigdy nie wchodzą na autostradę i tworzą nieskończoną spiralę. Te się tu nie liczą. W którym kroku zaczyna się taka spirala? Dobra definicja też jest mile widziana.",
+    "cta": "Otwarty wątek na GitHubie",
+    "json_link": "Wszystkie stany i przeliczenia jako JSON",
+    "small_program": "mały program liczący",
+    "fast_program": "szybki program na karty graficzne, z tabelami i testami",
+    "col_squares": "Co najwyżej<br>n pól",
+    "col_far": "Żadne nie dalej niż R wierszy lub kolumn",
+    "how_counted": "Wszystkie stany przeliczone programem",
+    "how_theorem": "Twierdzenie dla każdej odległości",
+    "title_final": "{how}, {who}, {when}. Autor stanu: {by}, {date}",
+    "title_open": "Otwarte, najlepszy dotychczasowy wynik. Autor stanu: {by}, {date}",
+    "note": "Kliknij liczbę, aby obejrzeć dany stan. Liczba bez znaku jest ostateczna: przeliczono wszystkie stany albo istnieje dowód. Liczba ze znakiem ≥ to najlepszy dotychczasowy wynik, a miejsce jest otwarte. Ostateczne wartości: {final} z {places}.",
+    "counting": " Trwa przeliczanie: {list}.",
+    "counting_by": "{places}, {who}"
+  },
   "check": {
     "heading": "Sprawdź własny stan początkowy",
     "intro": "Wklej czarne pola dowolnego stanu. Przeglądarka uruchomi mrówkę i znajdzie autostradę albo udowodni, że nigdy nie powstanie. Działają też pliki we <a href=\"https://github.com/oliverboersma/langtons-ant-4x4/blob/main/certificates/FORMAT.md\">wspólnym formacie dla autostrad</a>. Początek autostrady T to najmniejsza liczba kroków, od której powtarzają się pole, kierunek wejścia i kolor.",
@@ -298,6 +321,11 @@
     "intro": "Chcesz też nad tym popracować albo porozmawiać z poniższymi osobami? <a href=\"{thread}\">Dołącz do otwartego wątku na GitHubie</a>.",
     "lower_heading": "Dowody dotyczące małych stanów, autostrad i samej mrówki"
   },
+  "mentions": {
+    "heading": "Kto wspomina o tej stronie",
+    "intro": "Tłumaczenia, artykuły, prace i projekty, które kopiują oryginalną stronę, korzystają z niej lub o niej wspominają. Stan na {mentions_read}. Z programów i danych można swobodnie korzystać, więc kopie i tłumaczenia są mile widziane. Czegoś brakuje? <a href=\"{thread}\">Napisz w otwartym wątku</a>. Nie możemy przeszukiwać wpisów na X, więc prosimy o ich wskazanie.",
+    "json_link": "Lista jako JSON"
+  },
   "updates": {
     "heading": "Aktualizacje",
     "intro": "Program szuka nowych stanów co dwie godziny. <span class=\"live\">Ostatnie skanowanie: <b class=\"swept\">ładowanie</b>.</span> Nowości pojawiają się najpierw tutaj, a na listę powyżej trafiają po sprawdzeniu źródła i weryfikacji.",
@@ -327,7 +355,11 @@
     "play": "Start",
     "pause": "Pauza",
     "load_error": "Nie udało się załadować stanu z {n} polami. Spróbuj ponownie.",
-    "squares_count": "{n} pól",
+    "squares_count": {
+      "one": "{n} pole",
+      "few": "{n} pola",
+      "other": "{n} pól"
+    },
     "show_start": "Pokaż stan z {m} polami",
     "no_start_known": "Brak znanego stanu",
     "edit_hint": "Kliknij pole, aby zmienić jego kolor na czarny lub biały.",
@@ -373,6 +405,10 @@
     "lead_changed": "{source}, zmiana {time}, jeszcze nie odczytano ponownie",
     "lead_seen": "{source}, wykryto {time}",
     "lead_best": "Zawiera stan z {best} czarnymi polami, który przechodzi test.",
-    "sweep_unavailable": "czas niedostępny"
+    "sweep_unavailable": "czas niedostępny",
+    "your_start": "Twój stan",
+    "count_error": "Liczba na początku to {said}, ale liczba różnych pól na liście to {n}.",
+    "busy_verdict_final": "Autostrada zaczyna się w kroku {step}. J({rows}, {far}) jest równe tej liczbie. {source}.",
+    "busy_verdict_open": "Autostrada zaczyna się w kroku {step}. J({rows}, {far}) wynosi co najmniej tyle. {source}."
   }
 }

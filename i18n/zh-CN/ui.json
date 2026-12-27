@@ -30,10 +30,12 @@
     "every": "任意数量",
     "proved": "已证明结果",
     "open": "开放问题",
+    "busy": "忙碌蚂蚁",
     "check": "检验构型",
-    "race": "纪录演变",
+    "race": "纪录",
     "compare": "对比",
     "people": "研究者",
+    "mentions": "提及",
     "updates": "最新动态",
     "links": "相关链接"
   },
@@ -226,6 +228,27 @@
     "settled_heading": "已解决",
     "json_link": "JSON 格式问题列表"
   },
+  "busy": {
+    "heading": "忙碌蚂蚁",
+    "intro": "如果开局只有寥寥几个黑格，蚂蚁最多能折腾多久才进入高速公路？2026 年 12 月 26 日，<a href=\"{busy_asked}\">Malo Tarpin 提议</a>定义这样一个“忙碌蚂蚁数”（仿照“忙碌海狸数”）。放在高速公路远处的一个黑格可以把它推迟任意久，因此距离也必须计入：",
+    "definition": "J(n, R) 表示高速公路开始前的最大步数，取遍所有满足以下条件的构型：最终进入高速公路，至多含 n 个黑格，且每个黑格沿行或列距蚂蚁均不超过 R 格。",
+    "box": "也就是说，黑格都位于以蚂蚁为中心、边长为 2R + 1 的方框内，蚂蚁脚下的方格也可以是黑格。从全白网格出发，高速公路始于第 9,977 步。",
+    "law": "Qunxing 已对至多 3 个黑格的全部构型完成分类。距离足够远时，这些数字的增长非常规律。1 个黑格时，从 R = 375 起，R 每增加 2 就多 208 步：蚂蚁沿高速公路跑出去，撞上黑格后又不得不折返。2 个黑格时，从 R = 1,843 起，R 每增加 2 多 520 步；3 个黑格时，从 R = 1,089 起，R 每增加 46 多 33,580 步。4 个黑格的规律目前无人知晓。",
+    "join": "想拿下其中一格？请在开放讨论帖中发布黑格坐标，蚂蚁位于 0,0 并朝北，例如 <code>4: 2,2 -3,1 -3,0 -2,-4</code>。您可以<a href=\"#check\">先在浏览器中检验</a>。随后我们会用<a href=\"{repo}/blob/main/tools/highway.py\">这个程序</a>证明步数，该位置便归发现者所有。完整穷举与慢速构型同样受欢迎，因为只有完整穷举才能确定最终值。从 9 个黑格起，有些构型永远不会进入高速公路，而是无限螺旋扩张，这类构型不计入此表。这种螺旋究竟从哪一步算开始？也欢迎提出好的定义。",
+    "cta": "前往 GitHub 讨论帖",
+    "json_link": "全部构型与穷举记录 (JSON)",
+    "small_program": "小型穷举程序",
+    "fast_program": "显卡加速版穷举程序（附表格与检验）",
+    "col_squares": "黑格数<br>至多 n",
+    "col_far": "每个黑格沿行或列距蚂蚁不超过 R 格",
+    "how_counted": "程序已穷举全部构型",
+    "how_theorem": "对任意距离成立的定理",
+    "title_final": "{how}（{who}，{when}）。构型由 {by} 发现，{date}",
+    "title_open": "尚未确定，目前最佳。构型由 {by} 发现，{date}",
+    "note": "点击数字即可观看对应构型。不带符号的数字是最终值：全部构型已穷举，或已有证明。带 ≥ 的数字是目前最佳结果，该位置仍然开放。{places} 个位置中已有 {final} 个确定最终值。",
+    "counting": "正在穷举：{list}。",
+    "counting_by": "{places}（{who}）"
+  },
   "check": {
     "heading": "检验你自己的初始构型",
     "intro": "粘贴任意初始构型的黑格坐标。您的浏览器会运行蚂蚁，要么找出它进入高速公路的步数，要么证明它永远不会进入高速公路。也支持<a href=\"https://github.com/oliverboersma/langtons-ant-4x4/blob/main/certificates/FORMAT.md\">通用的高速公路证书格式</a>。高速公路起点（onset）是指从该步 T 起，蚂蚁到达的方格、朝向与颜色开始完全重复的最小步数。",
@@ -297,6 +320,11 @@
     "intro": "也想一起参与研究，或与下面的研究者交流吗？<a href=\"{thread}\">欢迎加入 GitHub 开放讨论帖</a>。",
     "lower_heading": "关于小构型、高速公路与蚂蚁本身性质的证明"
   },
+  "mentions": {
+    "heading": "谁提到了本页",
+    "intro": "以下是复制、使用或提及原页面的翻译、文章、论文与项目，截至 {mentions_read}。程序和数据均可自由使用，欢迎复制与翻译。有遗漏？<a href=\"{thread}\">请在开放讨论帖中告诉我们</a>。我们无法搜索 X 上的帖子，如有请直接告知。",
+    "json_link": "JSON 格式列表"
+  },
   "updates": {
     "heading": "最新动态",
     "intro": "自动程序每两小时巡检一次新构型。<span class=\"live\">上次巡检：<b class=\"swept\">加载中</b>。</span>新发现会先出现在此处，经人工阅读来源并通过验证后加入上方列表。",
@@ -326,7 +354,10 @@
     "play": "播放",
     "pause": "暂停",
     "load_error": "无法加载 {n} 格初始构型，请重试。",
-    "squares_count": "{n} 格",
+    "squares_count": {
+      "one": "{n} 格",
+      "other": "{n} 格"
+    },
     "show_start": "查看 {m} 格初始构型",
     "no_start_known": "暂无已知构型",
     "edit_hint": "点击任意方格切换黑白颜色。",
@@ -371,6 +402,10 @@
     "lead_changed": "{source}，更新于 {time}，尚未重新读取",
     "lead_seen": "{source}，发现于 {time}",
     "lead_best": "包含一个含 {best} 个黑格且通过验证的构型。",
-    "sweep_unavailable": "时间暂不可用"
+    "sweep_unavailable": "时间暂不可用",
+    "your_start": "您的构型",
+    "count_error": "开头标注的数量是 {said}，但列表中有 {n} 个不同的方格。",
+    "busy_verdict_final": "高速公路从第 {step} 步开始，J({rows}, {far}) 恰好等于这个数。{source}。",
+    "busy_verdict_open": "高速公路从第 {step} 步开始，J({rows}, {far}) 至少为这个数。{source}。"
   }
 }
