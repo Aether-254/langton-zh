@@ -302,6 +302,13 @@
           "Programy"
         ]
       },
+      "everysquare": {
+        "links": [
+          null,
+          "Pierwsza publikacja",
+          "Stan początkowy"
+        ]
+      },
       "unvisited": {
         "says": "Z pierwszego stanu początkowego z 10 czarnymi polami mrówka nigdy nie odwiedza nieskończenie wielu pól i wszystkie one są znane: (1, −7) oraz dwa ukośne rzędy, (−7 − 2j, 1 − 2j) i (2j − 1, −6 − 2j) dla każdego j ≥ 0. Żadne pole nie jest odwiedzane więcej niż 15 razy.",
         "note": "Chodzi o stan z czarnym polem na (9, −2). Mrówka startuje w (0, 0), skierowana na północ. Każde z nigdy nieodwiedzanych pól może być czarne już na starcie, a żaden skręt się nie zmieni. Argument opiera się na podwójnych okrążeniach z dowodu offroad-ant w Lean. Sprawdziliśmy go — przede wszystkim przejście ze skończonej ramki na całą płaszczyznę — i nasz własny program daje tę samą listę oraz te same liczby wizyt przy dwóch różnych sposobach cięcia trasy na podwójne okrążenia. Aussiemini pisze, że wynik wyprowadził ChatGPT (Codex). Nie został sformalizowany w Lean ani zrecenzowany.",
@@ -785,6 +792,9 @@
       },
       "four-colours": {
         "links": [
+          null,
+          null,
+          null,
           null,
           null
         ]
@@ -1275,6 +1285,12 @@
         null,
         null
       ]
+    },
+    "payden": {
+      "links": [
+        null,
+        null
+      ]
     }
   },
   "race": {
@@ -1581,6 +1597,100 @@
         [
           "Mrówka Langtona w Wikipedii",
           "Przegląd"
+        ]
+      ]
+    }
+  },
+  "mentions": {
+    "0": {
+      "links": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "1": {
+      "links": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "2": {
+      "links": [
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "3": {
+      "links": [
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "4": {
+      "links": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "5": {
+      "links": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
         ]
       ]
     }

@@ -302,6 +302,13 @@
           "プログラム"
         ]
       },
+      "everysquare": {
+        "links": [
+          null,
+          "最初の投稿",
+          "初期配置"
+        ]
+      },
       "unvisited": {
         "says": "最初の10マス初期配置から出発すると、アリが決して訪れないマスが無限個存在し、それらはすべて分かっている：(1, −7) と、すべての j ≥ 0 に対する2本の対角線列 (−7 − 2j, 1 − 2j) および (2j − 1, −6 − 2j) である。16回以上訪問されるマスはない。",
         "note": "(9, −2) に黒マスがある配置で、アリは (0, 0) から北向きに出発する。訪れないマスはいずれも最初から黒であっても回転列は1手も変わらない。議論は offroad-ant の Lean 証明にあるダブルラップに基づいている。特に有限領域から平面全体へ拡張する段階を中心に当サイトで確認し、軌道をダブルラップに分割する2通りの方法で当サイトのプログラムも同一の一覧と訪問回数を得た。Aussiemini によれば ChatGPT (Codex) が導出した結果であり、Lean 化も査読もまだ行われていない。",
@@ -785,6 +792,9 @@
       },
       "four-colours": {
         "links": [
+          null,
+          null,
+          null,
           null,
           null
         ]
@@ -1275,6 +1285,12 @@
         null,
         null
       ]
+    },
+    "payden": {
+      "links": [
+        null,
+        null
+      ]
     }
   },
   "race": {
@@ -1581,6 +1597,100 @@
         [
           "Wikipedia：ラングトンのアリ",
           "概要"
+        ]
+      ]
+    }
+  },
+  "mentions": {
+    "0": {
+      "links": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "1": {
+      "links": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "2": {
+      "links": [
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "3": {
+      "links": [
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "4": {
+      "links": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "5": {
+      "links": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
         ]
       ]
     }
