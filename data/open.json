@@ -4,12 +4,21 @@
   {
    "id": "smallest",
    "question": "How few black squares can avoid the highway?",
-   "known": "The smallest known start has {best}. Every number from {best} up works. With up to three black squares the ant always reaches the highway. So the answer is between 4 and {best}. If four, five or six squares are enough, one of them lies more than six squares away from the ant, along a row or a column. With seven or eight squares one lies more than five away. Kenichi Osaki ran all the other starts, and now counts the 13 × 13 square with up to six black squares and the ant on any of its squares. Cai's 12 cannot be shortened by taking two squares away and adding one. Taking three away and adding two is open in general. Baris Ari proved for two large groups of such starts that they all reach the highway. For 51 starts with 12 squares, Aether-254 took two squares away and added one on the way of the ant, and always came to the highway. Our own program confirms it. The starts with 11 and 10 squares are not near these, they share at most three squares with any of them. Aussiemini showed that a start with eight squares shares at most six with each of the three starts with nine, if the ant starts in the same place. Henrique Balieiro took the first four squares of 164 known starts, thirteen different sets, and added four others in 65.7 billion ways, within limits that are named there. No start with eight squares came out. That is a search, not a proof.",
+   "known": "The smallest known start has {best}. Every number from {best} up works. With up to three black squares the ant always reaches the highway. So the answer is between 4 and {best}. If four, five or six squares are enough, one of them lies more than six squares away from the ant, along a row or a column. With seven or eight squares one lies more than five away. The searches below found no start with eight squares, but they are not a proof.",
+   "tried": [
+    "Kenichi Osaki ran all starts closer to the ant than that, and now counts the 13 × 13 square with up to six black squares and the ant on any of its squares.",
+    "Cai's 12 cannot be shortened by taking two squares away and adding one. Taking three away and adding two is open in general. Baris Ari proved for two large groups of such starts that they all reach the highway.",
+    "For 51 starts with 12 squares, Aether-254 took two squares away and added one on the way of the ant, and always came to the highway. Our own program confirms it. The starts with 11 and 10 squares are not near these, they share at most three squares with any of them.",
+    "Aussiemini showed that a start with eight squares shares at most six with each of the three starts with nine, if the ant starts in the same place.",
+    "Henrique Balieiro took the first four squares of 164 known starts, thirteen different sets, and added four others in 65.7 billion ways, within limits that are named there.",
+    "cyj-hashtag did the same with the first four squares of 9d to 9g, which are not among the thirteen. All 3,362,328,530 starts with eight squares that the ant reads by step 5,100, inside a square of 64 × 64, reach the highway.",
+    "A search by cyj-hashtag with only the first three of these squares fixed uses a filter and found nothing either."
+   ],
    "settle": "A start with {below} or fewer, or a proof that there is none.",
    "links": [
     [
      "The free places",
-     "#first"
+     "#standing"
     ],
     [
      "The smallest starts",
@@ -42,13 +51,51 @@
     [
      "A search for eight squares, by Henrique Balieiro",
      "https://github.com/henriquebalieiro/langton-ant-10-squares/blob/0f800d63a9d4305bd7c0290d707642234ae13b97/searches/README.md"
+    ],
+    [
+     "A search for eight squares, by cyj-hashtag",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8111445930"
+    ],
+    [
+     "The method and the searches with a filter",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8109840317"
     ]
    ],
    "working": [
     "ellwood",
     "barislabs",
     "tomarigi",
-    "balieiro"
+    "balieiro",
+    "cyj"
+   ]
+  },
+  {
+   "id": "cover",
+   "question": "How few black squares make the ant visit every square of the plane?",
+   "known": "13 are enough, as Payden Miller has proved with OpenAI Codex. On the highway the ant leaves most of the plane unvisited, so a start that ends there does not count, and up to three squares are too few. A growing spiral is not enough either: in our simulations the ant misses whole diagonal rows from almost every start with 9 to 12 black squares on this page. Payden Miller found the three exceptions, all among offroad-ant’s starts with 11 squares. From them the ant misses only the squares (−10, −2), (−3, 3) and (−2, 9). For the whole plane this is proved in Lean with compiled code, and our own program agrees in a square of 801 × 801. Aussiemini has searched near the 13: a start with at most 12 black squares, all within 10 of the ant, that shares ten or more of them does not visit every square. We have counted these 26,290,277 starts again and agree.",
+   "settle": "A start with 12 or fewer black squares and a proof that the ant visits every square, or a proof that 12 are too few.",
+   "links": [
+    [
+     "The starts with 13, 14 and 15",
+     "#proved-coverthirteen"
+    ],
+    [
+     "What the first start with 10 misses",
+     "#proved-unvisited"
+    ],
+    [
+     "Only three squares missed, by Payden Miller",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8111844503"
+    ],
+    [
+     "12 squares near the 13, by Aussiemini",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8114009133"
+    ]
+   ],
+   "asked": "naskrecki",
+   "working": [
+    "payden",
+    "aussiemini"
    ]
   },
   {
@@ -78,7 +125,7 @@
   {
    "id": "second",
    "question": "Is there a second highway?",
-   "known": "It would repeat after an even number of steps, at least 140, and gain a multiple of four black squares each time. Aether-254 finds none below 162 steps. From 140 on this rests on programs that are not verified, and some of the cases from 156 on were run with only one of them. cyj-hashtag found a black line that the ant sweeps for ever, but one of its ends needs a new black square in every cycle. An end that needs none, on a line that keeps its length, would give a second highway. cyj-hashtag searched for one and found none. blueprint202609 conjectures that there is no second highway.",
+   "known": "It would repeat after an even number of steps, at least 140, and gain a multiple of four black squares each time. Aether-254 finds none below 162 steps. From 140 on this rests on programs that are not verified, and some of the cases from 156 on were run with only one of them. cyj-hashtag found a black line that the ant sweeps for ever, but one of its ends needs a new black square in every cycle. An end that needs none, on a line that keeps its length, would give a second highway. cyj-hashtag searched for one and found none, and neither did a program of our own within the same limits. cyj-hashtag also tried ends that move outwards. blueprint202609 conjectures that there is no second highway.",
    "settle": "A finite start that ends in another repeating pattern, or a proof that the known highway is the only one.",
    "links": [
     [
@@ -88,6 +135,10 @@
     [
      "A black line that the ant sweeps",
      "#proved-line"
+    ],
+    [
+     "The search for an end, by cyj-hashtag",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8109217338"
     ],
     [
      "Periods below 140",
@@ -167,10 +218,14 @@
   },
   {
    "id": "endings",
-   "question": "Are the known highway and the known kind of spiral all there is?",
-   "known": "blueprint202609 conjectures that they are. Every finite start would end on the highway of 104 steps, or in a spiral that goes round once per lap, has the known wall and moves out two squares per lap. In the long run, the greatest distance from the start would be 1/52 of the number of steps on the highway, and a quarter of its square root in a spiral. The conjecture is split into four claims, and none of them is proved. F: from some step on, the laps of every start are regular. W: a growing spiral has no other wall. W′: its laps stop crossing each other. Hw: there is no second highway. What follows from F alone is proved in Lean. The other conclusions are arguments on paper. Kenichi Osaki has reviewed three of them, and the sketch that the four claims together say the same as the conjecture. No gap was found in the three, but one needs a small addition. For the sketch the conjecture had to be worded more exactly. blueprint202609 has done that since, and has written the sketch out as a proof on paper, which nobody else has checked yet. In 75,143 runs with a changed board, blueprint202609 saw no other ending, and 988 known spirals fit the new wording. All spirals on this page fit too, but our checker can prove no other kind, so that says little.",
-   "settle": "Proofs of all four claims, or one start that breaks the conjecture.",
+   "question": "Which kinds of growing spirals are there?",
+   "known": "Two are known. In the first kind the ant goes round once, and every side has moved out by two squares. In the second, Benjamin Gundersen's double spiral, that takes two laps, and the laps change places for ever. So a conjecture of blueprint202609 does not hold as it stood: that every finite start ends on the highway of 104 steps or in a spiral of the first kind. It was split into four claims. The double spiral refutes one of them, W′: that the laps stop crossing each other. The other three are open. F: from some step on, the laps of every start are regular. W: a growing spiral has no other wall. Hw: there is no second highway. What follows from F alone is proved in Lean. blueprint202609 has also worked out on paper how fast a spiral grows if r runs along every side keep moving: its greatest distance from the start, divided by the square root of the number of steps, tends to 1/(4√r). The first kind has r = 1, the double spiral r = 2.",
+   "settle": "A spiral with r = 3 or more, or a proof that there is none. Proofs of F, W and Hw, or a start that breaks one of them.",
    "links": [
+    [
+     "The double spiral",
+     "#proved-double"
+    ],
     [
      "The conjecture, by blueprint202609",
      "https://github.com/blueprint202609/langton-ant-19/tree/main/classification"
@@ -188,8 +243,8 @@
      "#open-walls"
     ],
     [
-     "Claim W′",
-     "#open-crossing"
+     "Claim W′, refuted",
+     "#proved-double"
     ],
     [
      "Claim Hw",
@@ -202,6 +257,10 @@
     [
      "In the open thread",
      "https://github.com/nasqret/langton/issues/1#issuecomment-8074828047"
+    ],
+    [
+     "The double spiral in the open thread",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8114601453"
     ]
    ],
    "asked": "blueprint"
@@ -371,31 +430,6 @@
    "asked": "naskrecki"
   },
   {
-   "id": "crossing",
-   "question": "Can the laps of a growing spiral keep crossing each other?",
-   "known": "Two laps cross at a corner if one of its two walls has moved out since the lap before and the other one in. A straight wall alone would allow it: along it the laps can go four squares out and two back, in turn, as blueprint202609 found. No corner is known that does this again and again. blueprint202609 made about 170,000 changes near 60 corners of real spirals and found none.",
-   "settle": "A finite start whose laps cross for ever, or a proof that there is none.",
-   "links": [
-    [
-     "What crossing means, by blueprint202609",
-     "https://github.com/blueprint202609/langton-ant-19/blob/main/classification/README.md#the-four-unproven-claims"
-    ],
-    [
-     "The search",
-     "https://github.com/blueprint202609/langton-ant-19/tree/86a0d70e4d39507433d5c80e7520f1a9f6d7a588/classification/results/assumptions/wprime"
-    ],
-    [
-     "Why it matters",
-     "#open-endings"
-    ],
-    [
-     "In the open thread",
-     "https://github.com/nasqret/langton/issues/1#issuecomment-8074828047"
-    ]
-   ],
-   "asked": "blueprint"
-  },
-  {
    "id": "lean3",
    "question": "Can the theorem on three squares be checked in Lean?",
    "known": "One and two squares are done. The proof for three combines a written argument with large computations.",
@@ -551,6 +585,26 @@
    "link": [
     "Result",
     "#proved-box6"
+   ]
+  },
+  {
+   "question": "Can the laps of a growing spiral keep crossing each other?",
+   "answer": "Yes.",
+   "text": "In Benjamin Gundersen’s double spiral the two laps of every pair change places again and again.",
+   "when": "2026-12-27",
+   "link": [
+    "Result",
+    "#proved-double"
+   ]
+  },
+  {
+   "question": "Are the known highway and the known kind of spiral all there is?",
+   "answer": "No.",
+   "text": "blueprint202609 had conjectured it. The double spiral ends in neither.",
+   "when": "2026-12-27",
+   "link": [
+    "Result",
+    "#proved-double"
    ]
   }
  ]

@@ -6,7 +6,7 @@
    "short": "Gundersen",
    "about": "University of Zurich",
    "role": "first",
-   "did": "Found the first finite start that never builds a highway, with 741 black squares, and the folding proof that every later result builds on.",
+   "did": "Found the first finite start that never builds a highway, with 741 black squares, and the folding proof that every later result builds on. Also found the double spiral, whose laps cross each other for ever.",
    "links": [
     [
      "Paper",
@@ -626,7 +626,7 @@
    "short": "Payden Miller",
    "about": "LiftoffLumberjack on GitHub",
    "role": "lower",
-   "did": "Started a project with OpenAI Codex on the start with 15 squares. It proves in Lean that the ant visits every square of the plane, and that one more black square, at places as far out as one likes, sends it off in any of the four diagonal directions.",
+   "did": "Started a project with OpenAI Codex on the start with 15 squares. It proves in Lean that the ant visits every square of the plane, and that one more black square, at places as far out as one likes, sends it off in any of the four diagonal directions. Then found that 14 squares are enough to visit the whole plane, and soon afterwards that 13 are.",
    "links": [
     [
      "Preprint",
@@ -635,6 +635,10 @@
     [
      "Proof and programs",
      "https://github.com/LiftoffLumberjack/langtons-ant-verification"
+    ],
+    [
+     "Thirteen squares",
+     "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/a884922fba245fbdceed1df11dccb74a337a000e/Thirteen"
     ]
    ]
   }

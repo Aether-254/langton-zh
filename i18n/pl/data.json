@@ -309,14 +309,16 @@
           "Programy"
         ]
       },
-      "everysquare": {
-        "says": "Ze stanu z 15 czarnymi polami mrówka odwiedza każde pole płaszczyzny: pierwsze 13 razy, a każde inne od jednego do 12 razy. Jedno dodatkowe czarne pole, położone dowolnie daleko, może to zakończyć. Dla każdego z czterech kierunków ukośnych jest nieskończenie wiele miejsc na to pole, a autostrada zaczyna się dokładnie 174 kroki po tym, jak mrówka na nie trafi.",
+      "coverthirteen": {
         "also": "z OpenAI Codex",
         "links": [
-          "Preprint",
+          null,
+          null,
+          null,
+          null,
           null,
           "Pierwsza publikacja",
-          "Stan początkowy"
+          "Problem otwarty"
         ]
       },
       "unvisited": {
@@ -344,6 +346,16 @@
           "Argument",
           "Program",
           "Pierwsza publikacja"
+        ]
+      },
+      "double": {
+        "links": [
+          null,
+          null,
+          "Twierdzenie w Lean",
+          null,
+          null,
+          "W otwartym wątku"
         ]
       },
       "outlines": {
@@ -471,11 +483,11 @@
       },
       "one": {
         "says": "Jedno czarne pole, w dowolnym miejscu.",
-        "note": "Drugi dowód, z listopada 2026 roku, nie wymaga kodu skompilowanego.",
         "links": [
           "Pierwszy dowód",
           "Artykuł",
-          "Drugi dowód"
+          null,
+          null
         ]
       },
       "two": {
@@ -711,9 +723,9 @@
       },
       "unbounded": {
         "says": "Mrówka nigdy nie pozostaje w ograniczonym obszarze.",
-        "note": "W Lean od grudnia 2026 roku.",
         "links": [
           "Artykuł",
+          null,
           "Lean, Un-Abel-Ian-One",
           "Lean, Baris Ari"
         ]
@@ -840,7 +852,6 @@
     "items": {
       "smallest": {
         "question": "Jak mało czarnych pól wystarczy, by uniknąć autostrady?",
-        "known": "Najmniejszy znany stan początkowy ma {best}. Każda liczba od {best} w górę działa. Przy co najwyżej trzech czarnych polach mrówka zawsze trafia na autostradę. Odpowiedź leży więc między 4 a {best}. Jeśli wystarczają cztery, pięć lub sześć pól, jedno z nich leży dalej niż sześć pól od mrówki wzdłuż wiersza lub kolumny. Przy siedmiu lub ośmiu polach jedno leży dalej niż pięć. Kenichi Osaki sprawdził wszystkie pozostałe stany, a teraz przelicza kwadrat 13 × 13 z co najwyżej sześcioma czarnymi polami i mrówką na dowolnym z jego pól. 12 pól Caia nie da się skrócić przez usunięcie dwóch pól i dodanie jednego. Usunięcie trzech i dodanie dwóch jest w ogólności otwarte. Baris Ari udowodnił dla dwóch dużych grup takich stanów, że wszystkie trafiają na autostradę. Dla 51 stanów z 12 polami Aether-254 usunął dwa pola i dodał jedno na trasie mrówki, za każdym razem trafiając na autostradę. Nasz własny program to potwierdza. Stany z 11 i 10 polami nie leżą blisko tych układów: dzielą z każdym z nich co najwyżej trzy pola. Aussiemini pokazał, że stan z ośmioma polami dzieli co najwyżej sześć pól z każdym z pierwszych trzech stanów z dziewięcioma, jeśli mrówka startuje w tym samym miejscu. Henrique Balieiro wziął pierwsze cztery pola ze 164 znanych stanów, czyli trzynaście różnych zestawów, i dodał cztery inne na 65,7 miliarda sposobów, w granicach tam podanych. Nie znalazł się żaden stan z ośmioma polami. To przeszukiwanie, a nie dowód.",
         "settle": "Stan początkowy z {below} lub mniejszą liczbą pól albo dowód, że taki nie istnieje.",
         "links": [
           "Wolne miejsca",
@@ -851,7 +862,17 @@
           "Trzy usunięte, dwa dodane, autor: Baris Ari",
           "W pobliżu stanów z dziewięcioma polami, autor: Aussiemini",
           "W pobliżu znanych stanów, autor: Aether-254",
-          "Poszukiwanie stanów z ośmioma polami, autor: Henrique Balieiro"
+          "Poszukiwanie stanów z ośmioma polami, autor: Henrique Balieiro",
+          null,
+          null
+        ]
+      },
+      "cover": {
+        "links": [
+          null,
+          null,
+          null,
+          null
         ]
       },
       "four": {
@@ -866,11 +887,11 @@
       },
       "second": {
         "question": "Czy istnieje druga autostrada?",
-        "known": "Powtarzałaby się po parzystej liczbie kroków, co najmniej 140, i za każdym razem zyskiwała wielokrotność czterech czarnych pól. Aether-254 nie znajduje żadnej poniżej 162 kroków. Od 140 kroków wzwyż opiera się to na niezweryfikowanych programach, a część przypadków od 156 wzwyż uruchomiono tylko w jednym z nich. cyj-hashtag znalazł czarną linię, którą mrówka przemiata w nieskończoność, ale jeden z jej końców potrzebuje w każdym cyklu nowego czarnego pola. Koniec, który go nie potrzebuje, na linii zachowującej długość, dałby drugą autostradę. cyj-hashtag szukał takiego i nie znalazł. blueprint202609 stawia hipotezę, że nie ma drugiej autostrady.",
         "settle": "Skończony stan początkowy kończący się innym wzorem okresowym albo dowód, że znana autostrada jest jedyna.",
         "links": [
           "Hipoteza, że nie istnieje",
           "Czarna linia, którą mrówka przemiata",
+          null,
           "Okresy poniżej 140",
           "Poszukiwania poniżej 162 kroków, autor: Aether-254",
           "Najkrótsza autostrada"
@@ -895,18 +916,17 @@
         ]
       },
       "endings": {
-        "question": "Czy znana autostrada i znany rodzaj spirali to wszystko, co istnieje?",
-        "known": "blueprint202609 stawia hipotezę, że tak właśnie jest. Każdy skończony stan początkowy kończyłby na 104-krokowej autostradzie albo w spirali robiącej jeden obieg na okrążenie, mającej znaną ścianę i rozszerzającej się o dwa pola na okrążenie. W dłuższej perspektywie największa odległość od startu wynosiłaby 1/52 liczby kroków na autostradzie oraz jedną czwartą jej pierwiastka kwadratowego w spirali. Hipotezę rozbito na cztery tezy i żadna nie jest udowodniona. F: od pewnego kroku okrążenia każdego stanu są regularne. W: rosnąca spirala nie ma innej ściany. W′: jej okrążenia przestają się przecinać. Hw: nie ma drugiej autostrady. Wnioski z samego F są udowodnione w Lean. Pozostałe wnioski to argumenty na papierze. Kenichi Osaki zrecenzował trzy z nich oraz szkic pokazujący, że cztery tezy razem mówią to samo co hipoteza. W tych trzech nie znaleziono luki, ale jeden wymaga drobnego uzupełnienia. Na potrzeby szkicu hipotezę trzeba było sformułować dokładniej. blueprint202609 zrobił to później i rozpisał szkic jako dowód na papierze, którego nikt inny jeszcze nie sprawdził. W 75 143 uruchomieniach ze zmienioną planszą blueprint202609 nie zobaczył innego zakończenia, a 988 znanych spiral pasuje do nowego sformułowania. Wszystkie spirale na tej stronie również pasują, ale nasz weryfikator nie potrafi udowodnić innego rodzaju, więc mówi to niewiele.",
-        "settle": "Dowody wszystkich czterech tez albo jeden stan początkowy obalający hipotezę.",
         "links": [
+          null,
           "Hipoteza autorstwa blueprint202609",
           "Recenzja, autor: Kenichi Osaki",
           "Teza F",
           "Teza W",
-          "Teza W′",
+          null,
           "Teza Hw",
           "Co wynika z F",
-          "W otwartym wątku"
+          "W otwartym wątku",
+          null
         ]
       },
       "rare": {
@@ -976,17 +996,6 @@
           "Poszukiwanie narożników, autor: Aether-254",
           "Dwanaście ścian z weryfikacją",
           "Otwarty wątek"
-        ]
-      },
-      "crossing": {
-        "question": "Czy okrążenia rosnącej spirali mogą przecinać się bez końca?",
-        "known": "Dwa okrążenia przecinają się w narożniku, jeśli jedna z jego dwóch ścian przesunęła się od poprzedniego okrążenia na zewnątrz, a druga do wewnątrz. Sama prosta ściana pozwalałaby na to: wzdłuż niej okrążenia mogą na zmianę wychodzić o cztery pola i cofać się o dwa, co odkrył blueprint202609. Nie jest znany żaden narożnik robiący to raz za razem. blueprint202609 wprowadził około 170 000 zmian w pobliżu 60 narożników prawdziwych spiral i żadnego nie znalazł.",
-        "settle": "Skończony stan początkowy, którego okrążenia przecinają się w nieskończoność, albo dowód, że taki nie istnieje.",
-        "links": [
-          "Co oznacza przecinanie, autor: blueprint202609",
-          "Poszukiwania",
-          "Dlaczego to ważne",
-          "W otwartym wątku"
         ]
       },
       "lean3": {
@@ -1061,13 +1070,22 @@
         "answer": "Tak.",
         "text": "Dla każdego położenia mrówki w kwadracie. Kenichi Osaki uruchomił wszystkie programem, a najwolniejszy potrzebuje 500 148 kroków.",
         "link_label": "Wynik"
+      },
+      "3": {
+        "question": "Czy okrążenia rosnącej spirali mogą przecinać się bez końca?",
+        "answer": "Tak.",
+        "link_label": "Wynik"
+      },
+      "4": {
+        "question": "Czy znana autostrada i znany rodzaj spirali to wszystko, co istnieje?",
+        "answer": "Nie.",
+        "link_label": "Wynik"
       }
     }
   },
   "people": {
     "gundersen": {
       "about": "Uniwersytet w Zurychu",
-      "did": "Znalazł pierwszy skończony stan początkowy, który nigdy nie buduje autostrady — z 741 czarnymi polami — oraz dowód składania, na którym opierają się wszystkie późniejsze wyniki.",
       "links": [
         "Artykuł",
         "Kod i dowód w Lean",
@@ -1339,10 +1357,10 @@
     },
     "payden": {
       "about": "LiftoffLumberjack na GitHubie",
-      "did": "Rozpoczął z OpenAI Codex projekt o stanie z 15 polami. Projekt dowodzi w Lean, że mrówka odwiedza każde pole płaszczyzny i że jedno dodatkowe czarne pole, w miejscach położonych dowolnie daleko, wysyła ją w dowolnym z czterech kierunków ukośnych.",
       "links": [
         "Preprint",
-        "Dowód i programy"
+        "Dowód i programy",
+        null
       ]
     }
   },
