@@ -4,7 +4,7 @@
   {
    "id": "smallest",
    "question": "How few black squares can avoid the highway?",
-   "known": "The smallest known start has {best}. Every number from {best} up works. With up to three black squares the ant always reaches the highway. So the answer is between 4 and {best}. If four, five or six squares are enough, one of them lies more than six squares away from the ant, along a row or a column. With seven squares one lies more than five away, with eight more than four. Kenichi Osaki ran all the other starts. Cai's 12 cannot be shortened by taking two squares away and adding one. Taking three away and adding two is open in general. Baris Ari proved for two large groups of such starts that they all reach the highway. For 51 starts with 12 squares, Aether-254 took two squares away and added one on the way of the ant, and always came to the highway. Our own program confirms it. The starts with 11 and 10 squares are not near these, they share at most three squares with any of them. Aussiemini showed that a start with eight squares shares at most six with each of the three starts with nine, if the ant starts in the same place. Henrique Balieiro took the first four squares of 164 known starts, thirteen different sets, and added four others in 65.7 billion ways, within limits that are named there. No start with eight squares came out. That is a search, not a proof.",
+   "known": "The smallest known start has {best}. Every number from {best} up works. With up to three black squares the ant always reaches the highway. So the answer is between 4 and {best}. If four, five or six squares are enough, one of them lies more than six squares away from the ant, along a row or a column. With seven or eight squares one lies more than five away. Kenichi Osaki ran all the other starts, and now counts the 13 × 13 square with up to six black squares and the ant on any of its squares. Cai's 12 cannot be shortened by taking two squares away and adding one. Taking three away and adding two is open in general. Baris Ari proved for two large groups of such starts that they all reach the highway. For 51 starts with 12 squares, Aether-254 took two squares away and added one on the way of the ant, and always came to the highway. Our own program confirms it. The starts with 11 and 10 squares are not near these, they share at most three squares with any of them. Aussiemini showed that a start with eight squares shares at most six with each of the three starts with nine, if the ant starts in the same place. Henrique Balieiro took the first four squares of 164 known starts, thirteen different sets, and added four others in 65.7 billion ways, within limits that are named there. No start with eight squares came out. That is a search, not a proof.",
    "settle": "A start with {below} or fewer, or a proof that there is none.",
    "links": [
     [
@@ -223,41 +223,6 @@
     [
      "Sparse random starts",
      "https://github.com/Mutsu-Saki-841/Langton-Highway/blob/main/README.en.md"
-    ]
-   ]
-  },
-  {
-   "id": "box6",
-   "question": "Do all starts in a 6 × 6 square lead to the highway?",
-   "known": "Yes for every 5 × 5 square, checked in Lean, and for two places of the ant in the 6 × 6 square. For all places together it is enough to begin when the ant leaves the square for the first time. There are six places where it can leave, and each of them means 2³⁶ runs, about 412 billion in all. Kenichi Osaki has finished one of the six, and every run reached the highway.",
-   "settle": "Runs for the other five places, or a start that avoids the highway.",
-   "working": [
-    "tomarigi"
-   ],
-   "links": [
-    [
-     "The 5 × 5 square",
-     "#proved-five"
-    ],
-    [
-     "Two places in the 6 × 6 square",
-     "#proved-box6"
-    ],
-    [
-     "One of the six places, by Kenichi Osaki",
-     "#proved-exits"
-    ],
-    [
-     "Kenichi Osaki's plan for the other five places",
-     "https://github.com/nasqret/langton/issues/1#issuecomment-8079212339"
-    ],
-    [
-     "The program, for NVIDIA graphics cards",
-     "https://github.com/To-marigi/langton-exit-checker"
-    ],
-    [
-     "Why first exits are enough",
-     "https://github.com/oliverboersma/langtons-ant-4x4/blob/main/box5/README.md"
     ]
    ]
   },
@@ -576,6 +541,16 @@
    "link": [
     "Proof",
     "sizes/proof/"
+   ]
+  },
+  {
+   "question": "Do all starts in a 6 × 6 square lead to the highway?",
+   "answer": "Yes.",
+   "text": "For every place of the ant in the square. Kenichi Osaki ran all of them by program, and the slowest needs 500,148 steps.",
+   "when": "2026-12-26",
+   "link": [
+    "Result",
+    "#proved-box6"
    ]
   }
  ]

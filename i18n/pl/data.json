@@ -466,10 +466,10 @@
       },
       "three": {
         "says": "Trzy czarne pola, w dowolnych miejscach. Jeśli żadne nie jest oddalone o więcej niż R pól wzdłuż wiersza lub kolumny, autostrada zaczyna się najpóźniej po 730R + 631 910 krokach i ograniczenie to jest osiągane.",
-        "note": "Nikt spoza projektu jeszcze tego nie zrecenzował.",
         "links": [
           "Podsumowanie",
-          "Artykuł"
+          "Artykuł",
+          null
         ]
       },
       "six": {
@@ -494,17 +494,18 @@
         ]
       },
       "eleven": {
-        "says": "Co najwyżej siedem czarnych pól w kwadracie 11 × 11 wokół mrówki — najpóźniej po 440 236 krokach. To 67 191 221 230 układów.",
-        "note": "Najwolniejszy stan ma siedem pól. Nasz własny program potwierdza go i uruchomił milion losowych innych z siedmioma polami. Nikt jeszcze nie powtórzył całego wyliczenia ani go nie zrecenzował.",
         "links": [
-          "Wyniki",
-          "Plan (po japońsku)"
+          "Co uruchomiono",
+          "Dokładnie osiem",
+          "Co najwyżej siedem",
+          null
         ]
       },
       "around": {
         "says": "Co najwyżej cztery czarne pola w kwadracie 21 × 21 wokół mrówki — najpóźniej po 353 829 krokach. To 1 568 894 692 układy.",
-        "note": "Nasz własny program znajduje te same wartości dla dziewięciu wolnych stanów wymienionych w raporcie. Ani ten wynik, ani wynik dla sześciu pól nie zawiera drugiego.",
         "links": [
+          "Dowód w Lean",
+          null,
           "Raport i program"
         ]
       },
@@ -532,21 +533,21 @@
         ]
       },
       "box6": {
-        "says": "Każdy układ w kwadracie 6 × 6 dla dwóch położeń mrówki przy jego środku. Za każdym razem to 68 719 476 736 stanów początkowych.",
-        "note": "whosedreams opublikował pierwszy wynik 21 października, a Mira drugi 26 listopada 2026 roku. Najdłuższe opóźnienie wynosi 385 888 kroków.",
         "links": [
+          "Co uruchomiono",
+          null,
           "Jedno położenie, autor: whosedreams",
-          "Drugie, autor: Mira"
+          null,
+          null,
+          null
         ]
       },
       "exits": {
-        "says": "Mrówka właśnie opuściła kwadrat 6 × 6 w górę, przez lewy kraniec górnego wiersza. Niezależnie od tego, jaki układ pozostaje w kwadracie, autostrada zaczyna się najpóźniej po 432 430 kolejnych krokach. To 68 719 476 736 układów.",
-        "note": "Górny wiersz ma sześć miejsc, którymi mrówka może wyjść, i jest to pierwsze z nich. Pozostałe trzy boki są identyczne z dokładnością do obrotu. Pozostałe pięć miejsc rozstrzygnęłoby więc cały kwadrat 6 × 6 z mrówką w dowolnym punkcie w środku. Pomysł, że wystarczą pierwsze wyjścia, pochodzi od Olivera Boersmy z analizy kwadratu 5 × 5. Nasz własny program potwierdza najwolniejszy układ i uruchomił milion losowych innych. Nikt jeszcze nie powtórzył całego wyliczenia ani go nie zrecenzował.",
         "links": [
-          "Co uruchomiono",
-          "Program",
           "Wyniki",
-          "Problem otwarty"
+          null,
+          null,
+          null
         ]
       },
       "bars": {
@@ -868,19 +869,6 @@
           "Rzadkie losowe stany"
         ]
       },
-      "box6": {
-        "question": "Czy wszystkie stany w kwadracie 6 × 6 prowadzą do autostrady?",
-        "known": "Tak dla każdego kwadratu 5 × 5 (sprawdzone w Lean) oraz dla dwóch położeń mrówki w kwadracie 6 × 6. Dla wszystkich położeń naraz wystarczy zacząć w chwili, gdy mrówka po raz pierwszy opuszcza kwadrat. Jest sześć miejsc wyjścia, a każde oznacza 2³⁶ uruchomień — łącznie około 412 miliardów. Kenichi Osaki ukończył jedno z sześciu i wszystkie uruchomienia dotarły do autostrady.",
-        "settle": "Uruchomienia dla pozostałych pięciu miejsc albo stan początkowy unikający autostrady.",
-        "links": [
-          "Kwadrat 5 × 5",
-          "Dwa położenia w kwadracie 6 × 6",
-          "Jedno z sześciu miejsc, autor: Kenichi Osaki",
-          "Plan Kenichiego Osakiego dla pozostałych pięciu miejsc",
-          "Program dla kart graficznych NVIDIA",
-          "Dlaczego wystarczą pierwsze wyjścia"
-        ]
-      },
       "busy": {
         "links": [
           null,
@@ -1014,6 +1002,10 @@
         "answer": "Tak.",
         "text": "Każda liczba od 12 w górę działa, stany offroad-ant dokładają 10 i 11, a stan znaleziony dla tej strony dokłada 9.",
         "link_label": "Dowód"
+      },
+      "2": {
+        "question": "Czy wszystkie stany w kwadracie 6 × 6 prowadzą do autostrady?",
+        "answer": "Tak."
       }
     }
   },
@@ -1167,7 +1159,6 @@
     },
     "boersma": {
       "about": "oliverboersma na GitHubie",
-      "did": "Każdy stan w kwadracie 4 × 4 prowadzi do autostrady w co najwyżej 152 597 krokach, a każdy w kwadracie 5 × 5 — w co najwyżej 351 374 krokach. Oba wyniki sprawdzono w Lean. Uruchomił także każdy stan z co najwyżej czterema polami blisko mrówki. Spisał wspólny format dla autostrad zaproponowany przez Barisa Ariego.",
       "links": [
         "Projekt w Lean",
         "Każdy stan w kwadracie 5 × 5"
