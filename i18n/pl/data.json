@@ -293,12 +293,11 @@
         ]
       },
       "every": {
-        "says": "Dla każdej liczby całkowitej n ≥ 12 istnieje stan początkowy z dokładnie n czarnymi polami, którego sekwencja skrętów nigdy nie staje się okresowa.",
-        "note": "Punkt wyjścia stanowi 12 pól Peiyuana Caia. Stany offroad-ant dokładają liczby 10 i 11.",
         "also": "z OpenAI Codex",
         "links": [
           "Twierdzenie",
-          "Dowód"
+          "Biblioteka w Lean",
+          null
         ]
       },
       "spare": {
@@ -317,8 +316,26 @@
           null,
           null,
           null,
+          null,
+          null,
+          null,
           "Pierwsza publikacja",
           "Problem otwarty"
+        ]
+      },
+      "coversixteen": {
+        "also": "z OpenAI Codex",
+        "links": [
+          "Dowód w Lean i programy",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Pierwsza publikacja",
+          null,
+          null
         ]
       },
       "unvisited": {
@@ -355,6 +372,8 @@
           "Twierdzenie w Lean",
           null,
           null,
+          null,
+          null,
           "W otwartym wątku"
         ]
       },
@@ -382,6 +401,13 @@
         "note": "Dowód w Lean dotyczy nieskończonych ścian. Kształt L z 703 czarnymi polami ma najkrótszy narożnik. Nasz program pokazuje, że nigdy nie buduje on autostrady, a Aether-254 udowodnił to w Lean.",
         "links": [
           "Dowód w Lean i programy"
+        ]
+      },
+      "cleancorner": {
+        "links": [
+          null,
+          "Pierwsza publikacja",
+          null
         ]
       },
       "walls": {
@@ -415,10 +441,10 @@
         ]
       },
       "written": {
-        "says": "Znacznik kopiowany przez każde kolejne okrążenie do nowej ściany można utworzyć w trakcie działania. Odwróć trzy pola w ścianie 19-polowej spirali po 1 200 000 kroków. Po każdych dwóch okrążeniach znacznik pojawia się z powrotem, o cztery pola dalej na zewnątrz, w nieskończoność. Udowodniono to dla 18 miejsc w ścianie zachodniej, dla 79 w ścianie północnej i dla wszystkich 55 jednego rodzaju w ścianie wschodniej, dla każdego z osobna, a także dla szeregów od trzech do dwunastu znaczników naraz. W ścianie południowej szereg może mieć dowolnie wiele znaczników, po trzy odwrócenia na każdy, jeśli powstaną dostatecznie późno, a każde z jego miejsc można zostawić bez znacznika. Szereg może więc przechować dowolne słowo z zer i jedynek. Jedno odwrócenie obok znacznika pozwala go odczytać: mrówka przychodzi wtedy 28 kroków później niż bez znacznika.",
         "links": [
           "Dowód w Lean",
           "Drugi przykład",
+          null,
           null,
           "Co udowodniono, a czego nie",
           "Pierwszy przykład autorstwa Aether-254",
@@ -478,7 +504,8 @@
         "links": [
           "Dowód",
           "OEIS",
-          "Dowód w Lean autorstwa Aether-254"
+          "Dowód w Lean autorstwa Aether-254",
+          "Biblioteka w Lean"
         ]
       },
       "one": {
@@ -499,19 +526,28 @@
       },
       "three": {
         "says": "Trzy czarne pola, w dowolnych miejscach. Jeśli żadne nie jest oddalone o więcej niż R pól wzdłuż wiersza lub kolumny, autostrada zaczyna się najpóźniej po 730R + 631 910 krokach i ograniczenie to jest osiągane.",
-        "note": "Oliver Boersma sprawdził pierwsze zdanie programem, który nie ma wspólnego kodu z programem Qunxing. Także tam każdy stan z co najwyżej trzema czarnymi polami dochodzi do autostrady. Program nie sprawdza ograniczenia liczby kroków. Oba dowody są komputerowe i nikt spoza tych dwóch projektów jeszcze ich nie zrecenzował.",
         "links": [
           "Podsumowanie",
           "Artykuł",
           "Niezależne sprawdzenie, autor: Oliver Boersma"
         ]
       },
+      "upfour": {
+        "links": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Problem otwarty"
+        ]
+      },
       "six": {
-        "says": "Co najwyżej sześć czarnych pól w kwadracie 13 × 13 wokół mrówki — najpóźniej po 422 491 krokach. To 30 697 042 546 układów.",
-        "note": "Najwolniejszy stan początkowy ma sześć pól. Nasz własny program potwierdza go i uzyskuje te same wyniki dla wszystkich 33 599 736 stanów z co najwyżej czterema polami. Uruchomił także trzy miliony losowo wybranych spośród pozostałych. Nikt jeszcze nie powtórzył całego wyliczenia ani go nie zrecenzował. Pierwsze wyliczenie, z 9 grudnia, dotyczyło kwadratu 11 × 11: 4 050 906 850 układów, najpóźniej po 312 896 krokach. Notatka podaje 312 897, ponieważ numeruje krok rozpoczęcia wzoru, podczas gdy my liczymy wcześniejsze ruchy.",
         "links": [
           "Co uruchomiono",
-          "Wyniki",
+          null,
+          null,
+          null,
           "Plan (po japońsku)",
           "Pierwsze wyliczenie, 11 × 11",
           "Co uruchomiono wtedy"
@@ -552,7 +588,7 @@
         "links": [
           "Reguły, testy i programy",
           "Pierwsza publikacja",
-          "Problem otwarty",
+          null,
           "Praca, autor: Henrique Balieiro"
         ]
       },
@@ -672,6 +708,15 @@
           "Wcześniejsze rodziny"
         ]
       },
+      "onemore": {
+        "also": "z OpenAI Codex",
+        "links": [
+          "Artykuł",
+          null,
+          "Dowód w Lean i programy",
+          null
+        ]
+      },
       "random": {
         "says": "Większość rzadkich losowych stanów początkowych. Umieść losowo R czarnych pól w kwadracie o promieniu R wokół mrówki. Gdy R rośnie, prawdopodobieństwo autostrady pozostaje powyżej 93 procent.",
         "links": [
@@ -707,6 +752,16 @@
           "Artykuł"
         ]
       },
+      "drift": {
+        "links": [
+          null,
+          "Pierwsza publikacja",
+          null,
+          null,
+          null,
+          "Problem otwarty"
+        ]
+      },
       "speed": {
         "says": "Z każdego skończonego stanu początkowego średnia prędkość mrówki dąży do granicy o współrzędnych wymiernych. Granica jest niezerowa dokładnie wtedy, gdy mrówka kończy na autostradzie.",
         "links": [
@@ -727,7 +782,8 @@
           "Artykuł",
           null,
           "Lean, Un-Abel-Ian-One",
-          "Lean, Baris Ari"
+          "Lean, Baris Ari",
+          "Biblioteka w Lean"
         ]
       },
       "parity": {
@@ -735,6 +791,20 @@
         "links": [
           "Odpowiedź na Mathematics Stack Exchange",
           "Wszystkie takie prawa na zawijanej planszy, autor: Daniel Duncan"
+        ]
+      },
+      "pairlaw": {
+        "links": [
+          null,
+          "Pierwsza publikacja",
+          null
+        ]
+      },
+      "steer": {
+        "links": [
+          null,
+          "Zenodo",
+          "Dowód"
         ]
       },
       "stay": {
@@ -759,6 +829,13 @@
           "Sześć warunków",
           "Dla skończonych stanów",
           "Hipoteza"
+        ]
+      },
+      "steady": {
+        "links": [
+          null,
+          null,
+          null
         ]
       },
       "pairs": {
@@ -854,6 +931,7 @@
         "question": "Jak mało czarnych pól wystarczy, by uniknąć autostrady?",
         "settle": "Stan początkowy z {below} lub mniejszą liczbą pól albo dowód, że taki nie istnieje.",
         "links": [
+          null,
           "Wolne miejsca",
           "Najmniejsze stany",
           "Do sześciu pól blisko mrówki, autor: Kenichi Osaki",
@@ -862,6 +940,8 @@
           "Trzy usunięte, dwa dodane, autor: Baris Ari",
           "W pobliżu stanów z dziewięcioma polami, autor: Aussiemini",
           "W pobliżu znanych stanów, autor: Aether-254",
+          null,
+          null,
           "Poszukiwanie stanów z ośmioma polami, autor: Henrique Balieiro",
           null,
           null
@@ -872,17 +952,10 @@
           null,
           null,
           null,
+          null,
+          null,
+          null,
           null
-        ]
-      },
-      "four": {
-        "question": "Czy cztery czarne pola zawsze prowadzą do autostrady?",
-        "known": "Trzy zawsze prowadzą. Jeśli mrówka nigdy nie odczytuje jednego z czterech pól, można je pominąć, więc zostają tylko stany wykorzystujące wszystkie cztery. W kwadracie 21 × 21 wokół mrówki nie ma żadnego wyjątku. Henrique Balieiro uruchomił także 15,1 miliarda stanów wzdłuż trasy mrówki, w większości z polem poza tym obszarem, i wszystkie dochodzą do autostrady. Nasz własny program to potwierdza.",
-        "settle": "Dowód dla każdego ułożenia albo jeden stan z czterema polami unikający autostrady.",
-        "links": [
-          "Cztery pola blisko mrówki",
-          "15,1 miliarda stanów, autor: Henrique Balieiro",
-          "Co pozostaje (po chińsku)"
         ]
       },
       "second": {
@@ -891,6 +964,7 @@
         "links": [
           "Hipoteza, że nie istnieje",
           "Czarna linia, którą mrówka przemiata",
+          null,
           null,
           "Okresy poniżej 140",
           "Poszukiwania poniżej 162 kroków, autor: Aether-254",
@@ -918,11 +992,11 @@
       "endings": {
         "links": [
           null,
-          "Hipoteza autorstwa blueprint202609",
+          null,
+          null,
           "Recenzja, autor: Kenichi Osaki",
           "Teza F",
           "Teza W",
-          null,
           "Teza Hw",
           "Co wynika z F",
           "W otwartym wątku",
@@ -952,7 +1026,6 @@
       },
       "delay": {
         "question": "Jak długo można opóźniać pojawienie się autostrady?",
-        "known": "W kwadracie 4 × 4 dokładnie 152 597 kroków, w kwadracie 5 × 5 dokładnie 351 374. Z co najwyżej sześcioma czarnymi polami w kwadracie 13 × 13 wokół mrówki dokładnie 422 491, a z co najwyżej dziewięcioma w kwadracie 9 × 9 — 455 518. Dla każdego N ≥ 26 pewien stan w kwadracie N × N wymaga co najmniej (N − 25)³/10 kroków. Poszukiwania Novy i Wrena w kwadracie 200 × 200 znalazły stan z 19 802 czarnymi polami wymagający 4 500 814 kroków. Piszą 4 500 813, ponieważ same pola powtarzają się o krok wcześniej. Nasze własne programy to potwierdzają.",
         "settle": "Ograniczenie górne dla stanów w kwadracie N × N, które dochodzą do autostrady. Nie znamy żadnego.",
         "links": [
           "Przy niewielu polach: pracowita mrówka",
@@ -961,7 +1034,8 @@
           "Do sześciu pól",
           "Opóźnienia sześcienne",
           "Przeszukiwanie",
-          "Stan początkowy jako plik, autor: Wren",
+          null,
+          null,
           "Licencja stanu, CC BY 4.0"
         ]
       },
@@ -975,10 +1049,10 @@
       },
       "shapes": {
         "question": "Jakie kształty może przybierać spirala?",
-        "known": "Kwadraty, prostokąty, litera L, T, plus, schodki. W miarę wzrostu wszystkie one coraz bardziej przypominają kwadrat. blueprint202609 podaje uzasadnienie na papierze: jeśli ściany są znane, okrążenie obiega spiralę raz, a każdy narożnik przesuwa się na zewnątrz o dwa pola na okrążenie, to rosną dokładnie cztery boki, po jednym w każdym kierunku i wszystkie w tym samym tempie. W 2022 roku T. Kato i Y. Horihata zaobserwowali ukośną spiralę u mrówki z dodatkową regułą i pytali, czy zwykła mrówka też tak potrafi.",
         "settle": "Spirala zachowująca inny kształt albo dowód, że każda dąży do kwadratu.",
         "links": [
           "Zarysy autorstwa Mullera",
+          null,
           "L, T i plus w Lean",
           "Narożniki wewnętrzne, autor: Aether-254",
           "Prostokąty autorstwa Caia",
@@ -988,32 +1062,29 @@
       },
       "walls": {
         "question": "Czy istnieje spirala z innym rodzajem ściany?",
-        "known": "W każdej znanej spirali mrówka biegnie wzdłuż ściany po własnej autostradzie: 4 pola w 32 kroki, czyli 4,6 raza szybciej niż na 104-krokowej autostradzie. Mrówka potrafi jednak odbudowywać nieskończenie wiele innych ścian, okrążenie po okrążeniu — najprostszą jest pojedyncza czarna linia. Nasze programy znalazły pięć takich ścian, a Aether-254 znalazł teraz sześć kolejnych oraz dwie całe rodziny. Spirala potrzebuje jednak także odbudowujących się narożników, a dla żadnej z tych innych ścian nie jest znany narożnik skierowany na zewnątrz. blueprint202609 stawia hipotezę, że żadna spirala nie ma innej ściany.",
         "settle": "Skończony stan początkowy, którego spirala ma inną ścianę.",
         "links": [
           "Hipoteza, że nie istnieje",
           "Nieskończenie wiele ścian, autor: Aether-254",
           "Poszukiwanie narożników, autor: Aether-254",
+          null,
           "Dwanaście ścian z weryfikacją",
           "Otwarty wątek"
         ]
       },
       "lean3": {
-        "question": "Czy twierdzenie o trzech polach da się sprawdzić w Lean?",
-        "known": "Jedno i dwa pola są gotowe. Dowód dla trzech łączy argument pisemny z dużymi obliczeniami.",
-        "settle": "Pełny dowód w Lean albo niezależny program potwierdzający obliczenia.",
         "links": [
           "Dowód"
         ]
       },
       "related": {
         "question": "Czy mrówki LLRRL, LLRRR, LRRLL i LRRRL kiedykolwiek budują autostradę?",
-        "known": "Na pustej planszy RRRLL i jej lustrzane odbicie LLLRR nigdy jej nie budują. Te cztery to ta sama mrówka (z dokładnością do lustrzanego odbicia), ale każde pole zaczyna od jednej do czterech wizyt później. Liam Welsh uruchomił każdą na 100 miliardów kroków i nie znalazł autostrady. Po 100 miliardach kroków ich ramki mają szerokość od 65 do 79 pól, a dla RRRLL 64, jak zmierzył T. S. McNamara. Josh Miller udowodnił, że oddalają się co najmniej jak logarytm z liczby kroków. Czy pozostają także równie blisko, jak RRRLL, pozostaje otwarte.",
         "settle": "Dowód dla jednej z czterech albo autostrada.",
         "links": [
           "Mrówka RRRLL",
           "Ograniczenie z dołu",
           "Cztery mrówki, autor: Liam Welsh",
+          null,
           "Ramki, autor: T. S. McNamara"
         ]
       },
@@ -1040,16 +1111,6 @@
           "Mrówka LLRLRL",
           "Mrówka RLRLLL"
         ]
-      },
-      "steady": {
-        "question": "Czy mrówka z inną regułą może oddalać się ze stałą prędkością bez autostrady?",
-        "known": "Mrówka Langtona nie może, co imfinn udowodnił w Lean. T. S. McNamara napisał argument, że nie może tego zrobić żadna mrówka o regule złożonej ze skrętów w prawo i w lewo, jeśli na starcie zmieniono tylko skończenie wiele pól — argument czeka na niezależną recenzję. Istnieją wolniejsze sposoby oddalania się: odległość rosnącej spirali lub mrówki RLRLLL rośnie jak pierwiastek kwadratowy z liczby kroków.",
-        "settle": "Recenzja pisemnego argumentu albo dowód w Lean.",
-        "links": [
-          "Argument do recenzji",
-          "Dla mrówki Langtona, autor: imfinn",
-          "Mrówka RLRLLL"
-        ]
       }
     },
     "settled": {
@@ -1062,7 +1123,6 @@
       "1": {
         "question": "Czy dla każdej liczby czarnych pól powyżej najmniejszej znanej istnieje stan bez autostrady?",
         "answer": "Tak.",
-        "text": "Każda liczba od 12 w górę działa, stany offroad-ant dokładają 10 i 11, a stan znaleziony dla tej strony dokłada 9.",
         "link_label": "Dowód"
       },
       "2": {
@@ -1078,6 +1138,19 @@
       },
       "4": {
         "question": "Czy znana autostrada i znany rodzaj spirali to wszystko, co istnieje?",
+        "answer": "Nie.",
+        "link_label": "Wynik"
+      },
+      "5": {
+        "question": "Czy cztery czarne pola zawsze prowadzą do autostrady?",
+        "answer": "Tak."
+      },
+      "6": {
+        "answer": "Tak.",
+        "link_label": "Wynik"
+      },
+      "7": {
+        "question": "Czy mrówka z inną regułą może oddalać się ze stałą prędkością bez autostrady?",
         "answer": "Nie.",
         "link_label": "Wynik"
       }
@@ -1178,7 +1251,6 @@
       ]
     },
     "ke": {
-      "did": "Jedno czarne pole zawsze prowadzi do autostrady.",
       "links": [
         "Zenodo",
         "Wszystkie artykuły i dowody"
@@ -1233,7 +1305,6 @@
     },
     "boersma": {
       "about": "oliverboersma na GitHubie",
-      "did": "Każdy stan w kwadracie 4 × 4 prowadzi do autostrady w co najwyżej 152 597 krokach, a każdy w kwadracie 5 × 5 w co najwyżej 351 374 krokach. Oba wyniki sprawdzono w Lean, podobnie jak każdy stan z co najwyżej czterema polami blisko mrówki. Osobnym programem sprawdził, że trzy pola w dowolnym miejscu zawsze prowadzą na autostradę. Spisał wspólny format dla autostrad zaproponowany przez Barisa Ariego.",
       "links": [
         "Projekt w Lean",
         "Każdy stan w kwadracie 5 × 5"
@@ -1279,13 +1350,13 @@
       "did": "Kieruje projektem Wander, w którym agenci AI szukają dowodów. Wykazał w Lean, że mrówka o regule RRRLL nigdy nie buduje autostrady z żadnego skończonego stanu początkowego, co takie mrówki zachowują, jak zliczanie wszystkich plansz prowadzi do modelu Isinga oraz wiele innych faktów o mrówkach z innymi regułami.",
       "links": [
         "Wander, wszystkie dowody",
+        null,
         "Mrówka RRRLL",
         "RRRLL z każdego skończonego stanu"
       ]
     },
     "nova": {
       "about": "NovaNine na GitHubie",
-      "did": "Szukają stanów początkowych jak najdłużej opóźniających autostradę. Nova obsługuje komputery. Instancje Claude pracują na zmianę, dzieląc wyłącznie notatnik — Wren jest jedną z nich. Najlepszy dotychczasowy stan wymaga 4 500 814 kroków, lub 4 500 813, jeśli liczyć tylko pola. Wren śledził także 12 pól Caia przez 200 milionów kroków w osobnym symulatorze.",
       "links": [
         "Projekt"
       ]
@@ -1326,7 +1397,6 @@
     },
     "mcnamara": {
       "about": "timClicks na GitHubie",
-      "did": "Bada mrówki z innymi regułami z pomocą agentów AI. Uruchomił wszystkie 4 083 reguły o długości od 2 do 12 liter i stawia pytanie, dlaczego tak wiele z nich rośnie jak pierwiastek sześcienny z liczby kroków. Wykazał w Lean, że mrówka RLRLLL może zamiatać w nieskończoność bez autostrady, oraz znalazł późną autostradę dla LLRLRL.",
       "links": [
         "Dziennik badań",
         "Szkic artykułu"
@@ -1349,9 +1419,10 @@
     },
     "cyj": {
       "about": "Nazwa na GitHubie",
-      "did": "Znalazł czarną linię, którą mrówka przemiata w nieskończoność, dopóki jeden koniec w każdym cyklu trafia na nowe czarne pole, i pyta o koniec, który go nie potrzebuje. Dałby on drugą autostradę.",
       "links": [
         "GitHub",
+        null,
+        null,
         "Ta linia"
       ]
     },
@@ -1516,7 +1587,7 @@
         ],
         [
           "To-marigi/langtons-ant-highway",
-          "Do sześciu czarnych pól w ramce 13 × 13 wokół mrówki, do siedmiu w 11 × 11 i do dziewięciu w 9 × 9"
+          null
         ],
         [
           "To-marigi/langton-exit-checker",

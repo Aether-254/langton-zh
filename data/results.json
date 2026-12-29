@@ -109,11 +109,11 @@
     },
     {
      "id": "every",
-     "says": "For every whole number n ≥ 12 there is a start with exactly n black squares whose turns never become periodic.",
+     "says": "For every whole number n ≥ 9 there is a start with exactly n black squares whose turns never become periodic.",
      "by": [
       "naskrecki"
      ],
-     "when": "2026-12-24",
+     "when": "2026-12-27",
      "how": "lean",
      "links": [
       [
@@ -121,12 +121,16 @@
        "#every"
       ],
       [
-       "Proof",
+       "Lean library",
+       "lean/#p=library,every"
+      ],
+      [
+       "Proof from 12 up",
        "sizes/proof/"
       ]
      ],
      "also": "with OpenAI’s Codex",
-     "note": "It starts from the 12 squares of Peiyuan Cai. Offroad-ant’s starts add the numbers 10 and 11.",
+     "note": "From 12 up it runs the 12 squares of Peiyuan Cai backwards (24 December). The starts with 10 and 11 squares are by offroad-ant, the one with 9 was found for this page. The library proves all of it in one theorem.",
      "top": true
     },
     {
@@ -160,12 +164,24 @@
       "payden"
      ],
      "when": "2026-12-27",
-     "how": "native",
+     "how": "lean",
      "also": "with OpenAI Codex",
      "links": [
       [
-       "13 squares: start, Lean proof and programs",
+       "13 squares: Lean proof with the library’s visit schedules",
+       "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/47e00a2fb5e28f385fc1a156ed9de21a2cede631/Thirteen-Kernel"
+      ],
+      [
+       "13 squares: first Lean proof, start and programs",
        "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/a884922fba245fbdceed1df11dccb74a337a000e/Thirteen"
+      ],
+      [
+       "13 squares: a second start, by Aussiemini",
+       "https://github.com/Aussiemini/langton-spirals/tree/12c34c30c9c9baa342ccd21c76f43b71ae10e900/Cover13-17"
+      ],
+      [
+       "13 squares: five more starts, by Oliver Boersma",
+       "https://github.com/oliverboersma/langtons-ant-4x4/tree/2e69e7f63bdfedded14446aa6756c15068915b85/twelve"
       ],
       [
        "14 squares: starts, Lean proofs and programs",
@@ -192,8 +208,61 @@
        "#open-cover"
       ]
      ],
-     "note": "Two steps came before it, both with a Lean proof: the known start with 15 squares, and then three starts with 14 that come from offroad-ant’s starts with 11. From the start with 15 one more black square, as far out as one likes, can send the ant off in any of the four diagonal directions, and exactly 174 steps after the ant meets it the highway begins. Every number of black squares from 15 up has a start that covers the plane. We have read the main statements in Lean, not built the files. A program of our own, written from scratch, confirms the 13 for the whole plane. For the 14 and the 15 our own simulations agree in large squares around the ant. The author’s programs, outside Lean, also show that no start with 12 squares keeps 11 of these 13, and a second program of ours confirms this. More is true: if the turns of a start agree from some step on with the turns of these 13 squares from turn 325 on, then that start has at least 13 black squares as well, however long its beginning is. We confirm this with a program and a written proof of our own.",
+     "note": "Two steps came before it, both with a Lean proof: the known start with 15 squares, and then three starts with 14 that come from offroad-ant’s starts with 11. From the start with 15 one more black square, as far out as one likes, can send the ant off in any of the four diagonal directions, and exactly 174 steps after the ant meets it the highway begins. Every number of black squares from 15 up has a start that covers the plane. The new Lean proof for the 13 needs no compiled code. It uses the ant of our library, and it also shows that the turns of a walk that visits every square never settle into a repeating pattern. The authors report a complete check by Lean’s kernel. We have read the main statements of all these proofs and compared the data of the new one with the first version. We have not built the files. A program of our own, written from scratch, confirms the 13 for the whole plane. For the 14 and the 15 our own simulations agree in large squares around the ant. On 28 December Aussiemini found a second start with 13 squares that covers the plane. It shares nine squares with the first one, and there every square is visited one to 17 times. It has a proof by program, not in Lean. On 29 December Oliver Boersma found five more, each with two squares or one exchanged. From them the ant ends in the same walk as from one of these two starts. A program of our own, with a different argument, confirms all six for the whole plane. Payden Miller’s programs, outside Lean, also show that no start with 12 squares keeps 11 of the first 13, and Aussiemini shows the same for the second 13. A second program of ours confirms both. More is true: if the turns of a start agree from some step on with the turns of the first 13 from turn 325 on, then that start has at least 13 black squares as well, however long its beginning is. We confirm this with a program and a written proof of our own.",
      "top": true
+    },
+    {
+     "id": "coversixteen",
+     "says": "With exactly 16 black squares there are infinitely many starts from which the ant visits every square of the plane, and whose walks stay different for ever. There are also as many such starts as you like whose walks agree in every step from some move on.",
+     "by": [
+      "payden"
+     ],
+     "when": "2026-12-28",
+     "how": "native",
+     "also": "with OpenAI Codex",
+     "links": [
+      [
+       "Lean proof and programs",
+       "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/42af459066ad6a3374191c87f7312acecd409e6e/Interlaced-Sixteen"
+      ],
+      [
+       "The argument in words",
+       "https://github.com/LiftoffLumberjack/langtons-ant-verification/blob/42af459066ad6a3374191c87f7312acecd409e6e/Interlaced-Sixteen/Proof.md"
+      ],
+      [
+       "Eight turns tell them apart",
+       "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/3684928b3f90d4adcf51e22b2541f041c49a1e6e/Eight-Turn"
+      ],
+      [
+       "Every place on the diagonal",
+       "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/5ba46217ae8c388fe15dc740201190d60b1dd419/Full-Diagonal"
+      ],
+      [
+       "Every height on one column",
+       "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/5f13b41696c202956d4db14ea4cf6405c1ff0fec/Exceptional-Column"
+      ],
+      [
+       "Different starts, the same walk in the end",
+       "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/562e4119970331bf6f1191223df153544aaae9d6/Late-Observations/Same-Time"
+      ],
+      [
+       "Many detours on one board",
+       "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/8c716477e687771a26b2df2996a4e0a1636d45d4/Independent-Detours"
+      ],
+      [
+       "First posted here",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8159290933"
+      ],
+      [
+       "The mark in the wall",
+       "#proved-copied"
+      ],
+      [
+       "The 13 squares",
+       "#proved-coverthirteen"
+      ]
+     ],
+     "note": "Take the start with 13 squares that covers the plane and add (x, x + 54), (x + 1, x + 56) and (x + 5, x + 59). For x = 12, 14, 16 and every later even number, for the even numbers from −24 to −14 and for x = 4 the ant covers the plane. For every other x it builds a highway, and its first step is known. On the column that begins with (−5, y) the same three squares, (−5, y), (−4, y + 2) and (0, y + 5), cover the plane only for y = 10, 22 and 38. When the spiral gets there, the three squares become a mark in its wall that every later lap copies. It is the mark that Aether-254 found. Its place tells the starts apart, even if any number of turns is cut off at the beginning: the moments at which the eight turns RLRLRRLL begin are enough for that. We know of no earlier published family of this kind in which the number of black squares stays the same. With three squares in the shape of an L the opposite happens. The ant makes a detour of seven moves, comes back to the walk of the 13 squares at the same moment, and never again meets the three squares that keep another colour. Several such detours fit on one board, each with a free choice between two forms: 2^k starts with 13 + 3k squares, all with the same walk in the end. We have read the statements and the arguments, but not run the proofs. Programs of our own confirm the first 400 starts of the first kind, the highways for every x from −2,000 to 2,000 and every y from −2,500 to 2,500, 3,444 starts with one L, and thousands with several."
     },
     {
      "id": "unvisited",
@@ -269,9 +338,11 @@
     },
     {
      "id": "double",
-     "says": "A spiral can need two laps to grow as much as the first one does in one. Its laps then cross each other for ever. A start with 8,318 black squares does this. Its greatest distance from the start, divided by the square root of the number of steps, tends to 1/√32. For the spirals known before, this number is 1/4.",
+     "says": "A spiral can need two laps to grow as much as the first one does in one. Its laps then cross each other for ever. Benjamin Gundersen found the first start that does this, with 8,318 black squares. blueprint202609 followed with 5,929, and cyj-hashtag has one with 2,560. The greatest distance from the start, divided by the square root of the number of steps, tends to 1/√32. For the spirals known before, this number is 1/4.",
      "by": [
-      "gundersen"
+      "gundersen",
+      "blueprint",
+      "cyj"
      ],
      "when": "2026-12-27",
      "how": "lean",
@@ -289,6 +360,14 @@
        "https://github.com/404RubberDuck/langton-ant-research/blob/619c3193a6d0965a8d3f2414e0a1348cce75ced7/two-lap-spiral/lean/Twin.lean"
       ],
       [
+       "The one with 2,560 squares, by cyj-hashtag",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8124010722"
+      ],
+      [
+       "Six more double spirals, one with 5,929 squares, by blueprint202609",
+       "https://github.com/blueprint202609/langton-ant-19/tree/fb754ffba6253100d0a0ced1f1b32d97bf393c9d/multi-spirals/r2-variants"
+      ],
+      [
        "What it refutes, in Lean",
        "https://github.com/404RubberDuck/langton-ant-research/blob/619c3193a6d0965a8d3f2414e0a1348cce75ced7/two-lap-spiral/lean/Classification.lean"
       ],
@@ -301,7 +380,7 @@
        "https://github.com/nasqret/langton/issues/1#issuecomment-8114601453"
       ]
      ],
-     "note": "This refutes a conjecture of blueprint202609. The same draft had worked out how fast such a spiral would grow, but knew of none. cyj-hashtag and we have each confirmed the walk and the growth from the 8,318 squares, with programs of our own. We have read the Lean statements, but not built the proofs."
+     "note": "This refutes a conjecture of blueprint202609. The same draft had worked out how fast such a spiral would grow, but knew of none. cyj-hashtag and we have each confirmed the walk and the growth from the 8,318 squares, with programs of our own. We have read the Lean statements, but not built the proofs. The Lean proof is for the 8,318 squares. For the 5,929 there is an exact check by two programs of blueprint202609, and we have followed the walk for 28 rounds of four laps with a program of our own. For the 2,560 a program of cyj-hashtag proves that it goes on for ever, and one of ours proves it again, without the other program."
     },
     {
      "id": "outlines",
@@ -370,6 +449,31 @@
       ]
      ],
      "note": "The Lean proof is about walls without end. An L with 703 black squares has the shortest corner. Our program shows that it never builds a highway, and Aether-254 has proved it in Lean."
+    },
+    {
+     "id": "cleancorner",
+     "says": "When two equal walls of a spiral that leave only white squares behind meet in a corner, the corner always leaves black squares behind. And between two walls that move out by one row per lap, no corner that points outwards can repeat on every lap.",
+     "by": [
+      "cyj"
+     ],
+     "when": "2026-12-28",
+     "how": "paper",
+     "also": "with Claude",
+     "links": [
+      [
+       "Proofs, sections 11 and 12",
+       "https://github.com/cyj-hashtag/langtons-ant/blob/4b3a25b13fab67553caf5c052599d2714d987d0f/math/NOTES.md#11-convex-corners-how-often-can-they-repeat"
+      ],
+      [
+       "First posted here",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8140531170"
+      ],
+      [
+       "What was known about corners, and searches, by Aether-254",
+       "https://github.com/Aether-254/langtonsant/tree/main/research/spiral-walls/corners"
+      ]
+     ],
+     "note": "For corners that repeat on every lap, Aether-254 had already shown the first statement. The new proof holds for every corner between two such walls, whether it points outwards or inwards, and also if it never repeats. It needs two things: both walls run undisturbed away from the corner, and the number of black squares is even in every column of the wall, or odd in every one. Aether-254 had also searched for outer corners that repeat on every lap and found none. We have read the proofs, and they are right under these conditions."
     },
     {
      "id": "walls",
@@ -457,7 +561,7 @@
     },
     {
      "id": "written",
-     "says": "A mark that every later lap copies into the new wall can be made during a run. Flip three squares in a wall of the 19-square spiral after 1,200,000 steps. After every two laps the mark is back, four squares farther out, for ever. This is proved for 18 places in the west wall, for 79 in the north wall and for all 55 of one kind in the east wall, each alone, and for rows of three to twelve marks at once. In the south wall a row may have any number of marks, with three flips for each, if they are made late enough, and any of its places may be left without a mark. So a row can hold any word of zeros and ones. One flip next to a mark reads it: the ant then comes 28 steps later than without the mark.",
+     "says": "A mark that every later lap copies into the new wall can be made during a run. Flip three squares in a wall of the 19-square spiral after 1,200,000 steps. After every two laps the mark is back, four squares farther out, for ever. This is proved for 18 places in the west wall, for 79 in the north wall and for all 55 of one kind in the east wall, each alone. In the north wall (places 0 to 60) and in the east wall (0 to 53) it is proved for every row whose marks are at least three places apart. In the south wall a row may have any number of marks, with three flips for each, if they are made late enough, and any of its places may be left without a mark. So a row can hold any word of zeros and ones. One flip next to a mark reads it: the ant then comes 28 steps later than without the mark.",
      "by": [
       "ellwood"
      ],
@@ -473,8 +577,12 @@
        "https://github.com/hggy6frdch-hue/langton-wall-memory/blob/45404c7b56dc1b4c7f6449483cb4ac819b8fb3e2/lean/V213CopyClosure.lean"
       ],
       [
-       "All examples, sections 7 to 23",
-       "https://github.com/hggy6frdch-hue/langton-wall-memory/blob/1e32133a0e3cdac6363c46d1a24bba4e34b24e6f/README.md#7-copy-type-joint-permanence-for-one-instance-class-b-external-dependency-annotated"
+       "All examples, sections 7 to 26",
+       "https://github.com/hggy6frdch-hue/langton-wall-memory/blob/8f39c7bcfd1800d01d111b1dab707c48aa6b9043/README.md#7-copy-type-joint-permanence-for-one-instance-class-b-external-dependency-annotated"
+      ],
+      [
+       "The newest statements, section 26",
+       "https://github.com/hggy6frdch-hue/langton-wall-memory/blob/8f39c7bcfd1800d01d111b1dab707c48aa6b9043/v269-final-theorems.txt"
       ],
       [
        "What is proved, and what is not",
@@ -493,7 +601,7 @@
        "https://github.com/nasqret/langton/issues/1#issuecomment-8055673868"
       ]
      ],
-     "note": "Aether-254 found this kind of mark and gave the first example, Maren Ellwood proved it. The marks of a row are 12 squares apart. In the north wall one argument now covers 55 places in a row, 23 of them new. The marks of a row in the south wall are all made at one step. For up to 21 marks step 1,381,800 is late enough, longer rows need a later step, and the author found the exact limit: made one double lap earlier, the row fails. The general proof about reading has a condition that the author names: the marked wall must already look as expected. For one place in the west wall it is proved that the mark can be read after every two laps, for ever. Reading several marks takes 28 steps for each of them. This holds as well for a row in which only some places are marked. A copied mark and one of the patterns of four bits in the west wall do not disturb each other. With the copied mark in the north wall this is proved for its places up to number 60. Two marks in the north wall that are three places apart are proved to stay as well, and so are any number of marks at equal distances of four places and more, if the last mark lies at place 60 or before. Farther out the proof is open. In our own simulation of 24 laps all 1,711 pairs that are at least three places apart stay, among the first 61 places, and none of the 119 closer pairs does. 1,319 rows of three to 15 marks stay, too, all with the last mark at place 56 or before. Kenichi Osaki built three of the proofs again and confirms them. In our own simulation the first 78 examples and the 23 new places hold for 56 million steps, rows of 12, 13, 17, 19, 20, 21, 22, 24, 26, 30 and 36 marks in the south wall hold for 30 to 60 double laps, the last six of them made exactly at the limit, and fail one double lap earlier, and reading works in each of 400 double laps in a row. 180 rows of up to 34 places, with the marked ones chosen at random, stay as well. We have read the main statements about the north wall, the south wall and reading, but not built these files. For the 55 places in the east wall, the longer rows, the exact limit, reading several marks, rows with places left out, marks in two walls at once and several marks in the north wall we have read only the author's summary."
+     "note": "Aether-254 found this kind of mark and gave the first example, Maren Ellwood proved it. The marks of a row are 12 squares apart. In the north wall one argument now covers 55 places in a row, 23 of them new. The marks of a row in the south wall are all made at one step. For up to 21 marks step 1,381,800 is late enough, longer rows need a later step, and the author found the exact limit: made one double lap earlier, the row fails. The general proof about reading has a condition that the author names: the marked wall must already look as expected. For one place in the west wall it is proved that the mark can be read after every two laps, for ever. Reading several marks takes 28 steps for each of them. This holds as well for a row in which only some places are marked. A copied mark and one of the patterns of four bits in the west wall do not disturb each other. On 28 December the author reports more: one pattern of four bits in the west wall and three copied marks, one in the north, one in the east and one in the west wall, all stay together. Closer than three places, and farther out than these limits, the proof is open. The author has not yet built these newest files again from the published ones. In our own simulation of 24 laps all 1,711 pairs that are at least three places apart stay, among the first 61 places, and none of the 119 closer pairs does. 1,319 rows with equal gaps stay, too, and so do 5,859 rows with different gaps, for 16 laps or more; 192 rows with one gap of one or two places all fail. Kenichi Osaki built three of the proofs again and confirms them. In our own simulation the first 78 examples and the 23 new places hold for 56 million steps, rows of 12, 13, 17, 19, 20, 21, 22, 24, 26, 30 and 36 marks in the south wall hold for 30 to 60 double laps, the last six of them made exactly at the limit, and fail one double lap earlier, and reading works in each of 400 double laps in a row. 180 rows of up to 34 places, with the marked ones chosen at random, stay as well. We have read the main statements about the north wall, the south wall and reading, but not built these files. For the 55 places in the east wall, the longer rows, the exact limit, reading several marks and rows with places left out we have read only the author's summary, for rows in the north and the east wall and for marks in several walls the exact statements."
     },
     {
      "id": "moving",
@@ -643,6 +751,10 @@
       [
        "Lean proof by Aether-254",
        "https://github.com/Aether-254/langtonsant/blob/main/BlankHighway.lean"
+      ],
+      [
+       "Lean library",
+       "lean/#p=library,emptygrid"
       ]
      ],
      "note": "The number was known from simulations long before, and OEIS credits J. Propp. Aether-254 proved in Lean on 21 November 2026 that the highway from the empty grid lasts for ever.",
@@ -715,27 +827,73 @@
       ],
       [
        "Independent check, by Oliver Boersma",
-       "https://github.com/oliverboersma/langtons-ant-4x4/tree/fc71d43caa52e8aeecf24ce58a554c67753505cc/three-far"
+       "https://github.com/oliverboersma/langtons-ant-4x4/tree/2e69e7f63bdfedded14446aa6756c15068915b85/three-far"
       ]
      ],
-     "note": "Oliver Boersma has checked the first sentence with a program that shares no code with the one by Qunxing. Every start with at most three black squares reaches the highway there as well. It does not check the bound. Both are proofs by computer, and nobody outside the two projects has reviewed them yet.",
+     "note": "Qunxing also gives the longest wait exactly, for every R. Oliver Boersma has confirmed all of this with a program that shares no code with the one by Qunxing. Our run for four black squares covers the first sentence once more. We have added up the table of Oliver Boersma’s 1,200 jobs, and walked the 39 slowest starts below R = 1,089 and ten of the endless family that follows. All are proofs by computer, and no person has reviewed them yet.",
      "top": true
     },
     {
+     "id": "upfour",
+     "says": "Every start with at most four black squares, wherever the squares lie.",
+     "by": [
+      "naskrecki"
+     ],
+     "when": "2026-12-27",
+     "how": "program",
+     "top": true,
+     "links": [
+      [
+       "Article",
+       "few-squares/four.pdf"
+      ],
+      [
+       "Short formal version, 10 pages",
+       "few-squares/four-short.pdf"
+      ],
+      [
+       "Programs and tests",
+       "https://github.com/nasqret/langton/tree/main/few-squares"
+      ],
+      [
+       "The parts proved in Lean",
+       "https://github.com/nasqret/langton/tree/main/few-squares/lean"
+      ],
+      [
+       "Its reduction theorem in Lean",
+       "https://github.com/nasqret/langton/tree/main/few-squares/lean-thin"
+      ],
+      [
+       "The open question",
+       "#open-smallest"
+      ]
+     ],
+     "also": "with Claude Code",
+     "note": "A square may lie as far out as one likes, so there are infinitely many starts. One walk can speak for many distances: take a strip between two diagonal lines that at the start holds neither a black square nor the ant. If the ant crosses both lines in the same way, the strip can be taken out or repeated (the article has the exact conditions). The programs do the rest case by case, most of it on graphics cards. A slightly narrower form of the reduction to finitely many cases is proved in Lean, the computation is not. Several AI agents tested the argument and the programs. They found mistakes in earlier versions. These were repaired, and what they could change was run again, or counted to make no difference. The last one read the final proof, programs and outputs. The article says what it found. For three squares the slowest ride agrees with the exact formula of Qunxing. Kenichi Osaki, with the help of an AI assistant, has read the proofs of Sections 3 to 9, repeated the runs for one and two squares in full and samples for three and four, and tested many starts with a separate simulator. They found no error. We know of no review of the whole proof by a person yet."
+    },
+    {
      "id": "six",
-     "says": "Up to six black squares in the 13 × 13 square around the ant, after at most 422,491 steps. These are 30,697,042,546 patterns.",
+     "says": "Up to six black squares that fit into a 13 × 13 square together with the ant, after at most 500,300 steps. Up to shifts and quarter turns these are 965,044,147,810 starts.",
      "by": [
       "tomarigi"
      ],
-     "when": "2026-12-25",
+     "when": "2026-12-27",
      "how": "program",
      "links": [
       [
        "What was run",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8123068995"
+      ],
+      [
+       "Results, with a table of the 169 places",
+       "https://github.com/To-marigi/langtons-ant-highway/tree/fb924ffcd544f6f453389240863386f4f696abe0/box13_k6_places"
+      ],
+      [
+       "The ant in the centre: what was run",
        "https://github.com/nasqret/langton/issues/1#issuecomment-8070265941"
       ],
       [
-       "Results",
+       "The ant in the centre: results",
        "https://github.com/To-marigi/langtons-ant-highway/tree/main/box13_k6"
       ],
       [
@@ -751,7 +909,7 @@
        "https://github.com/nasqret/langton/issues/1#issuecomment-8054887165"
       ]
      ],
-     "note": "The slowest start has six squares. Our own program confirms it, and gets the same numbers for all 33,599,736 starts with up to four squares. It also ran three million of the others, chosen at random. Nobody has repeated the whole count yet, and it has not been refereed. The first count, of 9 December, was about the 11 × 11 square: 4,050,906,850 patterns, after at most 312,896 steps. Its note gives 312,897, because it numbers the step at which the pattern begins, and we count the moves before.",
+     "note": "The slowest start has six squares, and our own program confirms its 500,300 steps. Nobody has repeated the count yet, and it has not been refereed. The first part, of 25 December, had the ant in the centre: 30,697,042,546 patterns, after at most 422,491 steps. Of that part our own program ran all 33,599,736 starts with up to four squares and three million of the others, chosen at random, and got the same numbers. The first count, of 9 December, was about the 11 × 11 square: 4,050,906,850 patterns, after at most 312,896 steps. Its note gives 312,897, because it numbers the step at which the pattern begins, and we count the moves before.",
      "top": true
     },
     {
@@ -854,8 +1012,8 @@
        "https://github.com/nasqret/langton/issues/1#issuecomment-8096607971"
       ],
       [
-       "The open question",
-       "#open-four"
+       "The proof for four squares",
+       "#proved-upfour"
       ],
       [
        "The paper by Henrique Balieiro",
@@ -1188,6 +1346,35 @@
      "note": "We checked both parts with programs of our own. One repeats the argument for every q. The other ran the first family for q = 0 to 150 and 43 rows of one to eight boards directly. Everything agrees. The second note looks at the ground that the thirteenth return leaves behind. Five known kinds of regular walks can cross it in 23 ways, and none of them comes back. Any other regular walk that reads the middle of this ground must move by a multiple of 32 columns and 32 rows in each of its periods. Our own programs find the same. Aussiemini also proved that a walk that repeats on this ground needs at least 10 steps for every diagonal it moves forward. With a sharper count of the detours behind the front, two programs of our own get 11. The arguments are not in Lean and have not been refereed. Whether one moving square can cause any number of returns is open."
     },
     {
+     "id": "onemore",
+     "says": "Almost every single extra square, for two starts that make the ant visit the whole plane. Take the one with 13 or the one with 15 black squares and make one more white square black, chosen at random in the square of radius R around the ant. As R grows, the chance of the highway tends to 1. From R = 1,000,000 on it is above 99.84 percent.",
+     "by": [
+      "payden"
+     ],
+     "when": "2026-12-27",
+     "how": "native",
+     "also": "with OpenAI Codex",
+     "links": [
+      [
+       "Paper",
+       "https://github.com/LiftoffLumberjack/langtons-ant-verification/blob/d5c4aa2460c195c5568581a67160a85c38af0cb0/DensityOne/Ant-Density-One.pdf"
+      ],
+      [
+       "Lean statements",
+       "https://github.com/LiftoffLumberjack/langtons-ant-verification/blob/d5c4aa2460c195c5568581a67160a85c38af0cb0/DensityOne/DensityOne.lean"
+      ],
+      [
+       "Lean proof and programs",
+       "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/d5c4aa2460c195c5568581a67160a85c38af0cb0/DensityOne"
+      ],
+      [
+       "Without the extra square",
+       "#proved-coverthirteen"
+      ]
+     ],
+     "note": "So one black square is nearly always enough to turn a walk that visits every square into a highway. The exceptions lie in strips along the axes and the diagonals, and their number grows only in proportion to R. Which squares they are exactly is open. We ran the whole Lean proof again on a second machine, and it passes."
+    },
+    {
      "id": "random",
      "says": "Most sparse random starts. Put R black squares at random into the square of radius R around the ant. As R grows, the chance of the highway stays above 93 percent.",
      "by": [
@@ -1286,6 +1473,44 @@
      "top": true
     },
     {
+     "id": "drift",
+     "says": "No highway moves by two squares along a row or a column in one period, and none by one square along a diagonal. This holds for periods of every length.",
+     "by": [
+      "cyj"
+     ],
+     "when": "2026-12-28",
+     "how": "paper",
+     "also": "with Claude",
+     "links": [
+      [
+       "Proof, sections 9 and 10",
+       "https://github.com/cyj-hashtag/langtons-ant/blob/4b3a25b13fab67553caf5c052599d2714d987d0f/math/NOTES.md#10-highways-with-the-smallest-drifts-proved"
+      ],
+      [
+       "First posted here",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8140531170"
+      ],
+      [
+       "The diagonal case, by Hao Ke",
+       "https://github.com/kehao95/langtons-ant-core/blob/b3429c25c33519c14f58f0a7171a857092bbd4cc/wake_synthesis/proof/periodic-growth-closure.md"
+      ],
+      [
+       "The front of a highway, in Lean, by Aether-254",
+       "https://github.com/Aether-254/langtonsant/blob/d7a19fbbe4f85b356f3832eb18bb315f056813cc/RecordPair.lean"
+      ],
+      [
+       "At least 172 steps, by Aether-254",
+       "https://github.com/Aether-254/langtonsant/tree/main/artifact/dot-2026-12-12-axial-period-168"
+      ],
+      [
+       "The open question",
+       "#open-second"
+      ]
+     ],
+     "note": "Hao Ke had proved the diagonal case in October. For two squares along a row or a column only conditions were known. Aether-254 had shown that such a highway would need at least 172 steps, and has the first part of the argument in Lean. The proof looks at the moments when the ant comes farther out in a diagonal direction than ever before. Each time it gains exactly two diagonals, and the next such moment cannot be a copy of the last one at the place where these highways would need it. We have read the proof line by line. A program of ours looked at 41,677 pairs of such moments in walks from random starts and found no exception to its rules. Along a row or a column, four squares in one period is now the smallest step that is still possible.",
+     "top": true
+    },
+    {
      "id": "speed",
      "says": "From every finite start the average velocity of the ant tends to a limit with rational coordinates. The limit is not zero exactly when the ant ends on a highway.",
      "by": [
@@ -1350,6 +1575,10 @@
       [
        "Lean, Baris Ari",
        "https://github.com/barislabs/langtons-ant-unbounded"
+      ],
+      [
+       "Lean library",
+       "lean/#p=library,unbounded"
       ]
      ],
      "note": "In Lean first by Aether-254, in November 2026. The proof holds for every start, also with infinitely many black squares.",
@@ -1373,6 +1602,55 @@
        "https://doi.org/10.5281/zenodo.24489039"
       ]
      ]
+    },
+    {
+     "id": "pairlaw",
+     "says": "Take all pairs of black squares in which one lies higher and farther left than the other. Add to their number the black squares that come after the ant, and the column of the ant. The sum stays even for ever, or odd for ever.",
+     "by": [
+      "cyj"
+     ],
+     "when": "2026-12-28",
+     "how": "paper",
+     "also": "with Claude",
+     "links": [
+      [
+       "Exact statement and proof, sections 3 and 4",
+       "https://github.com/cyj-hashtag/langtons-ant/blob/4b3a25b13fab67553caf5c052599d2714d987d0f/math/NOTES.md#3-the-pair-law-proved"
+      ],
+      [
+       "First posted here",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8140531170"
+      ],
+      [
+       "The law for rows and columns",
+       "#proved-parity"
+      ]
+     ],
+     "note": "To find the squares that come after the ant, put the ant in the middle of its last step. After a step up or down read the board column by column, after a step to the side row by row. The law does not follow from the one for rows and columns. A program of ours tested it on 60 random boards for 160 steps each. The notes also prove that there is no other new law that is built from single squares and pairs of them. We have read both proofs."
+    },
+    {
+     "id": "steer",
+     "says": "Four more black squares can send every finite start to the highway, even one that grows a spiral. They lie so far out that the ant's first moves stay the same, as many moves as you like.",
+     "by": [
+      "ke"
+     ],
+     "when": "2026-10-15",
+     "how": "program",
+     "links": [
+      [
+       "Paper page",
+       "https://www.kehao.me/papers/langtons-ant-four-cell-port/"
+      ],
+      [
+       "Zenodo",
+       "https://doi.org/10.5281/zenodo.23844695"
+      ],
+      [
+       "Proof",
+       "https://github.com/kehao95/langtons-ant-core/blob/b3429c25/four_cell_port/PROOF.md"
+      ]
+     ],
+     "note": "Sooner or later the ant leaves every box. The four squares lie just outside a large box, at the place where the ant leaves it for the first time. From there it never comes back across that line. Three black squares cannot keep the ant on that side: an ant that enters a white half of the plane with at most three black squares leaves it again after at most 918 steps. We have confirmed the four squares and the 918 steps with a program of our own."
     },
     {
      "id": "stay",
@@ -1448,6 +1726,33 @@
    "title": "Ants with other rules",
    "about": "These ants count the visits to every square. RRRLL turns right on the first three visits to a square and left on the next two, then starts again. Langton's ant is RL.",
    "results": [
+    {
+     "id": "steady",
+     "says": "No ant with a rule of right and left turns gets away at a steady speed without a highway, if only finitely many squares are coloured at the start. Either it ends on a highway, or its distance from the start, divided by the number of steps, tends to zero.",
+     "by": [
+      "mcnamara",
+      "boersma"
+     ],
+     "when": "2026-12-27",
+     "how": "lean",
+     "also": "with Claude",
+     "links": [
+      [
+       "The theorem and its proof, by T. S. McNamara",
+       "https://github.com/timClicks/turmite-autoresearch/blob/de818dd1d193580089bdfe5ceeb354ad03c3d71e/experiments/active/2026-12-record-speed/PROOF.md"
+      ],
+      [
+       "Lean proof, by Oliver Boersma",
+       "https://github.com/oliverboersma/langtons-ant-4x4/blob/5596abe20bf15174450d7d2b05ef32931a3fd680/lean/Steady.lean"
+      ],
+      [
+       "Before it, for Langton's ant",
+       "#proved-speed"
+      ]
+     ],
+     "note": "It even holds for any single head with finitely many states and colours, on a grid of any dimension. Slower ways to get away without a highway exist: the distance of a growing spiral, or of the ant RLRLLL, grows like the square root of the number of steps. We read the Lean file and ran it again.",
+     "top": true
+    },
     {
      "id": "pairs",
      "says": "If the rule is made of equal pairs, such as LLRR, the ant on the empty grid comes back to its first square and direction infinitely often. Each time the pattern is mirror symmetric.",

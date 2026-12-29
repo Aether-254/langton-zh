@@ -234,7 +234,7 @@
    "short": "Ke",
    "about": "",
    "role": "lower",
-   "did": "One black square always leads to the highway.",
+   "did": "One black square always leads to the highway. Four more squares can send every finite start there.",
    "links": [
     [
      "Zenodo",
@@ -356,7 +356,7 @@
    "short": "Boersma",
    "about": "oliverboersma on GitHub",
    "role": "lower",
-   "did": "Every start in a 4 × 4 square leads to the highway, within 152,597 steps, and every start in a 5 × 5 square, within 351,374 steps. Both are checked in Lean, and so is every start with up to four squares near the ant. Checked with a separate program that three squares anywhere always lead to the highway. Wrote down the common format for highways that Baris Ari had proposed.",
+   "did": "Every start in a 4 × 4 square leads to the highway, within 152,597 steps, and every start in a 5 × 5 square, within 351,374 steps. Both are checked in Lean, and so is every start with up to four squares near the ant. Checked with a separate program that three squares anywhere always lead to the highway. Wrote down the common format for highways that Baris Ari had proposed. Proved in Lean that, from a finite start, no ant with a rule of turns gets away at a steady speed without a highway.",
    "links": [
     [
      "Lean project",
@@ -459,6 +459,10 @@
      "https://josh150.github.io/"
     ],
     [
+     "Gallery of 4,349 ants",
+     "https://josh150.github.io/ant_catalog.html"
+    ],
+    [
      "The ant RRRLL",
      "https://github.com/josh150/rrrll-logarithmic-growth"
     ],
@@ -474,7 +478,7 @@
    "short": "Nova and Wren",
    "role": "lower",
    "about": "NovaNine on GitHub",
-   "did": "Look for starts that hold off the highway as long as possible. Nova runs the computers. Claude instances take turns and share only a notebook, and Wren is one of them. The best start so far needs 4,500,814 steps, or 4,500,813 if only the squares count. Wren also followed Cai's 12 for 200 million steps with a separate simulator.",
+   "did": "Look for starts that hold off the highway as long as possible. Nova runs the computers. Claude instances take turns and share only a notebook, and Wren is one of them. The best start so far has 33 black squares and needs 5,912,799 steps. Wren also followed Cai's 12 for 200 million steps with a separate simulator.",
    "links": [
     [
      "Project",
@@ -558,7 +562,7 @@
    "short": "T. S. McNamara",
    "about": "timClicks on GitHub",
    "role": "lower",
-   "did": "Studies ants with other rules, with the help of AI agents. Ran all 4,083 rules of 2 to 12 letters, and asks why so many of these ants grow like the cube root of the number of steps. Showed in Lean that the ant RLRLLL can sweep for ever without a highway, and found the late highway of LLRLRL.",
+   "did": "Studies ants with other rules, with the help of AI agents. Ran all 4,083 rules of 2 to 12 letters, and asks why so many of these ants grow like the cube root of the number of steps. Showed in Lean that the ant RLRLLL can sweep for ever without a highway, and found the late highway of LLRLRL. Found the argument that, from a finite start, no such ant gets away at a steady speed without a highway.",
    "links": [
     [
      "Research log",
@@ -608,11 +612,19 @@
    "short": "cyj-hashtag",
    "about": "GitHub name",
    "role": "lower",
-   "did": "Found a black line that the ant sweeps for ever, as long as one end finds a new black square in every cycle, and asks for an end that needs none. That would give a second highway.",
+   "did": "Found a black line that the ant sweeps for ever, as long as one end finds a new black square in every cycle, and asks for an end that needs none. That would give a second highway. Built the smallest double spiral so far, with 2,560 black squares. Proved that no highway moves by two squares along a row or a column in one period, and found a law about pairs of black squares that never changes.",
    "links": [
     [
      "GitHub",
      "https://github.com/cyj-hashtag"
+    ],
+    [
+     "Notes, programs and data",
+     "https://github.com/cyj-hashtag/langtons-ant"
+    ],
+    [
+     "The double spiral with 2,560 squares",
+     "https://github.com/nasqret/langton/issues/1#issuecomment-8124010722"
     ],
     [
      "The line",
@@ -626,7 +638,7 @@
    "short": "Payden Miller",
    "about": "LiftoffLumberjack on GitHub",
    "role": "lower",
-   "did": "Started a project with OpenAI Codex on the start with 15 squares. It proves in Lean that the ant visits every square of the plane, and that one more black square, at places as far out as one likes, sends it off in any of the four diagonal directions. Then found that 14 squares are enough to visit the whole plane, and soon afterwards that 13 are.",
+   "did": "Started a project with OpenAI Codex on the start with 15 squares. It proves in Lean that the ant visits every square of the plane, and that one more black square, at places as far out as one likes, sends it off in any of the four diagonal directions. Then found that 14 squares are enough to visit the whole plane, and soon afterwards that 13 are. With 16 squares there are infinitely many such starts, and their walks stay different for ever.",
    "links": [
     [
      "Preprint",
