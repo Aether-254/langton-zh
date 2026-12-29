@@ -485,7 +485,18 @@ $('#checkall').onclick = async () => {
 const ago = (iso) => i18n.ago(iso);
 const stamp = (iso) => i18n.stamp(iso);
 
-fetch(i18n.asset('data/watch.json'), { cache: 'no-cache' }).then((r) => r.json()).then((w) => {
+const UPSTREAM_WATCH = 'https://nasqret.github.io/langton/data/watch.json';
+const fetchWatch = async () => {
+  for (const url of [i18n.asset('data/watch.json'), UPSTREAM_WATCH]) {
+    try {
+      const r = await fetch(url, { cache: 'no-cache' });
+      if (r.ok) return await r.json();
+    } catch { /* try fallback */ }
+  }
+  throw new Error('watch.json unavailable');
+};
+
+fetchWatch().then((w) => {
   for (const el of $$('.swept')) {
     el.textContent = ago(w.time);
     el.title = stamp(w.time);
