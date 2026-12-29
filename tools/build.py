@@ -581,6 +581,15 @@ def asked(boards, tr=None):
     return json.loads(text.replace("{best}", str(best)).replace("{below}", str(best - 1)))
 
 
+def local_url(u, asset_prefix=""):
+    if u.startswith("sizes/"):
+        return f"{asset_prefix}{u}"
+    if u.startswith(("lean/", "few-squares/")):
+        top = u.split("/", 1)[0]
+        return f"{asset_prefix}{u}" if (ROOT / top).exists() else f"https://nasqret.github.io/langton/{u}"
+    return u
+
+
 def results(boards, people, tr=None, asset_prefix=""):
     """What is proved: a table with a mark for how each proof was checked, and buttons to choose by it."""
     tr = _tr(tr)
@@ -604,7 +613,7 @@ def results(boards, people, tr=None, asset_prefix=""):
             note = f'<small>{e(r["note"])}</small>' if "note" in r else ""
             extra = f'<small>{tr.te("proved.with_compiled")}</small>' if r["how"] == "native" else ""
             ref_links = "".join(
-                link(f"{asset_prefix}{u}" if u.startswith("sizes/") else u, x)
+                link(local_url(u, asset_prefix), x)
                 for x, u in r["links"]
             )
             body.append(f'<tr id="proved-{e(r["id"])}" data-how="{how}"><td>{e(r["says"])}{note}</td><td>{by}<small>{e(tr.since(r["when"]))}</small></td>'
@@ -621,7 +630,7 @@ def names(ids, people, tr=None):
     return also([f'<a href="#who-{w}">{e(people[w]["short"])}</a>' for w in ids], tr)
 
 
-def questions(boards, people, tr=None):
+def questions(boards, people, tr=None, asset_prefix=""):
     """What is open, and what has been settled."""
     tr = _tr(tr)
     data = asked(boards, tr)
@@ -629,7 +638,7 @@ def questions(boards, people, tr=None):
         f'<article id="open-{e(q["id"])}"><h3>{e(q["question"])}</h3>'
         f'<dl><dt>{tr.te("open.known")}</dt><dd>{e(q["known"])}</dd>'
         f'<dt>{tr.te("open.settle")}</dt><dd>{e(q["settle"])}</dd></dl>'
-        f'<p class="refs">{"".join(link(u, t) for t, u in q["links"])}'
+        f'<p class="refs">{"".join(link(local_url(u, asset_prefix), t) for t, u in q["links"])}'
         + (f'<span>{tr.t("open.asked_by", names=names([q["asked"]], people, tr))}</span>' if "asked" in q else "")
         + (f'<span>{tr.t("open.working_on", names=names(q["working"], people, tr))}</span>' if "working" in q else "")
         + (f'<button type="button" data-watch="{e(q["watch"])}">{tr.te("open.watch_start")}</button>' if "watch" in q else "")
@@ -637,7 +646,7 @@ def questions(boards, people, tr=None):
         for q in data["open"]
     )
     done = "".join(
-        f'<li><b>{e(q["question"])}</b> {e(q["answer"])} {e(q["text"])} {e(tr.since(q["when"]))}. {link(q["link"][1], q["link"][0])}</li>'
+        f'<li><b>{e(q["question"])}</b> {e(q["answer"])} {e(q["text"])} {e(tr.since(q["when"]))}. {link(local_url(q["link"][1], asset_prefix), q["link"][0])}</li>'
         for q in data["settled"]
     )
     asks += (
@@ -795,7 +804,7 @@ def page(boards, people, private, tr=None, locales=None, default_locale="en", as
         "twelve_title": twelve_title, "twelve": twelves,
         "race_title": title, "race": rows,
         "people": people_list(people, tr), "links": links(tr=tr), "mentions": links("mentions", tr), "climb": climb(boards, tr),
-        "results": results(boards, people, tr, asset_prefix), "open": questions(boards, people, tr),
+        "results": results(boards, people, tr, asset_prefix), "open": questions(boards, people, tr, asset_prefix),
         "theorem_link": theorem_link(tr, asset_prefix), "busy": slow, "repo": REPO, "thread": THREAD,
         "fold_board": small["id"], "fold_count": small["count"],
         "footer_links": " ".join([
