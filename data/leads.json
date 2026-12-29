@@ -1,10 +1,28 @@
 {
  "leads": [
   {
+   "url": "https://github.com/LiftoffLumberjack/langtons-ant-verification",
+   "title": "LiftoffLumberjack/langtons-ant-verification",
+   "source": "GitHub repositories",
+   "seen": "2026-12-29T21:25:03Z",
+   "status": "new",
+   "best": 9,
+   "changed": "2026-12-29T21:04:49Z"
+  },
+  {
+   "url": "https://github.com/Aussiemini/langton-spirals",
+   "title": "Aussiemini/langton-spirals",
+   "source": "GitHub repositories",
+   "seen": "2026-12-29T21:25:03Z",
+   "status": "new",
+   "best": 11,
+   "changed": "2026-12-29T21:00:58Z"
+  },
+  {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8199864293",
    "title": "Answer by LiftoffLumberjack in our repository",
    "source": "GitHub issues and answers to us",
-   "seen": "2026-12-29T21:30:59Z",
+   "seen": "2026-12-29T21:25:03Z",
    "status": "new",
    "best": null
   },
@@ -12,7 +30,7 @@
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8199772554",
    "title": "Answer by Aussiemini in our repository",
    "source": "GitHub issues and answers to us",
-   "seen": "2026-12-29T21:30:59Z",
+   "seen": "2026-12-29T21:25:03Z",
    "status": "new",
    "best": null
   },
@@ -20,7 +38,7 @@
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8197447593",
    "title": "Answer by LiftoffLumberjack in our repository",
    "source": "GitHub issues and answers to us",
-   "seen": "2026-12-29T21:30:59Z",
+   "seen": "2026-12-29T21:25:03Z",
    "status": "new",
    "best": null
   },
@@ -28,7 +46,7 @@
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8196369679",
    "title": "Answer by NovaNine in our repository",
    "source": "GitHub issues and answers to us",
-   "seen": "2026-12-29T21:30:59Z",
+   "seen": "2026-12-29T18:56:30Z",
    "status": "new",
    "best": null
   },
@@ -36,7 +54,7 @@
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8196177522",
    "title": "Answer by NovaNine in our repository",
    "source": "GitHub issues and answers to us",
-   "seen": "2026-12-29T21:30:59Z",
+   "seen": "2026-12-29T18:56:30Z",
    "status": "new",
    "best": null
   },
@@ -44,7 +62,15 @@
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8194991291",
    "title": "Answer by LiftoffLumberjack in our repository",
    "source": "GitHub issues and answers to us",
-   "seen": "2026-12-29T21:30:59Z",
+   "seen": "2026-12-29T18:56:30Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/gioyous-it/scout-ant",
+   "title": "gioyous-it/scout-ant",
+   "source": "GitHub repositories",
+   "seen": "2026-12-29T17:24:31Z",
    "status": "new",
    "best": null
   },
@@ -52,7 +78,7 @@
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8193675796",
    "title": "Answer by LiftoffLumberjack in our repository",
    "source": "GitHub issues and answers to us",
-   "seen": "2026-12-29T21:30:59Z",
+   "seen": "2026-12-29T17:24:31Z",
    "status": "new",
    "best": null
   },
@@ -60,7 +86,7 @@
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8193023014",
    "title": "Answer by LiftoffLumberjack in our repository",
    "source": "GitHub issues and answers to us",
-   "seen": "2026-12-29T21:30:59Z",
+   "seen": "2026-12-29T17:24:31Z",
    "status": "new",
    "best": null
   },
@@ -68,7 +94,7 @@
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8191675674",
    "title": "Answer by LiftoffLumberjack in our repository",
    "source": "GitHub issues and answers to us",
-   "seen": "2026-12-29T21:30:59Z",
+   "seen": "2026-12-29T17:24:31Z",
    "status": "new",
    "best": null
   },
@@ -76,7 +102,7 @@
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8191405936",
    "title": "Answer by josh150 in our repository",
    "source": "GitHub issues and answers to us",
-   "seen": "2026-12-29T21:30:59Z",
+   "seen": "2026-12-29T17:24:31Z",
    "status": "new",
    "best": null
   },
@@ -84,7 +110,7 @@
    "url": "https://github.com/oliverboersma/langtons-ant-4x4",
    "title": "oliverboersma/langtons-ant-4x4",
    "source": "GitHub repositories",
-   "seen": "2026-12-29T10:13:26Z",
+   "seen": "2026-12-29T10:43:49Z",
    "status": "new",
    "best": 11,
    "changed": "2026-12-29T09:45:39Z"
@@ -93,7 +119,7 @@
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8179938177",
    "title": "Answer by NovaNine in our repository",
    "source": "GitHub issues and answers to us",
-   "seen": "2026-12-29T10:13:26Z",
+   "seen": "2026-12-29T10:43:49Z",
    "status": "new",
    "best": null
   },
@@ -120,15 +146,6 @@
    "seen": "2026-12-29T05:53:06Z",
    "status": "new",
    "best": null
-  },
-  {
-   "url": "https://github.com/LiftoffLumberjack/langtons-ant-verification",
-   "title": "LiftoffLumberjack/langtons-ant-verification",
-   "source": "GitHub repositories",
-   "seen": "2026-12-29T03:43:41Z",
-   "status": "new",
-   "best": 9,
-   "changed": "2026-12-29T03:25:33Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8172993753",
@@ -249,15 +266,6 @@
    "seen": "2026-12-28T18:03:58Z",
    "status": "new",
    "best": null
-  },
-  {
-   "url": "https://github.com/Aussiemini/langton-spirals",
-   "title": "Aussiemini/langton-spirals",
-   "source": "GitHub repositories",
-   "seen": "2026-12-28T14:17:18Z",
-   "status": "reviewed",
-   "best": 11,
-   "changed": "2026-12-28T13:13:52Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8151464096",
