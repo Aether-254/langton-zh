@@ -1,6 +1,112 @@
 {
  "leads": [
   {
+   "url": "https://github.com/LiftoffLumberjack/langtons-ant-verification",
+   "title": "LiftoffLumberjack/langtons-ant-verification",
+   "source": "GitHub repositories",
+   "seen": "2026-12-30T19:25:40Z",
+   "status": "new",
+   "best": 9,
+   "changed": "2026-12-30T19:09:09Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8231751229",
+   "title": "Answer by LiftoffLumberjack in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-30T19:25:40Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8231350973",
+   "title": "Answer by lcww1 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-30T19:25:40Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8231025178",
+   "title": "Answer by henriquebalieiro in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-30T19:25:40Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8230326151",
+   "title": "Answer by lcww1 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-30T19:25:40Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8229076444",
+   "title": "Answer by lcww1 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-30T19:25:40Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8228575079",
+   "title": "Answer by LiftoffLumberjack in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-30T17:27:01Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8227570479",
+   "title": "Answer by LiftoffLumberjack in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-30T17:27:01Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8226966495",
+   "title": "Answer by LiftoffLumberjack in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-30T17:27:01Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://community.wolfram.com/t/langtons-ant-the-expanding-spiral-seed-is-down-to-236-black-squares/28919/6",
+   "title": "Post by Hannah Martin",
+   "source": "Wolfram Community",
+   "seen": "2026-12-30T17:27:01Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://github.com/Aether-254/langtonsant",
+   "title": "Aether-254/langtonsant",
+   "source": "GitHub repositories",
+   "seen": "2026-12-30T15:15:00Z",
+   "status": "new",
+   "best": 12,
+   "changed": "2026-12-30T14:41:01Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8224380927",
+   "title": "Answer by Aether-254 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-30T15:15:00Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8223836099",
+   "title": "Answer by Aether-254 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-30T14:28:19Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
    "url": "https://github.com/blueprint202609/langton-ant-19",
    "title": "blueprint202609/langton-ant-19",
    "source": "GitHub repositories",
@@ -10,20 +116,11 @@
    "changed": "2026-12-30T12:37:39Z"
   },
   {
-   "url": "https://github.com/Aether-254/langtonsant",
-   "title": "Aether-254/langtonsant",
-   "source": "GitHub repositories",
-   "seen": "2026-12-30T13:22:09Z",
-   "status": "new",
-   "best": 12,
-   "changed": "2026-12-30T12:40:44Z"
-  },
-  {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8221181148",
    "title": "Answer by Aether-254 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-30T13:22:09Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -31,17 +128,8 @@
    "title": "Answer by To-marigi in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-30T13:22:09Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
-  },
-  {
-   "url": "https://github.com/LiftoffLumberjack/langtons-ant-verification",
-   "title": "LiftoffLumberjack/langtons-ant-verification",
-   "source": "GitHub repositories",
-   "seen": "2026-12-30T04:10:16Z",
-   "status": "new",
-   "best": 9,
-   "changed": "2026-12-30T04:08:00Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8209481838",

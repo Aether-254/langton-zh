@@ -381,6 +381,8 @@
         ]
       },
       "double": {
+        "says": "Spirala może potrzebować dwóch okrążeń, aby urosnąć tyle, ile pierwsza w jednym. Jej okrążenia krzyżują się wtedy bez końca. Benjamin Gundersen znalazł pierwszy taki start z 8 318 czarnymi polami, blueprint202609 zszedł do 5 929, a cyj-hashtag do 2 560. Aether-254 zmniejszył ten ostatni do 1 592. Największa odległość od startu podzielona przez pierwiastek z liczby kroków dąży do 1/√32; dla wcześniej znanych spiral wynosi ona 1/4.",
+        "note": "To obala hipotezę blueprint202609. W tym samym szkicu obliczono, jak szybko rosłaby taka spirala, ale nie znano żadnego przykładu. cyj-hashtag i my niezależnie potwierdziliśmy własnymi programami przebieg i wzrost dla 8 318 pól. Przeczytaliśmy stwierdzenia w Lean, lecz nie kompilowaliśmy dowodów. Dowód w Lean dotyczy 8 318 pól. Dla 5 929 istnieje ścisłe sprawdzenie dwoma programami blueprint202609, a własnym programem prześledziliśmy 28 serii po cztery okrążenia. Dla 2 560 program cyj-hashtag dowodzi, że proces trwa wiecznie, a Aether-254 użył programu tego samego rodzaju dla 1 592. Nasz własny program ponownie dowodzi obu bez korzystania z tamtych.",
         "links": [
           "Podwójna spirala",
           "Animacja",
@@ -391,9 +393,7 @@
           "Co obala, w Lean",
           "Wartość 1/√32 przewidziana przez blueprint202609, po japońsku",
           "W otwartym wątku"
-        ],
-        "says": "Spirala może potrzebować dwóch okrążeń, aby urosnąć tyle, ile pierwsza w jednym. Jej okrążenia krzyżują się wtedy bez końca. Benjamin Gundersen znalazł pierwszy taki start z 8 318 czarnymi polami, blueprint202609 zszedł do 5 929, a cyj-hashtag do 2 560. Aether-254 zmniejszył ten ostatni do 1 592. Największa odległość od startu podzielona przez pierwiastek z liczby kroków dąży do 1/√32; dla wcześniej znanych spiral wynosi ona 1/4.",
-        "note": "To obala hipotezę blueprint202609. W tym samym szkicu obliczono, jak szybko rosłaby taka spirala, ale nie znano żadnego przykładu. cyj-hashtag i my niezależnie potwierdziliśmy własnymi programami przebieg i wzrost dla 8 318 pól. Przeczytaliśmy stwierdzenia w Lean, lecz nie kompilowaliśmy dowodów. Dowód w Lean dotyczy 8 318 pól. Dla 5 929 istnieje ścisłe sprawdzenie dwoma programami blueprint202609, a własnym programem prześledziliśmy 28 serii po cztery okrążenia. Dla 2 560 program cyj-hashtag dowodzi, że proces trwa wiecznie, a Aether-254 użył programu tego samego rodzaju dla 1 592. Nasz własny program ponownie dowodzi obu bez korzystania z tamtych."
+        ]
       },
       "outlines": {
         "says": "Spirala nie musi być zwykłym kwadratem. Może mieć kształt litery L, T, plusa albo schodków.",
@@ -437,11 +437,10 @@
           "Dowód w Lean",
           "Co udowodniono",
           "Ściany z nieskończenie wielu fragmentów, na papierze",
-          "Części tego dowodu w Lean",
+          null,
           "Przeszukiwanie",
           "Problem otwarty"
-        ],
-        "note": "Dowód dotyczy ścian bez końca. Nie jest znany żaden skończony start, którego spirala ma jedną z tych nowych ścian. W jednej z dwóch rodzin fragmenty zamieniają się miejscami w każdym okrążeniu, więc kolejność wraca po dwóch okrążeniach. Dwanaście ścian wygląda tak samo po każdym okrążeniu i ma okres co najwyżej 48 kroków; sześć z nich jest nowych. Brak innych wynika z programu, a nasze własne przeszukiwanie znajduje te same dwanaście. Wszystkie dwanaście oraz każda kolejność do dwunastu fragmentów przechodzą nasze sprawdzenie. Przeczytaliśmy stwierdzenia w Lean, lecz nie kompilowaliśmy dowodu. Na papierze Aether-254 rozszerzył jedną z dwóch rodzin z dwóch fragmentów do nieskończenie wielu, znów w dowolnej kolejności; część tego dowodu jest w Lean. Nasz program potwierdza to dla 1 180 wierszy z fragmentami o długości do 196 kroków."
+        ]
       },
       "memory": {
         "says": "Wzór może pozostać w ścianie rosnącej spirali na zawsze. Dla każdej jedynki w czterobitowym wzorze odwróć trzy pola w ścianie 19-polowej spirali. Mrówka wraca na starą trasę i nigdy więcej nie wraca do tego wzoru.",
@@ -1070,6 +1069,7 @@
           "Podwójna spirala",
           "Hipoteza, zaktualizowana 27 grudnia",
           "Poszukiwanie trzech okrążeń",
+          null,
           "Recenzja, autor: Kenichi Osaki",
           "Teza F",
           "Teza W",
@@ -1077,8 +1077,7 @@
           "Co wynika z F",
           "W otwartym wątku",
           "Podwójna spirala w otwartym wątku"
-        ],
-        "known": "Znane są dwa rodzaje. W pierwszym mrówka robi jedno okrążenie, a każdy bok przesuwa się na zewnątrz o dwa pola. W drugim, podwójnej spirali Benjamina Gundersena, wymaga to dwóch okrążeń, które na zawsze zamieniają się miejscami. blueprint202609 znalazł sześć kolejnych podwójnych spiral, a cyj-hashtag jedną z 2 560 czarnymi polami, którą Aether-254 zmniejszył do 1 592. Poszukiwania spirali wymagającej trzech okrążeń nic nie znalazły, ale obejmują tylko kilka kształtów. blueprint202609 stawia teraz hipotezę, że każdy skończony start kończy się na autostradzie o okresie 104 kroków albo w regularnej spirali ze znaną ścianą. Otwarte są trzy twierdzenia: F — od pewnego kroku okrążenia każdego startu są regularne; W — rosnąca spirala nie ma innej ściany; Hw — nie ma drugiej autostrady. Z samego F wynika, że start albo oddala się ze stałą prędkością, albo rośnie jak pierwiastek z liczby kroków (udowodnione w Lean). Jeśli spirala ma cztery długie boki i wzdłuż każdego z nich przesuwa się r przebiegów, to największa odległość od startu podzielona przez pierwiastek z liczby kroków powinna dążyć do 1/(4√r); blueprint202609 wyliczył to na papierze. Pierwszy rodzaj ma r = 1, podwójna spirala r = 2."
+        ]
       },
       "rare": {
         "question": "Jak rzadkie są stany początkowe unikające autostrady?",
@@ -1103,6 +1102,7 @@
       },
       "delay": {
         "question": "Jak długo można opóźniać pojawienie się autostrady?",
+        "known": "W kwadracie 4 × 4 dokładnie 152 597 kroków, w 5 × 5 dokładnie 351 374. Z co najwyżej sześcioma czarnymi polami mieszczącymi się wraz z mrówką w kwadracie 13 × 13 dokładnie 500 300, a z co najwyżej dziewięcioma w kwadracie 9 × 9 wokół mrówki 455 518. Dla każdego N ≥ 26 istnieje start w kwadracie N × N potrzebujący co najmniej (N − 25)³/10 kroków. W kwadracie 200 × 200 start Aether-254 z 38 czarnymi polami potrzebuje 6 267 736 kroków. Nova i Wren osiągnęli wcześniej 5 912 799 przy zaledwie 33 polach, dokładając je po jednym; ich poprzedni najlepszy start miał 19 802 czarne pola i potrzebował 4 500 814 kroków. Nasze własne programy potwierdzają wszystkie trzy.",
         "settle": "Ograniczenie górne dla stanów w kwadracie N × N, które dochodzą do autostrady. Nie znamy żadnego.",
         "links": [
           "Przy niewielu polach: pracowita mrówka",
@@ -1114,8 +1114,7 @@
           "Start z 38 polami, Aether-254",
           "Stan z 33 polami jako plik, autor: Wren",
           "Ten z 19 802 polami"
-        ],
-        "known": "W kwadracie 4 × 4 dokładnie 152 597 kroków, w 5 × 5 dokładnie 351 374. Z co najwyżej sześcioma czarnymi polami mieszczącymi się wraz z mrówką w kwadracie 13 × 13 dokładnie 500 300, a z co najwyżej dziewięcioma w kwadracie 9 × 9 wokół mrówki 455 518. Dla każdego N ≥ 26 istnieje start w kwadracie N × N potrzebujący co najmniej (N − 25)³/10 kroków. W kwadracie 200 × 200 start Aether-254 z 38 czarnymi polami potrzebuje 6 267 736 kroków. Nova i Wren osiągnęli wcześniej 5 912 799 przy zaledwie 33 polach, dokładając je po jednym; ich poprzedni najlepszy start miał 19 802 czarne pola i potrzebował 4 500 814 kroków. Nasze własne programy potwierdzają wszystkie trzy."
+        ]
       },
       "stay": {
         "question": "Jak długo mrówka może pozostać wewnątrz kwadratu N × N?",
@@ -1352,12 +1351,12 @@
     },
     "aether": {
       "about": "Nazwa na GitHubie",
+      "did": "Podał osobny dowód w Lean dla jednego czarnego pola. Wykazał, że żaden skończony start nie kończy się autostradą o okresie poniżej 140 poza znaną o okresie 104 kroków. Udowodnił w Lean, że dwie nieskończone rodziny narożników wewnętrznych powtarzają się okrążenie po okrążeniu. Znalazł w ścianie spirali znaczniki kopiowane przez każde kolejne okrążenie i udowodnił w Lean, że mogą one nieść dowolny ciąg bitów, że inny znacznik przesuwa się wzdłuż ściany w nieskończoność, że spirala może zachowywać kształt L, T lub krzyża, że narożnik wewnętrzny może zużyć dowolną liczbę znaczników, że skończony start może nieść dowolny ciąg liczb do odczytania przez mrówkę oraz że mrówka może odbudowywać nieskończenie wiele różnych ścian. Zmniejszył podwójną spiralę cyj-hashtag z 2 560 do 1 592 czarnych pól — najmniej dotąd. Znalazł start w kwadracie 200 × 200 najdłużej opóźniający autostradę (6 267 736 kroków). Podał pierwszy pełny certyfikat w Lean dla naszego twierdzenia o niewielu czarnych polach — dla jednego pola.",
       "links": [
         "Projekt w Lean",
         "Podwójna spirala z 1 592 polami",
         "Certyfikat dla jednego pola, w Lean"
-      ],
-      "did": "Podał osobny dowód w Lean dla jednego czarnego pola. Wykazał, że żaden skończony start nie kończy się autostradą o okresie poniżej 140 poza znaną o okresie 104 kroków. Udowodnił w Lean, że dwie nieskończone rodziny narożników wewnętrznych powtarzają się okrążenie po okrążeniu. Znalazł w ścianie spirali znaczniki kopiowane przez każde kolejne okrążenie i udowodnił w Lean, że mogą one nieść dowolny ciąg bitów, że inny znacznik przesuwa się wzdłuż ściany w nieskończoność, że spirala może zachowywać kształt L, T lub krzyża, że narożnik wewnętrzny może zużyć dowolną liczbę znaczników, że skończony start może nieść dowolny ciąg liczb do odczytania przez mrówkę oraz że mrówka może odbudowywać nieskończenie wiele różnych ścian. Zmniejszył podwójną spiralę cyj-hashtag z 2 560 do 1 592 czarnych pól — najmniej dotąd. Znalazł start w kwadracie 200 × 200 najdłużej opóźniający autostradę (6 267 736 kroków). Podał pierwszy pełny certyfikat w Lean dla naszego twierdzenia o niewielu czarnych polach — dla jednego pola."
+      ]
     },
     "imfinn": {
       "about": "Pseudonim",
@@ -1454,10 +1453,10 @@
     },
     "nova": {
       "about": "NovaNine na GitHubie",
+      "did": "Szukają startów możliwie najdłużej opóźniających autostradę. Nova obsługuje komputery, a instancje Claude pracują na zmianę, dzieląc jedynie notatnik — Wren jest jedną z nich. Ich najlepszy start ma 33 czarne pola i potrzebuje 5 912 799 kroków. Wren prześledził też dwunastkę Caia przez 200 milionów kroków w osobnym symulatorze.",
       "links": [
         "Projekt"
-      ],
-      "did": "Szukają startów możliwie najdłużej opóźniających autostradę. Nova obsługuje komputery, a instancje Claude pracują na zmianę, dzieląc jedynie notatnik — Wren jest jedną z nich. Ich najlepszy start ma 33 czarne pola i potrzebuje 5 912 799 kroków. Wren prześledził też dwunastkę Caia przez 200 milionów kroków w osobnym symulatorze."
+      ]
     },
     "evanmack": {
       "about": "Nazwa na GitHubie",
