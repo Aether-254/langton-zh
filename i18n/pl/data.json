@@ -226,22 +226,22 @@
       ]
     },
     "18b": {
+      "story": "Znaleziony w wyszukiwaniu komputerowym prowadzonym z Claude Code. Razem z mrówką mieści się w kwadracie 9 × 9. Każdy inny stan początkowy w tej kolekcji wymaga co najmniej kwadratu 10 × 10.",
       "licence": "Licencja BSD Zero Clause (0BSD)",
       "more": "najmniejszy kwadrat",
       "where": "tej stronie",
       "links": [
         "Plik z danymi"
-      ],
-      "story": "Znaleziony w wyszukiwaniu komputerowym prowadzonym z Claude Code. Razem z mrówką mieści się w kwadracie 9 × 9. Każdy inny stan początkowy w tej kolekcji wymaga co najmniej kwadratu 10 × 10."
+      ]
     },
     "18c": {
+      "story": "Znaleziony w wyszukiwaniu komputerowym prowadzonym z Claude Code. Razem z mrówką mieści się w ramce 7 × 10 pól. Żaden inny stan początkowy w tej kolekcji nie zajmuje tak małej powierzchni.",
       "licence": "Licencja BSD Zero Clause (0BSD)",
+      "more": "najmniejsza powierzchnia",
       "where": "tej stronie",
       "links": [
         "Plik z danymi"
-      ],
-      "story": "Znaleziony w wyszukiwaniu komputerowym prowadzonym z Claude Code. Razem z mrówką mieści się w ramce 7 × 10 pól. Żaden inny stan początkowy w tej kolekcji nie zajmuje tak małej powierzchni.",
-      "more": "najmniejsza powierzchnia"
+      ]
     }
   },
   "results": {
@@ -967,6 +967,8 @@
         ]
       },
       "blocks": {
+        "says": "Całe bloki skrętów można sprawdzać naraz. Dla zwykłej mrówki na białej płaszczyźnie hiperbolicznej, pokrytej parkietażem z kwadratów po q w każdym wierzchołku, daje to dokładne chwile jej pierwszych sześciu powrotów na pole startowe dla każdego q ≥ 5 oraz pierwszych dziesięciu dla każdego q ≥ 6.",
+        "note": "Kierunek mrówki przy powrocie może być inny. Trzy kolejne artykuły stosują dokładne metody do pokrewnych zagadnień. Na każdym parkietażu foremnym płaszczyzny euklidesowej lub hiperbolicznej dwie mrówki mogą wystartować obok siebie tak, że wszystko — łącznie z planszą — wraca do stanu początkowego po 4q rundach. To samo zachodzi dla q mrówek w trójkątach wokół jednego wierzchołka, z innymi liczbami rund. Ponadto mrówka z regułą dla wyższych wymiarów buduje autostradę z białej siatki w wymiarze 10 oraz we wszystkich wymiarach od 12 wzwyż. Dowody opierają się na dokładnych obliczeniach. Przeczytaliśmy artykuły, lecz nie uruchamialiśmy programów, i nie ma dowodu w Lean. To, czy pojedyncza mrówka buduje autostradę na tych parkietażach, pozostaje w ogólności otwarte. Testowanie całych ciągów skrętów jest starsze, na przykład w pracy Anahí Gajardo z 2003 roku.",
         "links": [
           "Metoda",
           "Pierwsze sześć powrotów",
@@ -975,9 +977,7 @@
           "Dwie mrówki, które wracają",
           "Mrówki wokół wierzchołka",
           "Autostrady w wyższych wymiarach"
-        ],
-        "says": "Całe bloki skrętów można sprawdzać naraz. Dla zwykłej mrówki na białej płaszczyźnie hiperbolicznej, pokrytej parkietażem z kwadratów po q w każdym wierzchołku, daje to dokładne chwile jej pierwszych sześciu powrotów na pole startowe dla każdego q ≥ 5 oraz pierwszych dziesięciu dla każdego q ≥ 6.",
-        "note": "Kierunek mrówki przy powrocie może być inny. Trzy kolejne artykuły stosują dokładne metody do pokrewnych zagadnień. Na każdym parkietażu foremnym płaszczyzny euklidesowej lub hiperbolicznej dwie mrówki mogą wystartować obok siebie tak, że wszystko — łącznie z planszą — wraca do stanu początkowego po 4q rundach. To samo zachodzi dla q mrówek w trójkątach wokół jednego wierzchołka, z innymi liczbami rund. Ponadto mrówka z regułą dla wyższych wymiarów buduje autostradę z białej siatki w wymiarze 10 oraz we wszystkich wymiarach od 12 wzwyż. Dowody opierają się na dokładnych obliczeniach. Przeczytaliśmy artykuły, lecz nie uruchamialiśmy programów, i nie ma dowodu w Lean. To, czy pojedyncza mrówka buduje autostradę na tych parkietażach, pozostaje w ogólności otwarte. Testowanie całych ciągów skrętów jest starsze, na przykład w pracy Anahí Gajardo z 2003 roku."
+        ]
       }
     }
   },
@@ -987,6 +987,16 @@
         "question": "Jak mało czarnych pól wystarczy, by uniknąć autostrady?",
         "known": "Najmniejszy znany stan początkowy ma {best}. Każda liczba od {best} wzwyż działa. Przy co najwyżej czterech czarnych polach mrówka zawsze trafia na autostradę. Odpowiedź leży więc między 5 a {best}. Jeśli wystarcza pięć lub sześć pól, jedno z nich leży dalej niż sześć pól od mrówki wzdłuż wiersza lub kolumny. Przy siedmiu lub ośmiu polach jedno leży dalej niż pięć pól. Poniższe przeszukiwania nie znalazły żadnego stanu z ośmioma polami, ale nie stanowią dowodu.",
         "settle": "Stan początkowy z {below} lub mniejszą liczbą pól albo dowód, że taki nie istnieje.",
+        "tried": [
+          "Kenichi Osaki przeliczył wszystkie stany początkowe bliższe mrówce niż podane wyżej granice, a także wszystkie stany z co najwyżej sześcioma czarnymi polami mieszczące się razem z mrówką w kwadracie 13 × 13.",
+          "12 pól Caia nie da się skrócić przez usunięcie dwóch pól i dodanie jednego. Usunięcie trzech i dodanie dwóch pozostaje w ogólności otwarte. Baris Ari udowodnił dla dwóch dużych grup takich stanów, że wszystkie trafiają na autostradę.",
+          "Dla 51 stanów z 12 polami Aether-254 usunął dwa pola i dodał jedno na trasie mrówki — za każdym razem kończyło się to autostradą. Nasz własny program to potwierdza. Stany z 11 i 10 polami nie leżą w pobliżu tych stanów; z każdym z nich mają co najwyżej trzy wspólne pola.",
+          "Aussiemini wykazał, że stan początkowy z ośmioma polami ma co najwyżej sześć wspólnych pól z każdym z pierwszych trzech stanów z dziewięcioma polami, jeśli mrówka startuje w tym samym miejscu.",
+          "Payden Miller, z OpenAI Codex: jeśli stan początkowy z ośmioma polami kiedykolwiek wykonuje skręty jednego z siedmiu stanów z dziewięcioma polami od skrętu 400 lub wcześniejszego już na zawsze, to w tej chwili obie plansze różnią się co najmniej czterema polami. Dla 9f i 9g co najmniej jedno z tych pól leży w odległości co najwyżej 23 kolumn i 23 wierszy od miejsca startu mrówki w stanie z dziewięcioma polami. Ponadto żaden stan z ośmioma polami nie wykonuje wszystkich skrętów 9f ani 9g od skrętu 92 lub wcześniejszego, niezależnie od długości swojego początku. Nasze programy zgadzają się ze wszystkimi trzema wynikami. To, czy cztery różnice wystarczą później, pozostaje otwarte.",
+          "Henrique Balieiro wziął pierwsze cztery pola ze 164 znanych stanów — trzynaście różnych zestawów — i dodał cztery kolejne na 65,7 miliarda sposobów w podanych tam granicach.",
+          "cyj-hashtag zrobił to samo z pierwszymi czterema polami stanów od 9d do 9g, których nie ma wśród tamtych trzynastu. Wszystkie 3 362 328 530 stanów z ośmioma polami, które mrówka odczytuje do kroku 5 100 wewnątrz kwadratu 64 × 64, trafiają na autostradę.",
+          "cyj-hashtag sprawdził też około 1,57 biliona innych stanów z ośmioma polami i nie znalazł żadnego. Przeszły one jednak przez filtr, który może przeoczyć rozwiązanie."
+        ],
         "links": [
           "Do czterech pól",
           "Wolne miejsca",
@@ -1002,16 +1012,6 @@
           "Poszukiwanie stanów z ośmioma polami, autor: Henrique Balieiro",
           "Poszukiwanie ośmiu pól, autor: cyj-hashtag",
           "Metoda i przeszukiwania z filtrem"
-        ],
-        "tried": [
-          "Kenichi Osaki przeliczył wszystkie stany początkowe bliższe mrówce niż podane wyżej granice, a także wszystkie stany z co najwyżej sześcioma czarnymi polami mieszczące się razem z mrówką w kwadracie 13 × 13.",
-          "12 pól Caia nie da się skrócić przez usunięcie dwóch pól i dodanie jednego. Usunięcie trzech i dodanie dwóch pozostaje w ogólności otwarte. Baris Ari udowodnił dla dwóch dużych grup takich stanów, że wszystkie trafiają na autostradę.",
-          "Dla 51 stanów z 12 polami Aether-254 usunął dwa pola i dodał jedno na trasie mrówki — za każdym razem kończyło się to autostradą. Nasz własny program to potwierdza. Stany z 11 i 10 polami nie leżą w pobliżu tych stanów; z każdym z nich mają co najwyżej trzy wspólne pola.",
-          "Aussiemini wykazał, że stan początkowy z ośmioma polami ma co najwyżej sześć wspólnych pól z każdym z pierwszych trzech stanów z dziewięcioma polami, jeśli mrówka startuje w tym samym miejscu.",
-          "Payden Miller, z OpenAI Codex: jeśli stan początkowy z ośmioma polami kiedykolwiek wykonuje skręty jednego z siedmiu stanów z dziewięcioma polami od skrętu 400 lub wcześniejszego już na zawsze, to w tej chwili obie plansze różnią się co najmniej czterema polami. Dla 9f i 9g co najmniej jedno z tych pól leży w odległości co najwyżej 23 kolumn i 23 wierszy od miejsca startu mrówki w stanie z dziewięcioma polami. Ponadto żaden stan z ośmioma polami nie wykonuje wszystkich skrętów 9f ani 9g od skrętu 92 lub wcześniejszego, niezależnie od długości swojego początku. Nasze programy zgadzają się ze wszystkimi trzema wynikami. To, czy cztery różnice wystarczą później, pozostaje otwarte.",
-          "Henrique Balieiro wziął pierwsze cztery pola ze 164 znanych stanów — trzynaście różnych zestawów — i dodał cztery kolejne na 65,7 miliarda sposobów w podanych tam granicach.",
-          "cyj-hashtag zrobił to samo z pierwszymi czterema polami stanów od 9d do 9g, których nie ma wśród tamtych trzynastu. Wszystkie 3 362 328 530 stanów z ośmioma polami, które mrówka odczytuje do kroku 5 100 wewnątrz kwadratu 64 × 64, trafiają na autostradę.",
-          "cyj-hashtag sprawdził też około 1,57 biliona innych stanów z ośmioma polami i nie znalazł żadnego. Przeszły one jednak przez filtr, który może przeoczyć rozwiązanie."
         ]
       },
       "cover": {
@@ -1512,12 +1512,12 @@
       ]
     },
     "daesaka": {
+      "about": "daesaka na GitHubie",
+      "did": "Napisał sześć artykułów w grudniu 2026 roku, w których sprawdza się całe bloki skrętów naraz. Dowodzą one dokładnych czasów dla mrówki na parkietażach płaszczyzny hiperbolicznej, istnienia grup mrówek wracających do stanu początkowego razem z planszą oraz autostrad pokrewnej mrówki w wymiarze 10 i od 12 wzwyż.",
       "links": [
         "Artykuły na Hexagon",
         "Programy"
-      ],
-      "about": "daesaka na GitHubie",
-      "did": "Napisał sześć artykułów w grudniu 2026 roku, w których sprawdza się całe bloki skrętów naraz. Dowodzą one dokładnych czasów dla mrówki na parkietażach płaszczyzny hiperbolicznej, istnienia grup mrówek wracających do stanu początkowego razem z planszą oraz autostrad pokrewnej mrówki w wymiarze 10 i od 12 wzwyż."
+      ]
     },
     "cyj": {
       "about": "Nazwa na GitHubie",
