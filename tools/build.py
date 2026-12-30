@@ -822,20 +822,21 @@ def links(name="links", tr=None):
 
 # --- locale switcher & hreflang --------------------------------------------------
 
-def locale_url(code, current_locale, default_locale):
+def locale_url(code, current_locale, default_locale, subpath=""):
     """Relative URL from current_locale's page to target locale's page."""
-    prefix = "" if current_locale == default_locale else "../"
-    return f"{prefix}" if code == default_locale else f"{prefix}{code}/"
+    depth = (0 if current_locale == default_locale else 1) + len([p for p in subpath.split("/") if p])
+    prefix = "../" * depth
+    return f"{prefix}{subpath}" if code == default_locale else f"{prefix}{code}/{subpath}"
 
 
-def locale_switcher(tr, locales, default_locale):
+def locale_switcher(tr, locales, default_locale, subpath=""):
     if len(locales) <= 1:
         return ""
     reg = tr.registry["locales"]
     opts = []
     for code in locales:
         meta = reg[code]
-        href = locale_url(code, tr.locale, default_locale)
+        href = locale_url(code, tr.locale, default_locale, subpath)
         sel = " selected" if code == tr.locale else ""
         opts.append(f'<option value="{e(href)}" data-locale="{e(code)}"{sel}>{e(meta["nativeName"])}</option>')
     return (
@@ -863,15 +864,83 @@ def locale_redirect(tr, locales, default_locale):
     )
 
 
-def hreflang_links(tr, locales, default_locale):
+def hreflang_links(tr, locales, default_locale, subpath=""):
     reg = tr.registry["locales"]
     tags = []
     for code in locales:
         hl = reg[code].get("hreflang", code)
-        url = SITE_URL if code == default_locale else f"{SITE_URL}{code}/"
+        url = f"{SITE_URL}{subpath}" if code == default_locale else f"{SITE_URL}{code}/{subpath}"
         tags.append(f'<link rel="alternate" hreflang="{e(hl)}" href="{e(url)}">')
-    tags.append(f'<link rel="alternate" hreflang="x-default" href="{e(SITE_URL)}">')
+    tags.append(f'<link rel="alternate" hreflang="x-default" href="{e(SITE_URL + subpath)}">')
     return "\n".join(tags)
+
+
+def ask_version():
+    ask = SITE / "ask"
+    pages = (".html", ".js", ".css", ".json", ".py")
+    if not ask.exists():
+        return version()
+    return hashlib.sha256(
+        b"".join(f.read_bytes() for f in sorted(ask.iterdir()) if f.suffix in pages) + version().encode()
+    ).hexdigest()[:10]
+
+
+def ask_page(tr=None, locales=None, default_locale="en", asset_prefix=""):
+    tr = _tr(tr)
+    locales = locales or [tr.locale]
+    is_root = tr.locale == default_locale
+    ask_asset_prefix = "../" + asset_prefix
+    ask_prefix = "" if is_root else "../../ask/"
+    canonical = f"{SITE_URL}ask/" if is_root else f"{SITE_URL}{tr.locale}/ask/"
+    tr_params = {"ask_prefix": ask_prefix}
+    cell = lambda val, steps: tr.t("ask.table_after", val=val, steps=tr.num(steps))
+    fields = {
+        "html_lang": tr.html_lang,
+        "dir": tr.direction,
+        "asset_prefix": ask_asset_prefix,
+        "ask_prefix": ask_prefix,
+        "canonical_url": canonical,
+        "hreflang_links": hreflang_links(tr, locales, default_locale, subpath="ask/"),
+        "locale_switcher": locale_switcher(tr, locales, default_locale, subpath="ask/"),
+        "row_0_0": cell("0", 2912),
+        "row_0_1": cell("1", 12988),
+        "row_0_end": cell("(2, 2)", 66),
+        "row_1_0": cell("2", 12244),
+        "row_1_1": cell("0", 10852),
+        "row_1_end": cell("(−2, 2)", 577),
+        "row_2_0": cell("1", 11596),
+        "row_2_1": cell("2", 2912),
+        "row_2_end": cell("(2, −2)", 5693),
+    }
+    raw = {"hreflang_links", "locale_switcher"}
+    text = (SITE / "ask/index.html").read_text(encoding="utf-8")
+    text = T_TAG_RE.sub(
+        lambda m: tr.t(m.group(2), **tr_params) if m.group(1) == "tr" else tr.te(m.group(2), **tr_params),
+        text,
+    )
+    for key, value in fields.items():
+        text = text.replace("{{" + key + "}}", str(value) if key in raw else e(value))
+    bundle = {
+        "locale": tr.html_lang,
+        "messages": {
+            "play": tr.t("js.play"),
+            "pause": tr.t("js.pause"),
+            "step": tr.t("ask.js_step"),
+            "no_answer": tr.t("ask.js_no_answer"),
+            "way_0": tr.t("ask.js_way_0"),
+            "way_1": tr.t("ask.js_way_1"),
+            "way_2": tr.t("ask.js_way_2"),
+            "verdict_exact": tr.t("ask.js_verdict_exact"),
+            "verdict_rem": tr.t("ask.js_verdict_rem"),
+        },
+    }
+    text = text.replace("{{ask_i18n_json}}", json.dumps(bundle, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
+    assert "{{" not in text, text[text.index("{{"):][:60]
+    ver, mark = version(), ask_version()
+    text = text.replace(f'"{ask_asset_prefix}site.css"', f'"{ask_asset_prefix}site.css?v={ver}"')
+    text = text.replace(f'"{ask_prefix}ask.css"', f'"{ask_prefix}ask.css?v={mark}"')
+    text = text.replace(f'"{ask_prefix}ask.js"', f'"{ask_prefix}ask.js?v={mark}"')
+    return text
 
 
 # --- output ------------------------------------------------------------------------
@@ -972,6 +1041,12 @@ def _write_locale(locale_out, tr, private, locales, default_locale, asset_prefix
         page(boards, people, private, tr=tr, locales=locales, default_locale=default_locale, asset_prefix=asset_prefix),
         encoding="utf-8",
     )
+    if (SITE / "ask/index.html").exists():
+        (locale_out / "ask").mkdir(parents=True, exist_ok=True)
+        (locale_out / "ask/index.html").write_text(
+            ask_page(tr=tr, locales=locales, default_locale=default_locale, asset_prefix=asset_prefix),
+            encoding="utf-8",
+        )
     (locale_out / "data").mkdir(parents=True, exist_ok=True)
     for name, data in (("results.json", proved(boards, tr)), ("open.json", asked(boards, tr))):
         (locale_out / "data" / name).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -1020,6 +1095,15 @@ def write(out, private, locale=None, default_locale=None):
             re.sub(r"'(\./[a-z0-9_]+\.js)'", rf"'\1?v={ver}'", f.read_text(encoding="utf-8")),
             encoding="utf-8",
         )
+    if (SITE / "ask").exists():
+        ask, mark = SITE / "ask", ask_version()
+        (out / "ask").mkdir(exist_ok=True)
+        for f in ask.iterdir():
+            if f.suffix not in (".js", ".css", ".json", ".py"):
+                continue
+            text = re.sub(r"'(\.\./js/[a-z0-9_]+\.js)'", rf"'\1?v={ver}'", f.read_text(encoding="utf-8"))
+            text = text.replace("'boards.json'", f"'boards.json?v={mark}'")
+            (out / "ask" / f.name).write_text(text, encoding="utf-8")
     for sub in ("data/boards", "data/certificates", "img", "media"):
         (out / sub).mkdir(parents=True, exist_ok=True)
 

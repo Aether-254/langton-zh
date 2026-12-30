@@ -13,9 +13,8 @@ from ant import walk  # noqa: E402
 
 PEOPLE = {p["id"]: p for p in json.loads((ROOT / "data/people.json").read_text())["people"]}
 BOARDS = [b for b in json.loads((ROOT / "data/boards.json").read_text())["boards"] if b["visibility"] == "public"]
-LOCAL = re.compile(r"#[a-z]+|sizes/(proof/)?|lean/(#p=library,[a-z-]+)?")
-PLACES = ({"few-squares/four.pdf", "few-squares/four-short.pdf"}
-          | {f"#proved-{r['id']}" for t in json.loads((ROOT / "data/results.json").read_text())["topics"] for r in t["results"]}
+LOCAL = re.compile(r"#[a-z]+|sizes/(proof/)?|lean/(#p=library,[a-z-]+)?|ask/")
+PLACES = ({"few-squares/four.pdf", "few-squares/four-short.pdf"} | {f"#proved-{r['id']}" for t in json.loads((ROOT / "data/results.json").read_text())["topics"] for r in t["results"]}
           | {f"#open-{q['id']}" for q in json.loads((ROOT / "data/open.json").read_text())["open"]})
 
 
@@ -37,6 +36,10 @@ class Lists(unittest.TestCase):
                 self.assertRegex(r["when"], r"^\d{4}(-\d\d(-\d\d)?)?$")
                 self.assertTrue(r["says"].endswith("."))
                 self.links(r["links"])
+        page = build.results(BOARDS, PEOPLE)
+        for old in [w for r in rows for w in r.get("was", [])]:   # merged entries: old links from the thread must still arrive
+            self.assertNotIn(old, {r["id"] for r in rows})
+            self.assertEqual(page.count(f'id="proved-{old}"'), 1)
 
     def test_questions(self):
         data = build.asked(BOARDS)
@@ -50,6 +53,33 @@ class Lists(unittest.TestCase):
                 self.links(q["links"])
         for q in data["settled"]:
             self.links([q["link"]])
+
+    def test_front_page(self):
+        data, rows = json.loads((ROOT / "data/front.json").read_text()), {r["id"]: r for t in build.proved(BOARDS)["topics"] for r in t["results"]}
+        self.assertEqual(data["record"], min(b["count"] for b in BOARDS))
+        self.assertEqual([r["when"] for r in data["new"]], sorted((r["when"] for r in data["new"]), reverse=True))
+        for r in data["new"] + data["main"]:
+            with self.subTest(r["says"]):
+                self.assertLessEqual(set(r["by"]), set(PEOPLE))
+                self.assertTrue(r["link"] in PLACES | {"#busy", "#first", "lean/", "ask/"} | {f"#{b['id']}" for b in BOARDS}, r["link"])
+        self.assertTrue(all(rows[r["link"][8:]].get("top") for r in data["main"] if r["link"].startswith("#proved-")))
+        shown = build.front(BOARDS, PEOPLE)
+        self.assertEqual(shown["asked"].count("<li>"), len(build.asked(BOARDS)["open"]))
+        low = data["record"] - 1
+        new = next(b for b in BOARDS if b["count"] == low + 1) | {"id": str(low), "count": low, "credit": "Somebody", "published": "2027-01-01T00:00:00Z"}
+        self.assertIn(f"{build.words(low)} black squares are enough: a new record.", build.front([*BOARDS, new], PEOPLE)["new"])
+        self.assertIn(f'href="#{low}"', build.front([*BOARDS, new], PEOPLE)["new"])
+
+    def test_archive_has_every_result(self):
+        page = build.history(BOARDS, PEOPLE)
+        for t in build.proved(BOARDS)["topics"]:
+            for r in t["results"]:
+                self.assertEqual(page.count(f'href="#proved-{r["id"]}"'), 1)
+
+    def test_every_link_inside_the_page_arrives(self):
+        page = build.page(build.load(False), PEOPLE, False)
+        ids = set(re.findall(r'\bid="?([^\s">]+)', page)) | {b["id"] for b in BOARDS} | {str(r["count"]) for r in build.firsts(BOARDS)}
+        self.assertEqual({h for h in re.findall(r'href="#([^"]+)"', page) if h not in ids}, set())
 
     def test_mentions_and_links(self):
         for name in ("mentions", "links"):
@@ -68,7 +98,7 @@ class Lists(unittest.TestCase):
         row = build.proved([*BOARDS, new])["topics"][0]["results"][1]
         self.assertEqual((row["says"], row["also"], row["how"]), (f"{build.words(low)} black squares are enough.", "Somebody", "program"))
         first = build.asked([*BOARDS, new])["open"][0]
-        self.assertRegex(first["known"], rf"between \d+ and {low}")
+        self.assertIn(f"between 5 and {low}", first["known"])
         self.assertIn(f"{low - 1} or fewer", first["settle"])
 
 

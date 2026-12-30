@@ -122,6 +122,20 @@ class I18nCoreTests(unittest.TestCase):
             en_first = json.loads((out / "en/data/firsts/13.json").read_text(encoding="utf-8"))
             self.assertEqual(en_first["heading_name"], "north")
 
+            # Localized /ask/ pages generated for every locale
+            for rel, lang_attr, css_ref in (
+                ("ask/index.html", 'lang="zh-CN"', 'href="../site.css?v='),
+                ("en/ask/index.html", 'lang="en"', 'href="../../site.css?v='),
+                ("ja/ask/index.html", 'lang="ja"', 'href="../../site.css?v='),
+                ("pl/ask/index.html", 'lang="pl"', 'href="../../site.css?v='),
+            ):
+                ask_html = (out / rel).read_text(encoding="utf-8")
+                self.assertIn(lang_attr, ask_html)
+                self.assertIn(css_ref, ask_html)
+                self.assertNotIn("{{", ask_html)
+                self.assertIn("data-locale-switch", ask_html)
+                self.assertIn('id="ask-i18n"', ask_html)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="{{html_lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{t:ask.meta_title}}</title>
+<meta name="description" content="{{t:ask.meta_description}}">
+<meta name="theme-color" content="#005b8c">
+<link rel="icon" href="{{asset_prefix}}mark.svg" type="image/svg+xml">
+<link rel="canonical" href="{{canonical_url}}">
+{{hreflang_links}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&amp;display=swap">
+<link rel="stylesheet" href="{{asset_prefix}}site.css">
+<link rel="stylesheet" href="{{ask_prefix}}ask.css">
+<script>document.documentElement.className = 'js'</script>
+<script type="application/json" id="ask-i18n">{{ask_i18n_json}}</script>
+<script type="module" src="{{ask_prefix}}ask.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><img src="{{asset_prefix}}mark.svg" alt="" width="36" height="36">{{t:common.brand}}</a>
+  <nav aria-label="{{t:ask.nav_aria}}"><a href="#divide">{{t:ask.nav_divide}}</a><a href="#check">{{t:ask.nav_check}}</a>{{locale_switcher}}</nav>
+</header>
+<main>
+<section class="opening">
+  <h1>{{t:ask.h1}}</h1>
+  <p>{{t:ask.intro_1}}</p>
+  <p>{{t:ask.intro_2}}</p>
+</section>
+
+<section id="divide" class="question">
+  <div class="words">
+    <h2>{{t:ask.divide_heading}}</h2>
+    <p>{{t:ask.divide_p1}}</p>
+    <p>{{t:ask.divide_p2}}</p>
+    <p class="choose number"><label for="n">{{t:ask.choose_label}}</label><input type="number" id="n" min="1" max="2047" value="11" inputmode="numeric"><button id="n-any">{{t:ask.choose_any}}</button></p>
+    <p class="hint" id="n-hint" hidden>{{t:ask.choose_hint}}</p>
+    <ol id="n-digits" aria-label="{{t:ask.digits_aria}}"></ol>
+    <ul class="exits" aria-label="{{t:ask.exits_aria}}">
+      <li data-r="1"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M30 34V20Q30 14 24 14H12M18 7l-8 7 8 7"/></svg><b>{{t:ask.exit_1_dir}}</b>{{t:ask.exit_1_label}}</li>
+      <li data-r="0"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 35V8M12 15l8-8 8 8"/></svg><b>{{t:ask.exit_0_dir}}</b>{{t:ask.exit_0_label}}</li>
+      <li data-r="2"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 34V20Q10 14 16 14H28M22 7l8 7-8 7"/></svg><b>{{t:ask.exit_2_dir}}</b>{{t:ask.exit_2_label}}</li>
+    </ul>
+  </div>
+  <div class="view">
+    <div class="stage"><canvas id="n-board" class="walk" role="img" aria-label="{{t:ask.board_aria}}"></canvas><p class="verdict" id="n-verdict" hidden></p></div>
+    <div class="deck"><button class="go" id="n-play" aria-pressed="false">{{t:viewer.play}}</button><button id="n-jump">{{t:ask.jump}}</button><span class="time" id="n-time"></span></div>
+  </div>
+
+  <details class="why">
+    <summary><span>{{t:ask.why_summary}}</span></summary>
+    <div class="proof">
+      <div>
+        <p>{{tr:ask.why_p1}}</p>
+        <div class="wide"><table>
+          <thead><tr><th scope="col">{{t:ask.table_so_far}}</th><th scope="col">{{t:ask.table_place}}</th><th scope="col">{{t:ask.table_digit_0}}</th><th scope="col">{{t:ask.table_digit_1}}</th><th scope="col">{{t:ask.table_no_digit}}</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0</th><td>(83, 78)</td><td>{{row_0_0}}</td><td>{{row_0_1}}</td><td>{{row_0_end}}</td></tr>
+            <tr><th scope="row">1</th><td>(129, 64)</td><td>{{row_1_0}}</td><td>{{row_1_1}}</td><td>{{row_1_end}}</td></tr>
+            <tr><th scope="row">2</th><td>(161, 32)</td><td>{{row_2_0}}</td><td>{{row_2_1}}</td><td>{{row_2_end}}</td></tr>
+          </tbody>
+        </table></div>
+        <p>{{t:ask.why_p2}}</p>
+      </div>
+      <div>
+        <p>{{tr:ask.why_p3}}</p>
+        <p>{{tr:ask.why_p4}}</p>
+        <p>{{t:ask.why_p5}}</p>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section id="check" class="end">
+  <h2>{{t:ask.check_heading}}</h2>
+  <p>{{t:ask.check_intro}}</p>
+  <ul>
+    <li>{{tr:ask.check_li1}}</li>
+    <li>{{tr:ask.check_li2}}</li>
+    <li>{{t:ask.check_li3}}</li>
+    <li>{{tr:ask.check_li4}}</li>
+    <li>{{tr:ask.check_li5}}</li>
+    <li>{{tr:ask.check_li6}}</li>
+  </ul>
+</section>
+</main>
+<footer>
+  <p>{{tr:ask.footer}}</p>
+</footer>
+</body>
+</html>
