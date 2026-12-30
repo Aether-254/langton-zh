@@ -37,7 +37,11 @@
     "people": "研究者",
     "mentions": "提及",
     "updates": "最新动态",
-    "links": "相关链接"
+    "links": "相关链接",
+    "home": "概览",
+    "starts": "初始构型",
+    "results": "已证明结果",
+    "archive": "归档"
   },
   "flag": {
     "lead_found": "最近一次自动巡检发现了一个含 <b id=\"flagcount\"></b> 个黑格且通过验证的初始构型，尚未经过人工复核。<a href=\"#updates\">查看线索</a>"
@@ -53,7 +57,8 @@
     "first_heading": "首个无高速公路初始构型",
     "smallest_heading": "此后的最小初始构型",
     "plate_first": "首个",
-    "plate_record": "纪录"
+    "plate_record": "纪录",
+    "all_starts": "全部初始构型，按黑格数排列"
   },
   "viewer": {
     "neighbours_aria": "相邻黑格数",
@@ -116,7 +121,8 @@
     "copy": "复制",
     "file_picture": "图片",
     "file_video": "视频",
-    "all_numbers": "全部数量"
+    "all_numbers": "全部数量",
+    "fold_hint": "发现经过、证明与坐标"
   },
   "every": {
     "heading": "从 12 起的每个整数都有解",
@@ -135,7 +141,10 @@
     "climbboard_aria": "所选时刻对应的棋盘",
     "slider_label": "选择黑格数量",
     "figcaption": "从左到右为倒退步数。",
-    "watch_button": "从此处观看蚂蚁运行"
+    "watch_button": "从此处观看蚂蚁运行",
+    "heading_9": "从 9 起的每个整数都有解",
+    "fold_hint": "为何每个整数均有解（Lean 形式化证明）",
+    "credit_9": "由 Bartosz Naskręcki 借助 OpenAI Codex 于 2026 年 12 月 24 日基于 Cai 的结果完成证明，并已在 Lean 4 中完成验证（仅依赖三条标准公理）。此后 offroad-ant 发现了 11 格与 10 格构型，本站搜索又发现了 <a href=\"#9\">9</a> 格构型。因此从 9 起的每个整数均有解，<a href=\"{asset_prefix}lean/#p=library,every\">Lean 函数库以一条定理统一证明了这一点</a>。少于 9 格的情形尚无定论，<a href=\"#open-smallest\">最小黑格数仍是开放问题</a>。"
   },
   "first": {
     "heading": "每个黑格数量的首个初始构型",
@@ -191,7 +200,12 @@
     "title_announced": "{n} 格构型（{name} 宣布）",
     "title_by": "{name} 的 {n} 格构型",
     "what_counts": "<b>收录标准。</b>单条轨迹本身会经过许多不同的黑格数量。将 Peiyuan Cai 的 12 格构型倒退运行，就能经过 12 至 741 的每一个整数，<a href=\"{asset_prefix}sizes/\">专门的页面展示了全部这些棋盘</a>。因此对于空缺位置，我们构造了拥有独立轨迹的构型：在其前后整条轨迹中，黑格数从不低于初始值，且删去任意一格都会回到高速公路。他人发布的构型按其发帖或提交的 UTC 时间原样收录。表中的每个棋盘均已通过两套独立程序验证。<a href=\"{asset_prefix}data/firsts.json\">下载全部 JSON 数据</a>",
-    "earlier_note": "知道更早的发现？<a href=\"{repo}/issues/new\">告诉我们</a>，该位置将归属其发现者。"
+    "earlier_note": "知道更早的发现？<a href=\"{repo}/issues/new\">告诉我们</a>，该位置将归属其发现者。",
+    "starts_heading": "永不形成高速公路的初始构型",
+    "always_highway_4": "<b>必然进入高速公路。</b>1 个黑格由 Hao Ke 证明，2 个由 imfinn 证明，3 个由 Qunxing 证明，4 个在本站完成证明（<a href=\"#proved-upfour\">论文与程序</a>）。",
+    "from_best_up": "<b>从 {best} 起。</b>每个整数都存在永不形成高速公路的初始构型。<a href=\"#first\">查看每个数量的首个构型</a>",
+    "free_body_5": "目前尚未有人公开发布 5 至 {max_free} 个黑格且避开高速公路的初始构型，也尚无不存在性证明。只要您找到一个，这个位置就会冠上您的名字。",
+    "free_hints_5": "两条线索：它与蚂蚁一起放不进 5 × 5 的正方形内（{proof_link}）。不超过 6 个黑格时，放不进以蚂蚁为中心的 13 × 13 方框；7 或 8 个黑格放不进 11 × 11 方框（{counts_link}）。"
   },
   "proved": {
     "heading": "已证明结果",
@@ -212,7 +226,10 @@
     "auto_record_says": "{words} 个黑格即足够。",
     "auto_record_source": "来源",
     "note_marks": "<b>Lean</b> 是定理证明助手，已逐行验证整份证明。“含编译代码求值”表示部分长计算在其小型受信任内核之外执行。<b>程序</b> 表示面向人类撰写的论证，其中有限部分由程序核验，<a href=\"#proof\">例如此处所示</a>。<b>纸面</b> 表示面向人类撰写的纯文本论证。日期以论文、帖子或代码提交时间为准。",
-    "note_missing": "您的成果遗漏了，或者信息有误？<a href=\"{thread}\">请在讨论帖中告诉我们</a>。<a href=\"data/results.json\">JSON 格式列表</a>"
+    "note_missing": "您的成果遗漏了，或者信息有误？<a href=\"{thread}\">请在讨论帖中告诉我们</a>。<a href=\"data/results.json\">JSON 格式列表</a>",
+    "filter_main": "主要成果 {n}",
+    "more": "展开详情",
+    "note_missing_criteria": "回答了开放问题、带来新方法或刷新已有数字的成果会被收录于此（可直接由已有条目推出的不再单列）。您的成果遗漏了或信息有误？<a href=\"{thread}\">请在讨论帖中告诉我们</a>。<a href=\"data/results.json\">JSON 格式列表</a>"
   },
   "open": {
     "heading": "开放问题",
@@ -226,7 +243,8 @@
     "invite_body": "关于兰顿蚂蚁还有什么让你困惑？你知道其中某个问题的答案，或者正在研究它吗？在社区告诉大家，你的名字也会列在旁边。",
     "invite_cta": "前往 GitHub 讨论帖",
     "settled_heading": "已解决",
-    "json_link": "JSON 格式问题列表"
+    "json_link": "JSON 格式问题列表",
+    "tried": "已尝试方向"
   },
   "busy": {
     "heading": "忙碌蚂蚁",
@@ -247,7 +265,12 @@
     "title_open": "尚未确定，目前最佳。构型由 {by} 发现，{date}",
     "note": "点击数字即可观看对应构型。不带符号的数字是最终值：全部构型已穷举，或已有证明。带 ≥ 的数字是目前最佳结果，该位置仍然开放。{places} 个位置中已有 {final} 个确定最终值。",
     "counting": "正在穷举：{list}。",
-    "counting_by": "{places}（{who}）"
+    "counting_by": "{places}（{who}）",
+    "theorem": "J(n, R) 表示在所有最终进入高速公路、至多包含 n 个黑格且每个黑格沿行与列距蚂蚁均不超过 R 格的初始构型中，进入高速公路前的最大步数。",
+    "box_note": "也就是说，所有黑格位于以蚂蚁为中心的 (2R + 1) × (2R + 1) 方框内（蚂蚁脚下的方格也可为黑）。从全白网格出发，高速公路在第 9,977 步开始。",
+    "qunxing_note": "Qunxing 已对至多 3 个黑格的所有构型完成分类，在远处这些数字像钟表一样规律增长：1 个黑格从 R = 375 起每增加 2 行多 208 步（蚂蚁沿高速公路跑出、撞上黑格后折返）；2 个黑格从 R = 1,843 起每 2 行多 520 步；3 个黑格从 R = 1,089 起每 46 行多 33,580 步。4 个黑格的规律尚无人知晓。",
+    "submit_note": "想占据表中一席？把你的坐标发到开放讨论帖中（蚂蚁位于 0,0 朝北，例如 <code>4: 2,2 -3,1 -3,0 -2,-4</code>）。可先用浏览器<a href=\"#check\">在线检验</a>，随后我们会用<a href=\"{repo}/blob/main/tools/highway.py\">验证程序</a>确认步数并署名发现者。完整穷举计数与慢速构型同样受欢迎，因为只有完整计数才能让数字最终定格。从 9 个黑格起，部分构型永不进入高速公路而永远螺旋，这类构型不计入此表（螺旋究竟从哪一步算开始？也欢迎提出好定义）。",
+    "files_note": "<a href=\"{asset_prefix}data/busy.json\">全部构型与计数 (JSON)</a>、<a href=\"{repo}/blob/main/tools/busy.cpp\">精简计数程序</a>、<a href=\"{repo}/tree/main/tools/busy-count\">显卡高速穷举程序及数据与校验</a>"
   },
   "check": {
     "heading": "检验你自己的初始构型",
@@ -263,7 +286,8 @@
   "race": {
     "title": "{days} 天内从 {start} 格降至 {best} 格",
     "intro": "下方每个小方块代表已发布构型中的一个黑格。每一行都链接至原始来源，灰色行表示发布时未刷新纪录。",
-    "note": "时间以发帖或提交的 UTC 时间为准。超过 100 格的构型按作者报告的数字列出；首个反例及 100 格以下的所有构型均已由我们亲自核验。"
+    "note": "时间以发帖或提交的 UTC 时间为准。超过 100 格的构型按作者报告的数字列出；首个反例及 100 格以下的所有构型均已由我们亲自核验。",
+    "fold_hint": "2026 年 12 月逐个构型的纪录演变"
   },
   "compare": {
     "heading": "初始构型对比",
@@ -280,7 +304,8 @@
     "checked_paper": "论文",
     "checked_lean": "Lean",
     "checked_lean_reported": "Lean（作者报告）",
-    "note": "一个“双圈”指螺旋绕行两周。“可删去格数”指可以逐一移除而不导致蚂蚁回到高速公路的初始黑格数量。"
+    "note": "一个“双圈”指螺旋绕行两周。“可删去格数”指可以逐一移除而不导致蚂蚁回到高速公路的初始黑格数量。",
+    "fold_hint": "最小构型的包围盒、模式、增速与验证方式"
   },
   "ten": {
     "intro": "前两个由 offroad-ant 发现；其余 17 个由 Henrique Balieiro 发现，其中 14 个在前两个公布之前就已找到。全部 19 个构型中，蚂蚁最先遇到的三个黑格都相同，最终演化出几种不同的螺旋结构。我们已逐一证明它们永不形成高速公路。点击缩略图即可观看。"
@@ -323,7 +348,8 @@
   "mentions": {
     "heading": "谁提到了本页",
     "intro": "以下是复制、使用或提及原页面的翻译、文章、论文与项目，截至 {mentions_read}。程序和数据均可自由使用，欢迎复制与翻译。有遗漏？<a href=\"{thread}\">请在开放讨论帖中告诉我们</a>。我们无法搜索 X 上的帖子，如有请直接告知。",
-    "json_link": "JSON 格式列表"
+    "json_link": "JSON 格式列表",
+    "fold_hint": "译本、文章、论文与相关项目"
   },
   "updates": {
     "heading": "最新动态",
@@ -335,10 +361,12 @@
     "where_looks": "自动巡检来源",
     "col_source": "来源",
     "col_items": "条目数",
-    "col_last_sweep": "上次巡检"
+    "col_last_sweep": "上次巡检",
+    "fold_hint": "自动程序每两小时巡检一次新构型"
   },
   "links": {
-    "heading": "相关链接"
+    "heading": "相关链接",
+    "fold_hint": "关于兰顿蚂蚁的论文、程序与视频"
   },
   "footer": {
     "credit": "原页面由 <a href=\"https://x.com/nasqret\">Bartosz Naskręcki</a> 维护，借助 Claude Code 构建；本地化由 <a href=\"https://github.com/Aether-254\">Aether_254</a> 维护，借助 AGY 构建。每个初始构型均归其发现者所有（署名见上）。所有配图均由坐标直接绘制。",
@@ -406,6 +434,46 @@
     "your_start": "您的构型",
     "count_error": "开头标注的数量是 {said}，但列表中有 {n} 个不同的方格。",
     "busy_verdict_final": "高速公路从第 {step} 步开始，J({rows}, {far}) 恰好等于这个数。{source}。",
-    "busy_verdict_open": "高速公路从第 {step} 步开始，J({rows}, {far}) 至少为这个数。{source}。"
+    "busy_verdict_open": "高速公路从第 {step} 步开始，J({rows}, {far}) 至少为这个数。{source}。",
+    "thumb_verdict": "第 {index} 个构型。第 {settles} 步进入稳定模式。",
+    "count_mismatch": "前面写的数量是 {count}，但列表中共有 {actual} 个互不相同的黑格。"
+  },
+  "home": {
+    "standing_heading": "最少需要多少个黑格？",
+    "new_heading": "最新进展",
+    "new_note": "<a href=\"#archive\">按日期查看全部记录</a>。上次网络巡检：<span class=\"swept\">加载中</span>。",
+    "main_heading": "核心已知结论",
+    "all_results": "查看全部 {n} 项成果及各自验证方式",
+    "asked_heading": "尚未解决的问题",
+    "asked_note": "任选一个开启你的探索。<a href=\"{thread}\">GitHub 开放讨论帖</a>是大家交流的聚集地。",
+    "tools_heading": "研究工具",
+    "tools_intro": "这些都是我们自己使用的免费工具，不仅适用于兰顿蚂蚁，也适用于任意数学研究问题。",
+    "new_record_says": "{words} 个黑格即足够：新纪录。"
+  },
+  "library": {
+    "door": "Lean 函数库",
+    "read_proofs": "对照 Lean 代码阅读核心证明",
+    "contribute": "贡献指南：每项提交均需先通过严格审查",
+    "tool_name": "LangtonAnt（Lean 函数库）",
+    "tool_desc": "关于兰顿蚂蚁的定义、结论与完整形式化证明，可直接用于你自己的 Lean 项目，并配有逐步讲解页面。所有贡献均需经过严格审查。"
+  },
+  "starts_lists": {
+    "fold_hint": "点击缩略图即可观看",
+    "ten_intro": "前 2 个由 offroad-ant 发现；接下来的 17 个由 Henrique Balieiro 发现（其中 14 个在前两者公开前便已找到），这 19 个构型中蚂蚁最先遇到相同的 3 个黑格并进入几种不同螺旋；最后 2 个由 blueprint202609 发现，开局方式不同。我们已逐一证明它们永不形成高速公路。点击缩略图即可观看。",
+    "eleven_intro": "全部由 offroad-ant 发现。前 11 个与最早的两个 10 格构型共享 8 个黑格；后 4 个开局不同，其中 3 个最终进入留下更少黑格的螺旋。我们已逐一证明它们永不形成高速公路。点击缩略图即可观看。"
+  },
+  "archive": {
+    "heading": "归档",
+    "intro": "本页收录的全部成果以及每个黑格数最早公开发布的初始构型，按最新日期倒序排列。日期以论文、帖子或代码提交为准。",
+    "count_results": {
+      "one": "{n} 项成果",
+      "other": "{n} 项成果"
+    },
+    "count_starts": {
+      "one": "{n} 个构型",
+      "other": "{n} 个构型"
+    },
+    "first_with": "首个 {numbers} 格构型",
+    "before_date": "{date}之前"
   }
 }

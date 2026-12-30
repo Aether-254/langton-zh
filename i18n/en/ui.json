@@ -37,7 +37,11 @@
     "people": "People",
     "mentions": "Mentions",
     "updates": "Updates",
-    "links": "Links"
+    "links": "Links",
+    "home": "Overview",
+    "starts": "Starts",
+    "results": "Results",
+    "archive": "Archive"
   },
   "flag": {
     "lead_found": "The latest sweep found a start with <b id=\"flagcount\"></b> black squares that passes our check. Nobody has reviewed it yet. <a href=\"#updates\">See the lead</a>"
@@ -53,7 +57,8 @@
     "first_heading": "First start without a highway",
     "smallest_heading": "Smallest starts since",
     "plate_first": "The first",
-    "plate_record": "Record"
+    "plate_record": "Record",
+    "all_starts": "All starts, number by number"
   },
   "viewer": {
     "neighbours_aria": "Neighbouring numbers of squares",
@@ -116,7 +121,8 @@
     "copy": "Copy",
     "file_picture": "Picture",
     "file_video": "Video",
-    "all_numbers": "All numbers"
+    "all_numbers": "All numbers",
+    "fold_hint": "its story, its proof and its coordinates"
   },
   "every": {
     "heading": "Every number from 12 up works",
@@ -135,7 +141,10 @@
     "climbboard_aria": "The board at the chosen moment",
     "slider_label": "Choose the number of black squares",
     "figcaption": "Steps back from the start, left to right.",
-    "watch_button": "Watch the ant from here"
+    "watch_button": "Watch the ant from here",
+    "heading_9": "Every number from 9 up works",
+    "fold_hint": "why every number works, proved in Lean",
+    "credit_9": "Proved by Bartosz Naskręcki with OpenAI’s Codex on 24 December 2026, starting from Cai’s result. The whole proof is checked in Lean 4, down to its three standard axioms. Since then offroad-ant has found starts with 11 and 10 squares, and a search for this page one with <a href=\"#9\">9</a>. So every number from 9 up works, and <a href=\"{asset_prefix}lean/#p=library,every\">the Lean library proves this in one theorem</a>. It says nothing about fewer than 9. <a href=\"#open-smallest\">How low it goes is open</a>."
   },
   "first": {
     "heading": "The first start for each number of squares",
@@ -191,7 +200,12 @@
     "title_announced": "{n} squares, announced by {name}",
     "title_by": "{n} squares by {name}",
     "what_counts": "<b>What counts.</b> A single walk passes through many numbers of black squares. Run backwards, the 12 squares of Peiyuan Cai pass through every number from 12 to 741, and <a href=\"{asset_prefix}sizes/\">a page of its own shows all of these boards</a>. So for the empty places we built starts with a walk of their own: on the whole walk, before and after, no board has fewer black squares, and if you remove any single square the highway comes back. Other people’s starts are shown as they published them, at the time of the post or commit, in UTC. We proved every board in this table with two programs. <a href=\"{asset_prefix}data/firsts.json\">All of them as JSON</a>",
-    "earlier_note": "Do you know an earlier one? <a href=\"{repo}/issues/new\">Tell us</a> and the place goes to its finder."
+    "earlier_note": "Do you know an earlier one? <a href=\"{repo}/issues/new\">Tell us</a> and the place goes to its finder.",
+    "starts_heading": "Starts that never build a highway",
+    "always_highway_4": "<b>Always a highway.</b> Proved for one black square by Hao Ke, for two by imfinn, for three by Qunxing and for four on this page (<a href=\"#proved-upfour\">article and programs</a>).",
+    "from_best_up": "<b>From {best} up.</b> Every number has a start that never builds a highway. <a href=\"#first\">See the first one for each number</a>",
+    "free_body_5": "Nobody has published a start with 5 to {max_free} black squares that avoids the highway, or a proof that there is none. Find one and the place carries your name.",
+    "free_hints_5": "Two hints: it does not fit into a 5 × 5 square together with the ant ({proof_link}). With six squares or fewer, it does not fit into the 13 × 13 box around the ant, and with seven or eight not into the 11 × 11 box ({counts_link})."
   },
   "proved": {
     "heading": "What is proved",
@@ -212,7 +226,10 @@
     "auto_record_says": "{words} black squares are enough.",
     "auto_record_source": "Source",
     "note_marks": "<b>Lean</b> is a proof assistant: it checked every step of the whole proof. “With compiled code” means that long computations ran outside its small trusted core. <b>Program</b> means an argument written for people, with a finite part that a program checks, <a href=\"#proof\">for example like this</a>. <b>On paper</b> means an argument written for people. Dates are those of the paper, post or commit.",
-    "note_missing": "Is your result missing, or is something wrong? <a href=\"{thread}\">Tell us in the open thread</a>. <a href=\"data/results.json\">The list as JSON</a>"
+    "note_missing": "Is your result missing, or is something wrong? <a href=\"{thread}\">Tell us in the open thread</a>. <a href=\"data/results.json\">The list as JSON</a>",
+    "filter_main": "Main results {n}",
+    "more": "More",
+    "note_missing_criteria": "A result gets an entry here if it answers an open question, brings a new method or beats a listed number, and not if it follows directly from what is already listed. Is your result missing, or is something wrong? <a href=\"{thread}\">Tell us in the open thread</a>. <a href=\"data/results.json\">The list as JSON</a>"
   },
   "open": {
     "heading": "What is open",
@@ -226,7 +243,8 @@
     "invite_body": "What puzzles you about the ant? Do you know the answer to one of these questions, or are you working on one? Tell the others, and your name goes next to it.",
     "invite_cta": "Open thread on GitHub",
     "settled_heading": "Settled",
-    "json_link": "The questions as JSON"
+    "json_link": "The questions as JSON",
+    "tried": "Tried"
   },
   "busy": {
     "heading": "The busy ant",
@@ -247,7 +265,12 @@
     "title_open": "Open, the best so far. Start by {by}, {date}",
     "note": "Click a number to watch that start. A plain number is final: every start has been counted, or there is a proof. A number with ≥ is the best so far, and its place is open. {final} of {places} places are final.",
     "counting": " Being counted now: {list}.",
-    "counting_by": "{places} by {who}"
+    "counting_by": "{places} by {who}",
+    "theorem": "J(n, R) is the largest number of steps before the highway begins, over all starts that reach the highway and have at most n black squares, none of them more than R rows or columns away from the ant.",
+    "box_note": "So the squares lie in a box of 2R + 1 rows and columns with the ant in the middle, and the ant’s own square may be black, too. From the empty grid the highway begins at step 9,977.",
+    "qunxing_note": "Qunxing has classified all starts with up to three squares, and far out these numbers grow like clockwork. With one square it is 208 steps for every two rows, from R = 375 on: the ant runs out on the highway, meets the square and has to come back. With two squares it is 520 steps for every two rows, from R = 1,843 on, and with three 33,580 steps for every 46 rows, from R = 1,089 on. For four squares nobody knows the law.",
+    "submit_note": "Would you like to take a place? Post your squares in the open thread, the ant on 0,0 facing north, for example <code>4: 2,2 -3,1 -3,0 -2,-4</code>. Your browser can <a href=\"#check\">check it first</a>. We then prove the number with <a href=\"{repo}/blob/main/tools/highway.py\">this program</a>, and the place goes to its finder. Complete counts are as welcome as slow starts, because only they make a number final. From nine squares on, some starts never reach the highway and spiral for ever. Those do not count here. At which step does such a spiral begin? A good definition is welcome, too.",
+    "files_note": "<a href=\"{asset_prefix}data/busy.json\">All starts and counts as JSON</a>, <a href=\"{repo}/blob/main/tools/busy.cpp\">a small program that counts</a>, <a href=\"{repo}/tree/main/tools/busy-count\">a fast one for graphics cards, with its tables and checks</a>"
   },
   "check": {
     "heading": "Check a start of your own",
@@ -263,7 +286,8 @@
   "race": {
     "title": "From {start} to {best} in {days} days",
     "intro": "Every small square below is one black square of a published start. Each row links to its source. Grey rows were not records when they appeared.",
-    "note": "Times are those of the post or commit, in UTC. Counts above 100 are given as their authors report them. We checked the first start and every one under 100 ourselves."
+    "note": "Times are those of the post or commit, in UTC. Counts above 100 are given as their authors report them. We checked the first start and every one under 100 ourselves.",
+    "fold_hint": "the race, start by start, in December 2026"
   },
   "compare": {
     "heading": "Compare the starts",
@@ -280,7 +304,8 @@
     "checked_paper": "paper",
     "checked_lean": "Lean",
     "checked_lean_reported": "Lean (reported)",
-    "note": "A double lap is two circuits of the spiral. “Squares that can go” counts the starting squares you can remove one at a time without bringing the highway back."
+    "note": "A double lap is two circuits of the spiral. “Squares that can go” counts the starting squares you can remove one at a time without bringing the highway back.",
+    "fold_hint": "box, pattern, growth and checks of the smallest starts"
   },
   "ten": {
     "intro": "The first two are by offroad-ant. The other seventeen are by Henrique Balieiro, who had found fourteen of them before those two came out. All nineteen begin with the same three squares that the ant meets, and end in spirals of a few different kinds. We proved for each one that the highway never comes. Click a picture to watch it."
@@ -323,7 +348,8 @@
   "mentions": {
     "heading": "Who mentions this page",
     "intro": "Translations, articles, papers and projects that copy, use or mention it, as of {mentions_read}. The programs and the data are free to use, so copies and translations are welcome. Is one missing? <a href=\"{thread}\">Tell us in the open thread</a>. We cannot search posts on X, so please name those.",
-    "json_link": "The list as JSON"
+    "json_link": "The list as JSON",
+    "fold_hint": "translations, articles, papers and projects"
   },
   "updates": {
     "heading": "Updates",
@@ -335,10 +361,12 @@
     "where_looks": "Where the sweep looks",
     "col_source": "Source",
     "col_items": "Items",
-    "col_last_sweep": "Last sweep"
+    "col_last_sweep": "Last sweep",
+    "fold_hint": "a program looks for new starts every two hours"
   },
   "links": {
-    "heading": "Links"
+    "heading": "Links",
+    "fold_hint": "papers, programs and videos about the ant"
   },
   "footer": {
     "credit": "Original page kept by <a href=\"https://x.com/nasqret\">Bartosz Naskręcki</a>, built with Claude Code. Localization by <a href=\"https://github.com/Aether-254\">Aether_254</a>, built with AGY. Every start belongs to its finders, named above. All pictures are drawn from the coordinates.",
@@ -406,6 +434,46 @@
     "your_start": "your start",
     "count_error": "The number in front is {said}, but the list has {n} different squares.",
     "busy_verdict_final": "The highway begins at step {step}. J({rows}, {far}) is that number. {source}.",
-    "busy_verdict_open": "The highway begins at step {step}. J({rows}, {far}) is at least that. {source}."
+    "busy_verdict_open": "The highway begins at step {step}. J({rows}, {far}) is at least that. {source}.",
+    "thumb_verdict": "Start {index}. The pattern sets in at step {settles}.",
+    "count_mismatch": "The number in front is {count}, but the list has {actual} different squares."
+  },
+  "home": {
+    "standing_heading": "How few black squares are enough?",
+    "new_heading": "New",
+    "new_note": "<a href=\"#archive\">Everything by date</a>. Last sweep of the web: <span class=\"swept\">loading</span>.",
+    "main_heading": "What we know",
+    "all_results": "All {n} results, with how each proof was checked",
+    "asked_heading": "What nobody knows yet",
+    "asked_note": "Pick one and make it yours. <a href=\"{thread}\">The open thread on GitHub</a> is where everybody meets.",
+    "tools_heading": "Tools for your own research",
+    "tools_intro": "We use these ourselves. They are free, and they work for any question in mathematics, not only for the ant.",
+    "new_record_says": "{words} black squares are enough: a new record."
+  },
+  "library": {
+    "door": "Lean library",
+    "read_proofs": "Read the main proofs beside their Lean code",
+    "contribute": "How to contribute: every contribution passes a thorough review first",
+    "tool_name": "LangtonAnt, a Lean library",
+    "tool_desc": "Definitions, facts and complete proofs about the ant that you can use in your own Lean project, with a page that explains each proof step by step. Contributions are accepted only after a thorough review."
+  },
+  "starts_lists": {
+    "fold_hint": "click a picture to watch it",
+    "ten_intro": "The first two are by offroad-ant. The next seventeen are by Henrique Balieiro, who had found fourteen of them before those two came out. In all nineteen the ant meets the same three squares first, and they end in spirals of a few different kinds. The last two are by blueprint202609 and begin in another way. We proved for each one that the highway never comes. Click a picture to watch it.",
+    "eleven_intro": "All of them are by offroad-ant. The first eleven share eight squares with the first two starts with 10. The last four begin differently, and three of these four end in spirals that leave fewer black squares behind. We proved for each one that the highway never comes. Click a picture to watch it."
+  },
+  "archive": {
+    "heading": "Archive",
+    "intro": "Every result on this page and the first published start for each number of squares, newest day first. Dates are those of the paper, post or commit.",
+    "count_results": {
+      "one": "{n} result",
+      "other": "{n} results"
+    },
+    "count_starts": {
+      "one": "{n} start",
+      "other": "{n} starts"
+    },
+    "first_with": "First with {numbers} squares",
+    "before_date": "Before {date}"
   }
 }

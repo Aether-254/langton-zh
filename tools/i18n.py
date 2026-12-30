@@ -322,6 +322,10 @@ class Translator:
                 for lidx, label in enumerate(qpatch["links"]):
                     if label and lidx < len(q["links"]):
                         q["links"][lidx][0] = label
+            if isinstance(qpatch.get("tried"), list) and "tried" in q:
+                for tidx, text in enumerate(qpatch["tried"]):
+                    if text and tidx < len(q["tried"]):
+                        q["tried"][tidx] = text
         settled_ov = ov.get("settled", {})
         for idx, s in enumerate(out.get("settled", [])):
             spatch = settled_ov.get(str(idx))
@@ -369,6 +373,30 @@ class Translator:
                             g["links"][lidx][0] = pair[0]
                         if len(pair) > 1 and pair[1]:
                             g["links"][lidx][2] = pair[1]
+        return out
+
+    def overlay_front(self, data: dict[str, Any]) -> dict[str, Any]:
+        ov = self.data_overlay.get("front", {})
+        if not ov:
+            return data
+        out = copy.deepcopy(data)
+        for section in ("new", "main"):
+            sec_ov = ov.get(section, {})
+            if not isinstance(sec_ov, dict):
+                continue
+            for idx, item in enumerate(out.get(section, [])):
+                patch = sec_ov.get(str(idx))
+                if not patch:
+                    continue
+                for field in ("says", "also"):
+                    if patch.get(field):
+                        item[field] = patch[field]
+        tools_ov = ov.get("tools", {})
+        if isinstance(tools_ov, dict):
+            for idx, item in enumerate(out.get("tools", [])):
+                patch = tools_ov.get(str(idx))
+                if patch and patch.get("says"):
+                    item["says"] = patch["says"]
         return out
 
     # --- client bundle for browser JS ------------------------------------------

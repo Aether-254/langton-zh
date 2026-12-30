@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&amp;display=swap">
 <link rel="stylesheet" href="{{asset_prefix}}site.css">
 {{locale_redirect}}
-<script>document.documentElement.className = 'js'</script>
+<script>document.documentElement.className = 'js'; document.documentElement.dataset.room = 'home'</script>
 <script type="module" src="{{asset_prefix}}js/page.js"></script>
 </head>
 <body id="top">
@@ -28,17 +28,15 @@
 <header class="top">
   <a class="brand" href="#top"><img src="{{asset_prefix}}mark.svg" alt="" width="36" height="36">{{t:common.brand}}</a>
   <nav aria-label="{{t:nav.aria_label}}">
-    <a href="#every">{{t:nav.every}}</a>
-    <a href="#proved">{{t:nav.proved}}</a>
-    <a href="#open">{{t:nav.open}}</a>
-    <a href="#busy">{{t:nav.busy}}</a>
-    <a href="#check">{{t:nav.check}}</a>
-    <a href="#race">{{t:nav.race}}</a>
-    <a href="#compare">{{t:nav.compare}}</a>
-    <a href="#people">{{t:nav.people}}</a>
-    <a href="#mentions">{{t:nav.mentions}}</a>
-    <a href="#updates">{{t:nav.updates}}</a>
-    <a href="#links">{{t:nav.links}}</a>
+    <a href="#top" data-door="home">{{t:nav.home}}</a>
+    <a href="#first" data-door="starts">{{t:nav.starts}}</a>
+    <a href="#proved" data-door="results">{{t:nav.results}}</a>
+    {{library_door}}
+    <a href="#open" data-door="open">{{t:nav.open}}</a>
+    <a href="#busy" data-door="busy">{{t:nav.busy}}</a>
+    <a href="#check" data-door="check">{{t:nav.check}}</a>
+    <a href="#people" data-door="people">{{t:nav.people}}</a>
+    <a href="#archive" data-door="archive">{{t:nav.archive}}</a>
   </nav>
   {{locale_switcher}}
 </header>
@@ -46,7 +44,7 @@
 <main>
 <p class="flag" id="flag" hidden>{{tr:flag.lead_found}}</p>
 
-<section class="cockpit" aria-label="{{t:hero.aria_label}}">
+<section data-room="home" class="cockpit" aria-label="{{t:hero.aria_label}}">
   <div class="intro">
     <h1>{{t:hero.title}}</h1>
     <p>{{t:hero.intro}}</p>
@@ -95,7 +93,8 @@
   </div>
 </section>
 
-<section class="details" aria-label="{{t:details.aria_label}}">
+<section data-room="home" class="details" id="about">
+<details class="fold small"><summary><h2>{{t:details.aria_label}}</h2><span>{{t:details.fold_hint}}</span></summary>
 {{details}}
 <article class="board" id="bnumber" hidden>
   <h2 data-field="title"></h2>
@@ -123,10 +122,108 @@
     </div>
   </div>
 </article>
+</details>
 </section>
 
-<section id="every">
-  <h2>{{t:every.heading}}</h2>
+<section data-room="home" id="standing">
+  <h2>{{t:home.standing_heading}}</h2>
+  {{road}}
+</section>
+
+<section data-room="home" class="pairs">
+  <div id="new">
+    <h2>{{t:home.new_heading}}</h2>
+    {{new}}
+    <p class="note">{{tr:home.new_note}}</p>
+  </div>
+  <div id="main">
+    <h2>{{t:home.main_heading}}</h2>
+    {{main}}
+    <p class="note"><a href="#proved">{{home_all_results}}</a></p>
+  </div>
+</section>
+
+<section data-room="home" id="asked">
+  <h2>{{t:home.asked_heading}}</h2>
+  {{asked}}
+  <p class="note">{{tr:home.asked_note}}</p>
+</section>
+
+<section data-room="home" id="tools">
+  <h2>{{t:home.tools_heading}}</h2>
+  <p>{{t:home.tools_intro}}</p>
+  {{tools}}
+</section>
+
+<section data-room="starts" id="first">
+  <h2>{{t:first.starts_heading}}</h2>
+  <p>{{firsts_text}}</p>
+  {{near}}
+  <div class="jump">
+    <h3>{{first_range_heading}}</h3>
+    <form id="jump"><label for="jumpto">{{t:first.jump_label}}</label><input id="jumpto" type="number" min="{{low}}" max="{{high}}" step="1" inputmode="numeric" required><button type="submit">{{t:first.jump_button}}</button></form>
+    <p class="legend"><span class="key other"></span>{{t:first.legend_other}} <span class="key ours"></span>{{t:first.legend_ours}}</p>
+  </div>
+  {{groups}}
+  <p class="note" id="sizes">{{tr:first.what_counts}}</p>
+  <p class="note">{{tr:first.earlier_note}}</p>
+</section>
+
+<section data-room="starts" id="compare">
+<details class="fold"><summary><h2>{{t:compare.heading}}</h2><span>{{t:compare.fold_hint}}</span></summary>
+  <div class="scroll"><table class="compare">
+    <thead><tr>
+      <th scope="col" aria-sort="ascending"><button type="button">{{t:compare.col_squares}}</button></th>
+      <th scope="col"><button type="button">{{t:compare.col_found_by}}</button></th>
+      <th scope="col"><button type="button">{{t:compare.col_published}}</button></th>
+      <th scope="col"><button type="button">{{t:compare.col_box}}</button></th>
+      <th scope="col"><button type="button">{{t:compare.col_settles}}</button></th>
+      <th scope="col"><button type="button">{{t:compare.col_gain}}</button></th>
+      <th scope="col"><button type="button">{{t:compare.col_spare}}</button></th>
+      <th scope="col">{{t:compare.col_checked_by}}</th>
+    </tr></thead>
+    <tbody>
+{{compare}}
+    </tbody>
+  </table></div>
+  <p class="note">{{t:compare.note}}</p>
+</details>
+</section>
+
+<section data-room="starts" id="ten">
+<details class="fold"><summary><h2>{{ten_title}}</h2><span>{{t:starts_lists.fold_hint}}</span></summary>
+  <p>{{t:starts_lists.ten_intro}}</p>
+  <div class="thumbs" data-starts="data/ten.json">{{ten}}</div>
+  <p class="note"><a href="{{asset_prefix}}data/ten.json">{{t:twelve.json_link}}</a></p>
+</details>
+</section>
+
+<section data-room="starts" id="eleven">
+<details class="fold"><summary><h2>{{eleven_title}}</h2><span>{{t:starts_lists.fold_hint}}</span></summary>
+  <p>{{t:starts_lists.eleven_intro}}</p>
+  <div class="thumbs" data-starts="data/eleven.json">{{eleven}}</div>
+  <p class="note"><a href="{{asset_prefix}}data/eleven.json">{{t:twelve.json_link}}</a></p>
+</details>
+</section>
+
+<section data-room="starts" id="twelve">
+<details class="fold"><summary><h2>{{twelve_title}}</h2><span>{{t:starts_lists.fold_hint}}</span></summary>
+  <p>{{t:twelve.intro}}</p>
+  <div class="thumbs" data-starts="data/twelve.json">{{twelve}}</div>
+  <p class="note"><a href="{{asset_prefix}}data/twelve.json">{{t:twelve.json_link}}</a></p>
+</details>
+</section>
+
+<section data-room="starts" id="race">
+<details class="fold"><summary><h2>{{race_title}}</h2><span>{{t:race.fold_hint}}</span></summary>
+  <p>{{t:race.intro}}</p>
+  {{race}}
+  <p class="note">{{t:race.note}}</p>
+</details>
+</section>
+
+<section data-room="starts" id="every">
+<details class="fold"><summary><h2>{{t:every.heading_9}}</h2><span>{{t:every.fold_hint}}</span></summary>
   <div class="proof">
     <div class="steps">
       <p class="theorem">{{tr:every.theorem}}</p>
@@ -136,7 +233,7 @@
         <li>{{t:every.step3}}</li>
         <li>{{tr:every.step4}}</li>
       </ol>
-      <p>{{tr:every.credit}}</p>
+      <p>{{tr:every.credit_9}}</p>
       <p class="row">{{theorem_link}}</p>
     </div>
     <figure>
@@ -148,50 +245,38 @@
       <button type="button" id="climbgo">{{t:every.watch_button}}</button>
     </figure>
   </div>
+</details>
 </section>
 
-<section id="first">
-  <h2>{{t:first.heading}}</h2>
-  <p>{{firsts_text}}</p>
-  {{road}}
-  <div class="jump">
-    <h3>{{first_range_heading}}</h3>
-    <form id="jump"><label for="jumpto">{{t:first.jump_label}}</label><input id="jumpto" type="number" min="{{low}}" max="{{high}}" step="1" inputmode="numeric" required><button type="submit">{{t:first.jump_button}}</button></form>
-    <p class="legend"><span class="key other"></span>{{t:first.legend_other}} <span class="key ours"></span>{{t:first.legend_ours}}</p>
-  </div>
-  {{groups}}
-  <p class="note" id="sizes">{{tr:first.what_counts}}</p>
-  <p class="note">{{tr:first.earlier_note}}</p>
-</section>
-
-<section id="proved">
+<section data-room="results" id="proved">
   <h2>{{t:proved.heading}}</h2>
   <p>{{t:proved.intro}}</p>
+  {{library_note}}
   {{results}}
   <p class="note">{{tr:proved.note_marks}}</p>
-  <p class="note">{{tr:proved.note_missing}}</p>
+  <p class="note">{{tr:proved.note_missing_criteria}}</p>
 </section>
 
-<section id="open">
+<section data-room="open" id="open">
   <h2>{{t:open.heading}}</h2>
   <p>{{t:open.intro}}</p>
   {{open}}
   <p class="note"><a href="data/open.json">{{t:open.json_link}}</a></p>
 </section>
 
-<section id="busy">
+<section data-room="busy" id="busy">
   <h2>{{t:busy.heading}}</h2>
   <p>{{tr:busy.intro}}</p>
-  <p class="theorem">{{t:busy.definition}}</p>
-  <p>{{t:busy.box}}</p>
+  <p class="theorem">{{t:busy.theorem}}</p>
+  <p>{{t:busy.box_note}}</p>
   {{busy}}
-  <p>{{t:busy.law}}</p>
-  <p>{{tr:busy.join}}</p>
-  <p class="row"><a class="go" href="{{thread}}">{{t:busy.cta}}</a></p>
-  <p class="note"><a href="{{asset_prefix}}data/busy.json">{{t:busy.json_link}}</a>, <a href="{{repo}}/blob/main/tools/busy.cpp">{{t:busy.small_program}}</a>, <a href="{{repo}}/tree/main/tools/busy-count">{{t:busy.fast_program}}</a></p>
+  <p>{{t:busy.qunxing_note}}</p>
+  <p>{{tr:busy.submit_note}}</p>
+  <p class="row"><a class="go" href="{{thread}}">{{t:open.invite_cta}}</a></p>
+  <p class="note">{{tr:busy.files_note}}</p>
 </section>
 
-<section id="check">
+<section data-room="check" id="check">
   <h2>{{t:check.heading}}</h2>
   <p>{{tr:check.intro}}</p>
   <form id="try" data-repo="https://github.com/nasqret/langton">
@@ -211,55 +296,7 @@
   </form>
 </section>
 
-<section id="race">
-  <h2>{{race_title}}</h2>
-  <p>{{t:race.intro}}</p>
-  {{race}}
-  <p class="note">{{t:race.note}}</p>
-</section>
-
-<section id="compare">
-  <h2>{{t:compare.heading}}</h2>
-  <div class="scroll"><table class="compare">
-    <thead><tr>
-      <th scope="col" aria-sort="ascending"><button type="button">{{t:compare.col_squares}}</button></th>
-      <th scope="col"><button type="button">{{t:compare.col_found_by}}</button></th>
-      <th scope="col"><button type="button">{{t:compare.col_published}}</button></th>
-      <th scope="col"><button type="button">{{t:compare.col_box}}</button></th>
-      <th scope="col"><button type="button">{{t:compare.col_settles}}</button></th>
-      <th scope="col"><button type="button">{{t:compare.col_gain}}</button></th>
-      <th scope="col"><button type="button">{{t:compare.col_spare}}</button></th>
-      <th scope="col">{{t:compare.col_checked_by}}</th>
-    </tr></thead>
-    <tbody>
-{{compare}}
-    </tbody>
-  </table></div>
-  <p class="note">{{t:compare.note}}</p>
-</section>
-
-<section id="ten">
-  <h2>{{ten_title}}</h2>
-  <p>{{t:ten.intro}}</p>
-  <div class="thumbs" data-starts="data/ten.json">{{ten}}</div>
-  <p class="note"><a href="{{asset_prefix}}data/ten.json">{{t:twelve.json_link}}</a></p>
-</section>
-
-<section id="eleven">
-  <h2>{{eleven_title}}</h2>
-  <p>{{t:eleven.intro}}</p>
-  <div class="thumbs" data-starts="data/eleven.json">{{eleven}}</div>
-  <p class="note"><a href="{{asset_prefix}}data/eleven.json">{{t:twelve.json_link}}</a></p>
-</section>
-
-<section id="twelve">
-  <h2>{{twelve_title}}</h2>
-  <p>{{t:twelve.intro}}</p>
-  <div class="thumbs" data-starts="data/twelve.json">{{twelve}}</div>
-  <p class="note"><a href="{{asset_prefix}}data/twelve.json">{{t:twelve.json_link}}</a></p>
-</section>
-
-<section id="proof">
+<section data-room="check" id="proof">
   <h2>{{t:proof.heading}}</h2>
   <div class="proof">
     <div class="steps">
@@ -288,21 +325,20 @@
   </table></div>
 </section>
 
-<section id="people">
+<section data-room="people" id="people">
   <h2>{{t:people.heading}}</h2>
   <p>{{tr:people.intro}}</p>
   {{people}}
 </section>
 
-<section id="mentions">
-  <h2>{{t:mentions.heading}}</h2>
-  <p>{{tr:mentions.intro}}</p>
-  {{mentions}}
-  <p class="note"><a href="{{asset_prefix}}data/mentions.json">{{t:mentions.json_link}}</a></p>
+<section data-room="archive" id="archive">
+  <h2>{{t:archive.heading}}</h2>
+  <p>{{t:archive.intro}}</p>
+  {{history}}
 </section>
 
-<section id="updates">
-  <h2>{{t:updates.heading}}</h2>
+<section data-room="archive" id="updates">
+<details class="fold"><summary><h2>{{t:updates.heading}}</h2><span>{{t:updates.fold_hint}}</span></summary>
   <p>{{tr:updates.intro}}</p>
   <div class="updates">
     <div>
@@ -316,11 +352,21 @@
       <div class="scroll"><table class="sources"><thead><tr><th scope="col">{{t:updates.col_source}}</th><th scope="col">{{t:updates.col_items}}</th><th scope="col">{{t:updates.col_last_sweep}}</th></tr></thead><tbody id="sources"></tbody></table></div>
     </div>
   </div>
+</details>
 </section>
 
-<section id="links">
-  <h2>{{t:links.heading}}</h2>
+<section data-room="archive" id="mentions">
+<details class="fold"><summary><h2>{{t:mentions.heading}}</h2><span>{{t:mentions.fold_hint}}</span></summary>
+  <p>{{tr:mentions.intro}}</p>
+  {{mentions}}
+  <p class="note"><a href="{{asset_prefix}}data/mentions.json">{{t:mentions.json_link}}</a></p>
+</details>
+</section>
+
+<section data-room="archive" id="links">
+<details class="fold"><summary><h2>{{t:links.heading}}</h2><span>{{t:links.fold_hint}}</span></summary>
   {{links}}
+</details>
 </section>
 </main>
 

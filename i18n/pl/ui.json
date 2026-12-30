@@ -37,7 +37,11 @@
     "people": "Ludzie",
     "mentions": "Wzmianki",
     "updates": "Aktualizacje",
-    "links": "Linki"
+    "links": "Linki",
+    "home": "Przegląd",
+    "starts": "Stany",
+    "results": "Wyniki",
+    "archive": "Archiwum"
   },
   "flag": {
     "lead_found": "Ostatnie skanowanie znalazło stan początkowy z <b id=\"flagcount\"></b> czarnymi polami, który przechodzi naszą weryfikację. Nikt jeszcze go nie przejrzał. <a href=\"#updates\">Zobacz trop</a>"
@@ -53,7 +57,8 @@
     "first_heading": "Pierwszy stan bez autostrady",
     "smallest_heading": "Najmniejsze stany od tego czasu",
     "plate_first": "Pierwszy",
-    "plate_record": "Rekord"
+    "plate_record": "Rekord",
+    "all_starts": "Wszystkie stany, liczba po liczbie"
   },
   "viewer": {
     "neighbours_aria": "Sąsiednie liczby pól",
@@ -116,7 +121,8 @@
     "copy": "Kopiuj",
     "file_picture": "Obraz",
     "file_video": "Wideo",
-    "all_numbers": "Wszystkie liczby"
+    "all_numbers": "Wszystkie liczby",
+    "fold_hint": "jego historia, dowód i współrzędne"
   },
   "every": {
     "heading": "Każda liczba od 12 w górę działa",
@@ -135,7 +141,10 @@
     "climbboard_aria": "Plansza w wybranej chwili",
     "slider_label": "Wybierz liczbę czarnych pól",
     "figcaption": "Kroki wstecz od startu, od lewej do prawej.",
-    "watch_button": "Obejrzyj mrówkę od tego miejsca"
+    "watch_button": "Obejrzyj mrówkę od tego miejsca",
+    "heading_9": "Każda liczba od 9 w górę działa",
+    "fold_hint": "dlaczego każda liczba działa, dowód w Lean",
+    "credit_9": "Udowodnione przez Bartosza Naskręckiego z OpenAI Codex 24 grudnia 2026 roku, na bazie wyniku Caia. Cały dowód zweryfikowano w Lean 4, z użyciem wyłącznie trzech standardowych aksjomatów. Od tego czasu offroad-ant znalazł stany z 11 i 10 polami, a wyszukiwanie dla tej strony — stan z <a href=\"#9\">9</a> polami. Każda liczba od 9 wzwyż więc działa, a <a href=\"{asset_prefix}lean/#p=library,every\">biblioteka w Lean dowodzi tego w jednym twierdzeniu</a>. Nic ono nie mówi o liczbach mniejszych niż 9. <a href=\"#open-smallest\">Najmniejsza możliwa liczba pozostaje otwarta</a>."
   },
   "first": {
     "heading": "Pierwszy stan dla każdej liczby pól",
@@ -192,7 +201,12 @@
     "title_announced": "{n} pól, ogłoszone przez {name}",
     "title_by": "{n} pól — {name}",
     "what_counts": "<b>Co się liczy.</b> Jedna trasa przechodzi przez wiele liczb czarnych pól. Cofając 12 pól Peiyuana Caia, trafiamy na każdą liczbę od 12 do 741, a <a href=\"{asset_prefix}sizes/\">osobna strona pokazuje wszystkie te plansze</a>. Dlatego dla wolnych miejsc zbudowaliśmy stany z własną trasą: na całej trasie liczba czarnych pól nigdy nie spada poniżej startowej, a usunięcie dowolnego pola przywraca autostradę. Stany innych autorów podajemy według czasu publikacji w UTC. Każdą planszę w tabeli sprawdziliśmy dwoma programami. <a href=\"{asset_prefix}data/firsts.json\">Wszystkie jako JSON</a>",
-    "earlier_note": "Znasz wcześniejszy przykład? <a href=\"{repo}/issues/new\">Daj nam znać</a>, a miejsce przypadnie jego odkrywcy."
+    "earlier_note": "Znasz wcześniejszy przykład? <a href=\"{repo}/issues/new\">Daj nam znać</a>, a miejsce przypadnie jego odkrywcy.",
+    "starts_heading": "Stany początkowe, które nigdy nie budują autostrady",
+    "always_highway_4": "<b>Zawsze autostrada.</b> Udowodnione dla jednego czarnego pola przez Hao Ke, dla dwóch przez imfinn, dla trzech przez Qunxing i dla czterech na tej stronie (<a href=\"#proved-upfour\">artykuł i programy</a>).",
+    "from_best_up": "<b>Od {best} wzwyż.</b> Dla każdej liczby istnieje stan początkowy, który nigdy nie buduje autostrady. <a href=\"#first\">Zobacz pierwszy stan dla każdej liczby</a>",
+    "free_body_5": "Nikt nie opublikował stanu z 5 do {max_free} czarnymi polami unikającego autostrady ani dowodu, że taki nie istnieje. Znajdź go, a to miejsce będzie nosić Twoje imię.",
+    "free_hints_5": "Dwie wskazówki: nie mieści się w kwadracie 5 × 5 razem z mrówką ({proof_link}). Przy co najwyżej sześciu polach nie mieści się w ramce 13 × 13 wokół mrówki, a przy siedmiu lub ośmiu — w ramce 11 × 11 ({counts_link})."
   },
   "proved": {
     "heading": "Co udowodniono",
@@ -213,7 +227,10 @@
     "auto_record_says": "{words} czarnych pól wystarcza.",
     "auto_record_source": "Źródło",
     "note_marks": "<b>Lean</b> to asystent dowodów sprawdzający każdy krok. „Z kodem skompilowanym” oznacza, że długie obliczenia wykonano poza małym zaufanym jądrem. <b>Program</b> oznacza argument dla ludzi ze skończoną częścią sprawdzoną programem, <a href=\"#proof\">na przykład tak</a>. <b>Na papierze</b> oznacza klasyczny dowód pisemny. Daty pochodzą z artykułów, wpisów lub commitów.",
-    "note_missing": "Brakuje Twojego wyniku lub coś jest nie tak? <a href=\"{thread}\">Napisz w otwartym wątku</a>. <a href=\"data/results.json\">Lista jako JSON</a>"
+    "note_missing": "Brakuje Twojego wyniku lub coś jest nie tak? <a href=\"{thread}\">Napisz w otwartym wątku</a>. <a href=\"data/results.json\">Lista jako JSON</a>",
+    "filter_main": "Główne wyniki {n}",
+    "more": "Więcej",
+    "note_missing_criteria": "Wynik trafia na tę listę, jeśli rozstrzyga problem otwarty, wprowadza nową metodę lub poprawia wymienioną wcześniej liczbę, a nie wtedy, gdy wynika bezpośrednio z już wymienionych wyników. Brakuje Twojego wyniku lub coś jest nie tak? <a href=\"{thread}\">Napisz w otwartym wątku</a>. <a href=\"data/results.json\">Lista jako JSON</a>"
   },
   "open": {
     "heading": "Problemy otwarte",
@@ -227,7 +244,8 @@
     "invite_body": "Co Cię nurtuje w mrówce Langtona? Znasz odpowiedź na któreś z tych pytań albo nad nim pracujesz? Podziel się z innymi.",
     "invite_cta": "Otwarty wątek na GitHubie",
     "settled_heading": "Rozstrzygnięte",
-    "json_link": "Pytania jako JSON"
+    "json_link": "Pytania jako JSON",
+    "tried": "Sprawdzono"
   },
   "busy": {
     "heading": "Pracowita mrówka",
@@ -248,7 +266,12 @@
     "title_open": "Otwarte, najlepszy dotychczasowy wynik. Autor stanu: {by}, {date}",
     "note": "Kliknij liczbę, aby obejrzeć dany stan. Liczba bez znaku jest ostateczna: przeliczono wszystkie stany albo istnieje dowód. Liczba ze znakiem ≥ to najlepszy dotychczasowy wynik, a miejsce jest otwarte. Ostateczne wartości: {final} z {places}.",
     "counting": " Trwa przeliczanie: {list}.",
-    "counting_by": "{places}, {who}"
+    "counting_by": "{places}, {who}",
+    "theorem": "J(n, R) to największa liczba kroków przed początkiem autostrady wśród wszystkich stanów początkowych, które prowadzą na autostradę i mają co najwyżej n czarnych pól, z których żadne nie leży dalej niż R wierszy lub kolumn od mrówki.",
+    "box_note": "Pola leżą więc w kwadracie o 2R + 1 wierszach i kolumnach z mrówką pośrodku, a pole pod mrówką też może być czarne. Z pustej planszy autostrada zaczyna się w kroku 9 977.",
+    "qunxing_note": "Qunxing sklasyfikował wszystkie stany z co najwyżej trzema polami, a dla dużych odległości liczby te rosną jak w zegarku. Przy jednym polu to 208 kroków na każde dwa wiersze, od R = 375 wzwyż: mrówka biegnie autostradą, trafia na pole i musi zawrócić. Przy dwóch polach to 520 kroków na każde dwa wiersze, od R = 1 843 wzwyż, a przy trzech 33 580 kroków na każde 46 wierszy, od R = 1 089 wzwyż. Dla czterech pól nikt nie zna reguły.",
+    "submit_note": "Chcesz zająć miejsce w tabeli? Opublikuj swoje pola w otwartym wątku, z mrówką na 0,0 skierowaną na północ, na przykład <code>4: 2,2 -3,1 -3,0 -2,-4</code>. Możesz <a href=\"#check\">najpierw sprawdzić je w przeglądarce</a>. Potem dowodzimy liczby kroków <a href=\"{repo}/blob/main/tools/highway.py\">tym programem</a>, a miejsce przypada odkrywcy. Pełne przeliczenia są równie mile widziane jak powolne stany, bo tylko one ustalają ostateczną wartość. Od dziewięciu pól niektóre stany nigdy nie wchodzą na autostradę i tworzą nieskończoną spiralę. Te się tu nie liczą. W którym kroku zaczyna się taka spirala? Dobra definicja też jest mile widziana.",
+    "files_note": "<a href=\"{asset_prefix}data/busy.json\">Wszystkie stany i przeliczenia jako JSON</a>, <a href=\"{repo}/blob/main/tools/busy.cpp\">mały program liczący</a>, <a href=\"{repo}/tree/main/tools/busy-count\">szybki program na karty graficzne, z tabelami i testami</a>"
   },
   "check": {
     "heading": "Sprawdź własny stan początkowy",
@@ -264,7 +287,8 @@
   "race": {
     "title": "Od {start} do {best} w {days} dni",
     "intro": "Każdy mały kwadrat poniżej to jedno czarne pole opublikowanego stanu. Każdy wiersz prowadzi do źródła. Szare wiersze nie były rekordami w chwili publikacji.",
-    "note": "Czasy pochodzą z wpisów lub commitów (UTC). Liczby powyżej 100 podano za autorami; pierwszy stan oraz wszystkie poniżej 100 sprawdziliśmy samodzielnie."
+    "note": "Czasy pochodzą z wpisów lub commitów (UTC). Liczby powyżej 100 podano za autorami; pierwszy stan oraz wszystkie poniżej 100 sprawdziliśmy samodzielnie.",
+    "fold_hint": "wyścig, stan po stanie, w grudniu 2026"
   },
   "compare": {
     "heading": "Porównaj stany początkowe",
@@ -281,7 +305,8 @@
     "checked_paper": "artykuł",
     "checked_lean": "Lean",
     "checked_lean_reported": "Lean (zgłoszony)",
-    "note": "Podwójne okrążenie to dwa obiegi spirali. „Zbędne pola” to liczba pól początkowych, które można usuwać pojedynczo bez powrotu autostrady."
+    "note": "Podwójne okrążenie to dwa obiegi spirali. „Zbędne pola” to liczba pól początkowych, które można usuwać pojedynczo bez powrotu autostrady.",
+    "fold_hint": "ramka, wzór, wzrost i weryfikacje najmniejszych stanów"
   },
   "ten": {
     "intro": "Pierwsze dwa znalazł offroad-ant. Pozostałych siedemnaście znalazł Henrique Balieiro, z czego czternaście jeszcze przed publikacją tamtych dwóch. Wszystkie dziewiętnaście zaczyna się od tych samych trzech pól, które napotyka mrówka, i przechodzi w kilka rodzajów spiral. Dla każdego udowodniliśmy, że autostrada nigdy nie powstaje. Kliknij miniaturę, aby obejrzeć."
@@ -324,7 +349,8 @@
   "mentions": {
     "heading": "Kto wspomina o tej stronie",
     "intro": "Tłumaczenia, artykuły, prace i projekty, które kopiują oryginalną stronę, korzystają z niej lub o niej wspominają. Stan na {mentions_read}. Z programów i danych można swobodnie korzystać, więc kopie i tłumaczenia są mile widziane. Czegoś brakuje? <a href=\"{thread}\">Napisz w otwartym wątku</a>. Nie możemy przeszukiwać wpisów na X, więc prosimy o ich wskazanie.",
-    "json_link": "Lista jako JSON"
+    "json_link": "Lista jako JSON",
+    "fold_hint": "tłumaczenia, artykuły, prace i projekty"
   },
   "updates": {
     "heading": "Aktualizacje",
@@ -336,10 +362,12 @@
     "where_looks": "Gdzie szuka skaner",
     "col_source": "Źródło",
     "col_items": "Pozycje",
-    "col_last_sweep": "Ostatnie skanowanie"
+    "col_last_sweep": "Ostatnie skanowanie",
+    "fold_hint": "program szuka nowych stanów co dwie godziny"
   },
   "links": {
-    "heading": "Linki"
+    "heading": "Linki",
+    "fold_hint": "artykuły, programy i filmy o mrówce"
   },
   "footer": {
     "credit": "Oryginalną stronę prowadzi <a href=\"https://x.com/nasqret\">Bartosz Naskręcki</a> (zbudowano z Claude Code). Lokalizacja: <a href=\"https://github.com/Aether-254\">Aether_254</a> (zbudowano z AGY). Każdy stan należy do jego odkrywców wymienionych wyżej. Wszystkie obrazy są generowane ze współrzędnych.",
@@ -409,6 +437,48 @@
     "your_start": "Twój stan",
     "count_error": "Liczba na początku to {said}, ale liczba różnych pól na liście to {n}.",
     "busy_verdict_final": "Autostrada zaczyna się w kroku {step}. J({rows}, {far}) jest równe tej liczbie. {source}.",
-    "busy_verdict_open": "Autostrada zaczyna się w kroku {step}. J({rows}, {far}) wynosi co najmniej tyle. {source}."
+    "busy_verdict_open": "Autostrada zaczyna się w kroku {step}. J({rows}, {far}) wynosi co najmniej tyle. {source}.",
+    "thumb_verdict": "Stan {index}. Wzór ustala się w kroku {settles}.",
+    "count_mismatch": "Liczba na początku to {count}, ale na liście jest {actual} różnych pól."
+  },
+  "home": {
+    "standing_heading": "Ile najmniej czarnych pól wystarcza?",
+    "new_heading": "Nowości",
+    "new_note": "<a href=\"#archive\">Wszystko według daty</a>. Ostatnie skanowanie sieci: <span class=\"swept\">ładowanie</span>.",
+    "main_heading": "Co wiemy",
+    "all_results": "Wszystkie {n} wyników wraz ze sposobem weryfikacji każdego dowodu",
+    "asked_heading": "Czego nikt jeszcze nie wie",
+    "asked_note": "Wybierz jeden i zajmij się nim. <a href=\"{thread}\">Otwarty wątek na GitHubie</a> to miejsce spotkań wszystkich badaczy.",
+    "tools_heading": "Narzędzia do własnych badań",
+    "tools_intro": "Sami z nich korzystamy. Są darmowe i nadają się do każdego zagadnienia matematycznego, nie tylko do mrówki.",
+    "new_record_says": "{words} czarnych pól wystarcza: nowy rekord."
+  },
+  "library": {
+    "door": "Biblioteka w Lean",
+    "read_proofs": "Przeczytaj główne dowody obok ich kodu w Lean",
+    "contribute": "Jak wnieść wkład: każde zgłoszenie przechodzi najpierw dokładny przegląd",
+    "tool_name": "LangtonAnt — biblioteka w Lean",
+    "tool_desc": "Definicje, fakty i pełne dowody dotyczące mrówki, z których możesz skorzystać we własnym projekcie w Lean, wraz ze stroną objaśniającą każdy dowód krok po kroku. Zgłoszenia są przyjmowane dopiero po dokładnym przeglądzie."
+  },
+  "starts_lists": {
+    "fold_hint": "kliknij obraz, aby go obejrzeć",
+    "ten_intro": "Pierwsze dwa znalazł offroad-ant. Kolejnych siedemnaście znalazł Henrique Balieiro, z czego czternaście jeszcze przed publikacją tamtych dwóch. We wszystkich dziewiętnastu mrówka napotyka najpierw te same trzy pola, a trasy kończą się kilkoma rodzajami spiral. Ostatnie dwa pochodzą od blueprint202609 i zaczynają się inaczej. Dla każdego z nich udowodniliśmy, że autostrada nigdy nie powstaje. Kliknij obraz, aby obejrzeć.",
+    "eleven_intro": "Wszystkie znalazł offroad-ant. Pierwsze jedenaście ma osiem pól wspólnych z pierwszymi dwoma stanami z 10 polami. Ostatnie cztery zaczynają się inaczej, a trzy z nich przechodzą w spirale, które zostawiają po sobie mniej czarnych pól. Dla każdego z nich udowodniliśmy, że autostrada nigdy nie powstaje. Kliknij obraz, aby obejrzeć."
+  },
+  "archive": {
+    "heading": "Archiwum",
+    "intro": "Każdy wynik z tej strony oraz pierwszy opublikowany stan początkowy dla każdej liczby pól, od najnowszego dnia. Daty pochodzą z artykułów, wpisów lub commitów.",
+    "count_results": {
+      "one": "{n} wynik",
+      "few": "{n} wyniki",
+      "other": "{n} wyników"
+    },
+    "count_starts": {
+      "one": "{n} stan",
+      "few": "{n} stany",
+      "other": "{n} stanów"
+    },
+    "first_with": "Pierwszy z {numbers} polami",
+    "before_date": "Przed {date}"
   }
 }

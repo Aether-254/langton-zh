@@ -29,6 +29,36 @@ const certificate = async (id) => {
 };
 const ms = (elapsed) => i18n.ms(elapsed);
 
+// --- rooms ---------------------------------------------------------------------
+
+const root = document.documentElement;
+let room = root.dataset.room;
+
+/** Show one part of the page. The bar at the top tells which. */
+function enter(name) {
+  if (name !== 'home') viewer.pause();
+  room = root.dataset.room = name;
+  for (const a of $$('[data-door]')) {
+    if (a.dataset.door === name) {
+      a.setAttribute('aria-current', 'page');
+      a.parentElement.scrollLeft = a.offsetLeft - a.parentElement.offsetLeft - 60;
+    } else a.removeAttribute('aria-current');
+  }
+}
+
+/** Go to a place on the page, whatever room it is in and whatever it is folded into. */
+function visit(id) {
+  const place = document.getElementById(id);
+  if (!place) return false;
+  const part = place.closest('[data-room]:not(html)');
+  enter(part?.dataset.room ?? 'home');
+  if (place.closest('.results tr')?.matches(':not([data-top])')) show('');
+  for (let d = place.matches('section') ? place.querySelector(':scope > .fold') : place.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+  if (part && place !== part.parentElement.querySelector(`[data-room="${room}"]`)) place.scrollIntoView({ block: 'start', behavior: 'instant' });
+  else scrollTo({ top: 0, behavior: 'instant' });
+  return true;
+}
+
 // --- the viewer ----------------------------------------------------------------
 
 const panel = $('.viewer');
@@ -44,7 +74,7 @@ const viewer = new Viewer($('#board'), (v) => {
   $('#pose').textContent = t('pose', { x: walk.x, y: walk.y, heading: i18n.heading(walk.heading) }).replace(/-/g, '−');
   if (document.activeElement !== scrub || v.playing) scrub.value = Math.round(v.progress * 1000);
   scrub.setAttribute('aria-valuetext', t('scrub_value', { step: num(walk.time) }));
-  if (shows !== v.playing) {   // not in every frame: Safari drops a click if the text is written again while the button is down
+  if (shows !== v.playing) {
     shows = v.playing;
     playButton.setAttribute('aria-pressed', shows);
     playButton.lastElementChild.textContent = shows ? t('pause') : t('play');
@@ -80,7 +110,10 @@ function open(b, { play = false, push = false } = {}) {
   viewer.pause();
   viewer.load(b, b.end);
   caption(b);
-  if (push) history.replaceState(null, '', `#${b.id === 'number' ? b.count : b.id}`);
+  if (push) {
+    history[room === 'home' ? 'replaceState' : 'pushState'](null, '', `#${b.id === 'number' ? b.count : b.id}`);
+    enter('home');
+  }
   if (play) viewer.play();
 }
 
@@ -135,7 +168,7 @@ function caption(b) {
   const n = b.black.length, bold = document.createElement('b');
   bold.textContent = t('squares_count', { count: n, n: num(n) });
   $('#shown').replaceChildren(bold, ` ${b.credit}`);
-  $('.shown .pair').hidden = b.id === 'extra';   // the neighbours belong to the list of spirals
+  $('.shown .pair').hidden = b.id === 'extra';
   for (const [button, m, text] of [[$('#less'), n - 1, `‹ ${n - 1}`], [$('#more'), n + 1, `${n + 1} ›`]]) {
     button.textContent = text;
     button.disabled = !slots.has(m);
@@ -151,7 +184,7 @@ function caption(b) {
 /** Fill in the details of a start from the table. */
 function describe(d) {
   const field = (name) => $(`#bnumber [data-field="${name}"]`);
-  const minus = (t) => String(t).replace(/-/g, '−');
+  const minus = (s) => String(s).replace(/-/g, '−');
   for (const name of ['title', 'date', 'story', 'drop']) field(name).textContent = d[name];
   field('links').replaceChildren(...d.links.map(({ url, label }) => {
     const item = document.createElement('li');
@@ -175,7 +208,12 @@ function describe(d) {
   $('#bnumber output').textContent = '';
 }
 
-const toBoard = () => panel.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
+const toBoard = () => {
+  const near = room === 'home';
+  if (!near) history.pushState(null, '', '#viewer');
+  enter('home');
+  panel.scrollIntoView({ block: 'start', behavior: calm() || !near ? 'instant' : 'smooth' });
+};
 
 $('#first').addEventListener('click', (e) => {
   const slot = e.target.closest('.slots a');
@@ -209,7 +247,7 @@ $('#speed').onchange = (e) => { viewer.rate = Number(e.target.value); };
 $('#fit').onclick = () => viewer.fit();
 $('#in').onclick = () => viewer.zoom(1.4);
 $('#out').onclick = () => viewer.zoom(1 / 1.4);
-scrub.oninput = () => { const to = scrub.value / 1000; viewer.pause(); viewer.seek(to); };   // pause() moves the slider back
+scrub.oninput = () => { const to = scrub.value / 1000; viewer.pause(); viewer.seek(to); };
 $('#goto').onsubmit = (e) => {
   e.preventDefault();
   const n = Number($('#gotostep').value);
@@ -319,20 +357,25 @@ $('.compare tbody').addEventListener('click', (e) => {
 // --- a start for every number --------------------------------------------------------
 
 connect(boards.get('12'), (board, n, steps) => {
-  extra(board, steps + 60000, steps ? t('climb_credit_way') : t('climb_credit_cai'),
-    steps ? t('climb_verdict', { count: steps, steps: num(steps) }) : t('climb_verdict_zero'));
+  extra(
+    board,
+    steps + 60000,
+    steps ? t('climb_credit_way') : t('climb_credit_cai'),
+    steps ? t('climb_verdict', { count: steps, steps: num(steps) }) : t('climb_verdict_zero'),
+  );
 });
 
 // --- what is proved ------------------------------------------------------------------
 
-for (const button of $$('.choose button')) {
-  button.onclick = () => {
-    const how = button.dataset.how;
-    for (const b of $$('.choose button')) b.setAttribute('aria-pressed', b === button);
-    for (const row of $$('.results tr[data-how]')) row.hidden = Boolean(how) && row.dataset.how !== how;
-    for (const body of $$('.results tbody')) body.hidden = ![...body.rows].some((r) => r.dataset.how && !r.hidden);
-  };
+/** The main results, all of them, or those checked in one way. */
+function show(how) {
+  for (const b of $$('.choose button')) b.setAttribute('aria-pressed', b.dataset.how === how);
+  $('.results').dataset.show = how;
+  for (const row of $$('.results tr[data-how]')) row.hidden = how === 'top' ? !('top' in row.dataset) : Boolean(how) && row.dataset.how !== how;
+  for (const body of $$('.results tbody')) body.hidden = ![...body.rows].some((r) => r.dataset.how && !r.hidden);
 }
+for (const button of $$('.choose button')) button.onclick = () => show(button.dataset.how);
+show('top');
 
 // --- all starts with 10, 11 and 12 squares -------------------------------------------
 
@@ -343,7 +386,7 @@ for (const box of $$('.thumbs[data-starts]')) box.addEventListener('click', asyn
   const file = box.dataset.starts;
   lists[file] ??= fetch(i18n.asset(file)).then((r) => r.json());
   const i = Number(button.dataset.start), start = (await lists[file]).starts[i];
-  extra(start, start.settles + 60000, start.by, t('twelve_verdict', { index: i + 1, by: start.by, settles: num(start.settles) }));
+  extra(start, start.settles + 60000, start.by, t('thumb_verdict', { index: i + 1, settles: num(start.settles) }));
   button.setAttribute('aria-pressed', 'true');
 });
 
@@ -356,9 +399,17 @@ $('.busy').onclick = async (e) => {
   slow ??= fetch(i18n.asset('data/busy.json')).then((r) => r.json());
   const start = (await slow).starts[Number(button.dataset.slow)];
   const place = button.closest('td'), R = $$('.busy thead tr:last-child th')[place.cellIndex - 1].textContent;
-  extra(start, start.steps + 20000, button.nextElementSibling.textContent,
-    t(place.matches('.open') ? 'busy_verdict_open' : 'busy_verdict_final',
-      { step: num(start.steps), rows: place.parentNode.cells[0].textContent, far: R, source: button.title }));
+  extra(
+    start,
+    start.steps + 20000,
+    button.nextElementSibling.textContent,
+    t(place.matches('.open') ? 'busy_verdict_open' : 'busy_verdict_final', {
+      step: num(start.steps),
+      n: place.parentNode.cells[0].textContent,
+      R,
+      title: button.title,
+    }),
+  );
 };
 
 // --- a start that takes long ---------------------------------------------------------
@@ -385,7 +436,6 @@ function readBoard(text) {
     }
   } catch { /* not JSON */ }
   const rows = text.split('\n').map((r) => r.trimEnd()).filter(Boolean);
-  // Board files of Muller and Aether-254: row, column and direction of the ant, then rows of X and .
   const pose = (rows[0] ?? '').trim().split(/\s+/).map(Number);
   if (rows.length > 1 && pose.length === 3 && pose.every(Number.isInteger) && pose[2] >= 0 && pose[2] < 4 && rows.slice(1).every((r) => /^[X.]+$/.test(r))) {
     const [row, column, heading] = pose, black = [];
@@ -397,7 +447,7 @@ function readBoard(text) {
     rows.forEach((r, j) => [...r].forEach((c, i) => { if (/[xX#█1]/.test(c)) black.push([i, -j]); }));
     return { black };
   }
-  const [, count, list] = text.match(/^\s*(\d+)\s*:(.*)$/s) ?? [text, undefined, text];   // 4: 2,2 -3,1 -3,0 -2,-4
+  const [, count, list] = text.match(/^\s*(\d+)\s*:(.*)$/s) ?? [text, undefined, text];
   const n = (list.match(/-?\d+/g) ?? []).map(Number);
   if (!n.length || n.length % 2) return null;
   const black = [];
@@ -414,7 +464,10 @@ form.onsubmit = async (e) => {
   if (!got) { tell(t('parse_error')); return; }
   const unique = new Map(got.black.map((c) => [String(c), c.map(Number)]));
   const black = [...unique.values()];
-  if (got.count && got.count !== black.length) { tell(t('count_error', { said: num(got.count), n: num(black.length) })); return; }
+  if (got.count && got.count !== black.length) {
+    tell(t('count_mismatch', { count: num(got.count), actual: num(black.length) }));
+    return;
+  }
   if (black.length > 40000 || black.some(([x, y]) => Math.abs(x) > 2000 || Math.abs(y) > 2000)) {
     tell(t('limit_error'));
     return;
@@ -484,7 +537,6 @@ $('#checkall').onclick = async () => {
 
 const ago = (iso) => i18n.ago(iso);
 const stamp = (iso) => i18n.stamp(iso);
-
 const UPSTREAM_WATCH = 'https://nasqret.github.io/langton/data/watch.json';
 const fetchWatch = async () => {
   for (const url of [i18n.asset('data/watch.json'), UPSTREAM_WATCH]) {
@@ -552,9 +604,11 @@ function follow() {
   const id = wanted();
   if (boards.has(id)) select(id, { play: !calm() });
   else if (slots.has(Number(id))) go(Number(id), { play: !calm() });
-  else return false;
+  else return visit(id || 'top') && false;
+  enter('home');
   return true;
 }
 addEventListener('hashchange', follow);
-if (!follow() || !current) select([...boards.keys()][0], { play: !calm() });
+for (const a of $$('a[href^="#"]')) a.addEventListener('click', () => { if (a.hash === location.hash) follow(); });
+if (!follow() || !current) select([...boards.keys()][0], { play: !calm() && room === 'home' });
 if (calm()) viewer.seek(1);

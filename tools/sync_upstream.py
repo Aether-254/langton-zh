@@ -23,7 +23,7 @@ from typing import Any, Iterator
 ROOT = Path(__file__).resolve().parent.parent
 UPSTREAM = "https://github.com/nasqret/langton.git"
 REF = "refs/remotes/upstream/main"
-FILES = ("boards", "people", "results", "open", "race", "links", "mentions")
+FILES = ("boards", "people", "results", "open", "race", "links", "mentions", "front")
 BOARD_FIELDS = ("story", "licence", "more", "where", "tools", "tools_note")
 NAMES = ("where", "tools", "tools_note")            # mostly names, not worth a report
 
@@ -67,6 +67,8 @@ def slots(d: dict[str, Any]) -> Iterator[Slot]:
     for q in d["open"]["open"]:
         path = ("open", "items", str(q["id"]))
         yield from fields(path, q, ("question", "known", "settle"))
+        for ti, t in enumerate(q.get("tried", [])):
+            yield (*path, "tried", f"#{ti}"), t
         yield from labels(path, q.get("links", []))
     for i, s in enumerate(d["open"].get("settled", [])):
         path = ("open", "settled", str(i))
@@ -83,6 +85,12 @@ def slots(d: dict[str, Any]) -> Iterator[Slot]:
             for j, (title, _, note) in enumerate(g["links"]):
                 yield (name, str(i), "links", f"#{j}", "#0"), title
                 yield (name, str(i), "links", f"#{j}", "#1"), note
+    if "front" in d:
+        for sec in ("new", "main"):
+            for i, item in enumerate(d["front"].get(sec, [])):
+                yield from fields(("front", sec, str(i)), item, ("says", "also"))
+        for i, item in enumerate(d["front"].get("tools", [])):
+            yield from fields(("front", "tools", str(i)), item, ("says",))
 
 
 def lookup(tree: Any, path: tuple[str, ...]) -> str | None:
