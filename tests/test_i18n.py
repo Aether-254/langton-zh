@@ -147,6 +147,27 @@ class I18nCoreTests(unittest.TestCase):
                 else:
                     self.assertNotIn("navigator.languages", ask_html)
 
+            # Localized /spirals/ pages generated for every locale
+            for rel, lang_attr, css_ref in (
+                ("spirals/index.html", 'lang="zh-CN"', 'href="../site.css?v='),
+                ("en/spirals/index.html", 'lang="en"', 'href="../../site.css?v='),
+                ("ja/spirals/index.html", 'lang="ja"', 'href="../../site.css?v='),
+                ("pl/spirals/index.html", 'lang="pl"', 'href="../../site.css?v='),
+            ):
+                sp_html = (out / rel).read_text(encoding="utf-8")
+                self.assertIn(lang_attr, sp_html)
+                self.assertIn(css_ref, sp_html)
+                self.assertNotIn("{{", sp_html)
+                self.assertIn("data-locale-switch", sp_html)
+                self.assertIn('id="spirals-i18n"', sp_html)
+                if rel == "spirals/index.html":
+                    self.assertIn("navigator.languages", sp_html)
+                    self.assertIn('"spirals/"', sp_html)
+                else:
+                    self.assertNotIn("navigator.languages", sp_html)
+            self.assertTrue((out / "spirals/four.png").is_file())
+            self.assertTrue((out / "spirals/four-crossing.png").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

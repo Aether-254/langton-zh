@@ -381,7 +381,10 @@
         ]
       },
       "double": {
+        "says": "Spirala może potrzebować dwóch okrążeń, aby urosnąć tyle, ile pierwsza w jednym. Jej okrążenia przeplatają się wtedy na zawsze. Benjamin Gundersen znalazł pierwszy taki stan początkowy z 8 318 czarnymi polami. blueprint202609 zszedł do 5 929, a cyj-hashtag do 2 560. Aether-254 zmniejszył ten wynik do 1 592, a blueprint202609 stamtąd do 1 580. Istnieje co najmniej 983 040 takich stanów początkowych o 1 580 polach. Największa odległość od początku, podzielona przez pierwiastek z liczby kroków, dąży do 1/√32. Dla znanych wcześniej spiral wartość ta wynosi 1/4.",
+        "note": "To obala hipotezę blueprint202609. Ten sam szkic wyliczył wcześniej tempo wzrostu takiej spirali, ale nie znał żadnego przykładu. cyj-hashtag i my niezależnie potwierdziliśmy własnymi programami trajektorię i wzrost z 8 318 pól. Przeczytaliśmy stwierdzenia w Leanie, ale nie budowaliśmy dowodów. Dowód w Leanie dotyczy 8 318 pól. Dla 5 929 istnieje dokładne sprawdzenie dwoma programami blueprint202609, a my prześledziliśmy własnym programem 28 rund po cztery okrążenia. Dla 2 560 program cyj-hashtag dowodzi, że ruch trwa bez końca, a Aether-254 użył podobnego programu dla 1 592. Nasz niezależny program dowodzi obu tych przypadków na nowo, a także jednego stanu z 1 580 polami oraz każdej pojedynczej zmiany wymienionej przez blueprint202609. Drugi nasz program pokazuje, że zmiany te nie przeszkadzają sobie nawzajem, więc wszystkie 983 040 rosną bez końca.",
         "links": [
+          "Obejrzyj je w galerii",
           "Podwójna spirala",
           "Animacja",
           "Twierdzenie w Lean",
@@ -392,18 +395,29 @@
           "Co obala, w Lean",
           "Wartość 1/√32 przewidziana przez blueprint202609, po japońsku",
           "W otwartym wątku"
-        ],
-        "says": "Spirala może potrzebować dwóch okrążeń, aby urosnąć tyle, ile pierwsza w jednym. Jej okrążenia przeplatają się wtedy na zawsze. Benjamin Gundersen znalazł pierwszy taki stan początkowy z 8 318 czarnymi polami. blueprint202609 zszedł do 5 929, a cyj-hashtag do 2 560. Aether-254 zmniejszył ten wynik do 1 592, a blueprint202609 stamtąd do 1 580. Istnieje co najmniej 983 040 takich stanów początkowych o 1 580 polach. Największa odległość od początku, podzielona przez pierwiastek z liczby kroków, dąży do 1/√32. Dla znanych wcześniej spiral wartość ta wynosi 1/4.",
-        "note": "To obala hipotezę blueprint202609. Ten sam szkic wyliczył wcześniej tempo wzrostu takiej spirali, ale nie znał żadnego przykładu. cyj-hashtag i my niezależnie potwierdziliśmy własnymi programami trajektorię i wzrost z 8 318 pól. Przeczytaliśmy stwierdzenia w Leanie, ale nie budowaliśmy dowodów. Dowód w Leanie dotyczy 8 318 pól. Dla 5 929 istnieje dokładne sprawdzenie dwoma programami blueprint202609, a my prześledziliśmy własnym programem 28 rund po cztery okrążenia. Dla 2 560 program cyj-hashtag dowodzi, że ruch trwa bez końca, a Aether-254 użył podobnego programu dla 1 592. Nasz niezależny program dowodzi obu tych przypadków na nowo, a także jednego stanu z 1 580 polami oraz każdej pojedynczej zmiany wymienionej przez blueprint202609. Drugi nasz program pokazuje, że zmiany te nie przeszkadzają sobie nawzajem, więc wszystkie 983 040 rosną bez końca."
+        ]
       },
       "triple": {
         "links": [
+          "Obejrzyj w galerii",
           "Potrójna spirala",
+          "Zobacz w przeglądarce",
+          "17 262 pola, autor: Aether-254",
+          "W otwartym wątku"
+        ],
+        "says": "Spirala może też potrzebować trzech okrążeń, aby urosnąć. Po trzech rundach wszystkie cztery boki przesuwają się na zewnątrz o dwa pola, i tak bez końca. Benjamin Gundersen znalazł pierwszy taki stan początkowy, z 25 568 czarnymi polami. Aether-254 skrócił jego proste boki i potrzebuje tylko 17 262 pól. Największa odległość od startu, podzielona przez pierwiastek kwadratowy z liczby kroków, dąży do 1/√48.",
+        "note": "Wcześniejsze poszukiwania blueprint202609, dla kilku kształtów, nie znalazły żadnej takiej spirali. Wartość 1/√48 to ta sama, którą blueprint202609 wyliczył wcześniej dla trzech okrążeń. Nasz program dowodzi, że oba stany początkowe rosną bez końca, a drugi zlicza dokładnie trzy rundy na każdy krok wzrostu. Oba programy są nasze własne i korzystają wyłącznie z listy czarnych pól. Nie budowaliśmy dowodu w Lean, który dotyczy 25 568 pól."
+      },
+      "quadruple": {
+        "also": "z OpenAI Codex",
+        "links": [
+          "Zobacz w galerii",
+          "Spirala czterookrążeniowa",
           "Zobacz w przeglądarce",
           "W otwartym wątku"
         ],
-        "says": "Spirala może też potrzebować trzech okrążeń, aby urosnąć. Po trzech rundach wszystkie cztery boki przesuwają się na zewnątrz o dwa pola i tak bez końca. Benjamin Gundersen znalazł pierwszy taki stan początkowy z 25 568 czarnymi polami. Największa odległość od początku, podzielona przez pierwiastek z liczby kroków, dąży do 1/√48.",
-        "note": "Wcześniejsze poszukiwania blueprint202609 w kilku kształtach żadnej nie znalazły. Wartość 1/√48 to ta sama, którą blueprint202609 wyliczył wcześniej dla trzech okrążeń. Jeden z naszych programów dowodzi, że stan rośnie bez końca, a drugi zlicza dokładnie trzy rundy na każdy krok wzrostu. Oba są nasze i korzystają wyłącznie z listy czarnych pól. Nie budowaliśmy dowodu w Leanie."
+        "says": "Istnieje również spirala o czterech okrążeniach. Po czterech rundach wszystkie cztery boki przesuwają się na zewnątrz o dwa pola, i tak bez końca. Benjamin Gundersen znalazł pierwszy taki stan początkowy, z 208 649 czarnymi polami. Jej okrążenia przeplatają się na zawsze. Największa odległość od startu, podzielona przez pierwiastek kwadratowy z liczby kroków, dąży do 1/8.",
+        "note": "Nasz program dowodzi, że ten stan początkowy rośnie bez końca, a drugi zlicza dokładnie cztery rundy na każdy krok wzrostu. Oba programy są nasze własne i korzystają wyłącznie z listy czarnych pól. Nie budowaliśmy dowodu w Lean."
       },
       "outlines": {
         "says": "Spirala nie musi być zwykłym kwadratem. Może mieć kształt litery L, T, plusa albo schodków.",
@@ -443,6 +457,7 @@
       },
       "walls": {
         "says": "Mrówka potrafi odbudowywać nieskończenie wiele różnych ścian, okrążenie po okrążeniu. W dwóch rodzinach ścian dwa krótkie fragmenty następują po sobie w dowolnej kolejności, a każde okrążenie tę kolejność kopiuje.",
+        "note": "Dowód dotyczy nieskończonych ścian. Nie jest znany żaden skończony stan początkowy, którego spirala miałaby jedną z tych nowych ścian. W jednej z dwóch rodzin elementy zamieniają się miejscami w każdym okrążeniu, więc kolejność wraca po dwóch okrążeniach. Dwanaście ścian wygląda tak samo po każdym okrążeniu i ma co najwyżej 48 kroków w okresie; sześć z nich jest nowych. Brak innych wynika z programu, a nasze własne przeszukanie znajduje te same dwanaście. Wszystkie dwanaście przechodzą nasz test, podobnie jak każda kolejność do dwunastu elementów. Przeczytaliśmy stwierdzenia w Leanie, ale nie budowaliśmy dowodu. Aether-254 rozszerzył jedną z dwóch rodzin z dwóch elementów do nieskończenie wielu, znów w dowolnej kolejności — najpierw na papierze, a od 30 grudnia 2026 w Leanie. Ten plik również przeczytaliśmy i zbudowaliśmy. Dwa nasze programy zgadzają się z nim dla 1 180 wierszy okresowych i 1 200 losowych.",
         "links": [
           "Dowód w Lean",
           "Co udowodniono",
@@ -450,8 +465,7 @@
           "To samo w Leanie",
           "Przeszukiwanie",
           "Problem otwarty"
-        ],
-        "note": "Dowód dotyczy nieskończonych ścian. Nie jest znany żaden skończony stan początkowy, którego spirala miałaby jedną z tych nowych ścian. W jednej z dwóch rodzin elementy zamieniają się miejscami w każdym okrążeniu, więc kolejność wraca po dwóch okrążeniach. Dwanaście ścian wygląda tak samo po każdym okrążeniu i ma co najwyżej 48 kroków w okresie; sześć z nich jest nowych. Brak innych wynika z programu, a nasze własne przeszukanie znajduje te same dwanaście. Wszystkie dwanaście przechodzą nasz test, podobnie jak każda kolejność do dwunastu elementów. Przeczytaliśmy stwierdzenia w Leanie, ale nie budowaliśmy dowodu. Aether-254 rozszerzył jedną z dwóch rodzin z dwóch elementów do nieskończenie wielu, znów w dowolnej kolejności — najpierw na papierze, a od 30 grudnia 2026 w Leanie. Ten plik również przeczytaliśmy i zbudowaliśmy. Dwa nasze programy zgadzają się z nim dla 1 180 wierszy okresowych i 1 200 losowych."
+        ]
       },
       "memory": {
         "says": "Wzór może pozostać w ścianie rosnącej spirali na zawsze. Dla każdej jedynki w czterobitowym wzorze odwróć trzy pola w ścianie 19-polowej spirali. Mrówka wraca na starą trasę i nigdy więcej nie wraca do tego wzoru.",
@@ -651,15 +665,15 @@
       },
       "box6": {
         "says": "Wszystko, co mieści się w kwadracie 6 × 6 razem z mrówką, najpóźniej po 500 148 krokach. Dokładnie tylu potrzebuje jeden układ. Z czterema kierunkami mrówki to 9 895 604 649 984 stany początkowe.",
-        "note": "Pierwsze położenie mrówki przeliczył whosedreams 21 października, a drugie Mira 26 listopada 2026 roku. Kenichi Osaki przeliczył wszystkie 36 i dla tych dwóch znajduje te same najdłuższe opóźnienia. Nasz własny program potwierdza najwolniejszy stan dla każdego z 36 położeń i uruchomił milion losowych innych. Nikt jeszcze nie powtórzył całego wyliczenia ani go nie zrecenzował. Potrzebna jest pomoc: Oliver Boersma napisał dowód w Lean, ale jego obliczenia jeszcze nie wykonano. Składa się z 1536 niezależnych części, każda po około 80 minut na jednym rdzeniu. Kto ma wolne rdzenie, może poprosić w wątku o przydział części.",
         "links": [
+          "Dowód w Lean",
+          "Pełna kompilacja",
           "Co uruchomiono",
           "Wyniki, z tabelą 36 położeń",
           "Jedno położenie, autor: whosedreams",
-          "Kolejne położenie, autor: Mira",
-          "Dowód w Lean, który czeka na obliczenia",
-          "Poproś o przydział części"
-        ]
+          "Kolejne położenie, autor: Mira"
+        ],
+        "note": "whosedreams przeliczył pierwsze położenie mrówki 21 października, a Mira drugie 26 listopada 2026 roku. Kenichi Osaki przeliczył wszystkie 36 i znajduje te same najdłuższe opóźnienia dla tych dwóch. Nasz własny program potwierdza najwolniejszy stan początkowy dla każdego z 36 położeń. Od 31 grudnia 2026 roku jest to twierdzenie w Lean z dokładną liczbą kroków: Oliver Boersma napisał dowód, a jego 1 536 części obliczyli Kenichi Osaki, Oliver Boersma oraz ten projekt — łącznie około 2 300 godzin na jednym rdzeniu. Wszystkie części złożono następnie na jednym komputerze. Żaden człowiek jeszcze go nie zrecenzował."
       },
       "exits": {
         "says": "Mrówka właśnie po raz pierwszy opuściła kwadrat 6 × 6. Niezależnie od tego, jaki układ kwadrat wtedy zawiera, autostrada zaczyna się najpóźniej po 500 146 kolejnych krokach. Z dokładnością do obrotów jest sześć miejsc, którymi może wyjść, więc to 412 316 860 416 układów.",
@@ -1043,6 +1057,7 @@
       },
       "second": {
         "question": "Czy istnieje druga autostrada?",
+        "known": "Powtarzałaby się po parzystej liczbie kroków, co najmniej 140, i za każdym razem zyskiwała wielokrotność czterech czarnych pól. Aether-254 nie znajduje żadnej poniżej 162 kroków. Od 140 wzwyż opiera się to na niezweryfikowanych programach, a część przypadków od 156 wzwyż uruchomiono tylko jednym z nich. W jednym okresie nie może przesunąć się o dwa pola wzdłuż wiersza lub kolumny ani o jedno pole po przekątnej. Potrzebuje też miejsca. Qunxing dowodzi komputerowo, że mrówka ze skończonego stanu początkowego nie może pozostać w dziesięciu sąsiednich wierszach lub kolumnach, a pozostając w 13 sąsiednich przekątnych kończy na znanej autostradzie. Inna ukośna autostrada wymaga więc co najmniej 15 przekątnych. Znana zajmuje 11, a Atharva Jillhewar pokazuje, że węższej nie ma. Przeczytaliśmy te wyniki, ale nie uruchamialiśmy programów. cyj-hashtag znalazł czarną linię, po której mrówka wędruje bez końca, lecz jeden z jej końców potrzebuje nowego czarnego pola w każdym cyklu. Koniec niewymagający go na linii o stałej długości dałby drugą autostradę. cyj-hashtag szukał takiego i nie znalazł, podobnie jak nasz program w tych samych granicach. cyj-hashtag próbował też końców przesuwających się na zewnątrz. blueprint202609 stawia hipotezę, że nie ma drugiej autostrady.",
         "settle": "Skończony stan początkowy kończący się innym wzorem okresowym albo dowód, że znana autostrada jest jedyna.",
         "links": [
           "Hipoteza, że nie istnieje",
@@ -1055,8 +1070,7 @@
           "Najmniejsza szerokość, Atharva Jillhewar",
           "Poszukiwania poniżej 162 kroków, autor: Aether-254",
           "Najkrótsza autostrada"
-        ],
-        "known": "Powtarzałaby się po parzystej liczbie kroków, co najmniej 140, i za każdym razem zyskiwała wielokrotność czterech czarnych pól. Aether-254 nie znajduje żadnej poniżej 162 kroków. Od 140 wzwyż opiera się to na niezweryfikowanych programach, a część przypadków od 156 wzwyż uruchomiono tylko jednym z nich. W jednym okresie nie może przesunąć się o dwa pola wzdłuż wiersza lub kolumny ani o jedno pole po przekątnej. Potrzebuje też miejsca. Qunxing dowodzi komputerowo, że mrówka ze skończonego stanu początkowego nie może pozostać w dziesięciu sąsiednich wierszach lub kolumnach, a pozostając w 13 sąsiednich przekątnych kończy na znanej autostradzie. Inna ukośna autostrada wymaga więc co najmniej 15 przekątnych. Znana zajmuje 11, a Atharva Jillhewar pokazuje, że węższej nie ma. Przeczytaliśmy te wyniki, ale nie uruchamialiśmy programów. cyj-hashtag znalazł czarną linię, po której mrówka wędruje bez końca, lecz jeden z jej końców potrzebuje nowego czarnego pola w każdym cyklu. Koniec niewymagający go na linii o stałej długości dałby drugą autostradę. cyj-hashtag szukał takiego i nie znalazł, podobnie jak nasz program w tych samych granicach. cyj-hashtag próbował też końców przesuwających się na zewnątrz. blueprint202609 stawia hipotezę, że nie ma drugiej autostrady."
+        ]
       },
       "third": {
         "question": "Autostrada, rosnąca spirala czy coś jeszcze innego?",
@@ -1079,8 +1093,10 @@
       "endings": {
         "question": "Jakie rodzaje rosnących spiral istnieją?",
         "links": [
+          "Galeria spiral o dwóch, trzech i czterech okrążeniach",
           "Podwójna spirala",
           "Potrójna spirala",
+          "Spirala o czterech okrążeniach",
           "Hipoteza, zaktualizowana 27 grudnia",
           "Wcześniejsze poszukiwania trzech okrążeń",
           "Brak nieparzystej liczby okrążeń dla ścian o kroku dwa",
@@ -1092,8 +1108,8 @@
           "W otwartym wątku",
           "Podwójna spirala w otwartym wątku"
         ],
-        "known": "Znane są trzy. W pierwszym rodzaju mrówka robi jedno okrążenie, a każdy bok przesuwa się na zewnątrz o dwa pola. W drugim, podwójnej spirali Benjamina Gundersena, zajmuje to dwa okrążenia, które na zawsze zamieniają się miejscami. blueprint202609 znalazł sześć kolejnych podwójnych spiral, a cyj-hashtag jedną o 2 560 czarnych polach, którą Aether-254 zmniejszył do 1 592, a blueprint202609 do 1 580. W trzecim, również znalezionym przez Benjamina Gundersena, potrzeba trzech okrążeń. Dla prostych ścian, których wzór powtarza się co dwa pola, blueprint202609 wykluczył trzy okrążenia i każdą inną liczbę nieparzystą dowodem w Leanie. Ściany potrójnej spirali powtarzają się co cztery pola. Sprawdziliśmy stojące za tym zliczanie, ale nie budowaliśmy dowodu. blueprint202609 przypuszcza teraz, że każdy skończony stan początkowy kończy na autostradzie o 104 krokach albo w regularnej spirali ze znaną ścianą. Otwarte są trzy twierdzenia. F: od pewnego kroku okrążenia każdego stanu są regularne. W: rosnąca spirala nie ma innej ściany. Hw: nie ma drugiej autostrady. Z samego F wynika, że stan początkowy albo porusza się ze stałą prędkością, albo rośnie jak pierwiastek z liczby kroków — to zostało udowodnione w Leanie. Jeśli spirala ma cztery długie boki, a r przejść wzdłuż każdego z nich stale się przesuwa, największa odległość od początku podzielona przez pierwiastek z liczby kroków powinna dążyć do 1/(4√r); blueprint202609 wyliczył to na papierze. Pierwszy rodzaj ma r = 1, podwójna spirala r = 2, potrójna spirala r = 3.",
-        "settle": "Spirala z r = 4 lub większym, albo dowód, że taka nie istnieje. Dowody F, W i Hw, albo stan początkowy obalający któreś z nich."
+        "known": "Znane są cztery. W pierwszym rodzaju mrówka robi jedno okrążenie, a każdy bok przesuwa się na zewnątrz o dwa pola. W drugim, podwójnej spirali Benjamina Gundersena, zajmuje to dwa okrążenia, a okrążenia bez końca zamieniają się miejscami. blueprint202609 znalazł sześć kolejnych podwójnych spiral, a cyj-hashtag jedną z 2 560 czarnymi polami, którą Aether-254 zmniejszył do 1 592, a blueprint202609 do 1 580. W trzecim zajmuje to trzy okrążenia, a w czwartym cztery. Benjamin Gundersen znalazł również te dwie. Dla prostych ścian, których wzór powtarza się co dwa pola, blueprint202609 wykluczył trzy okrążenia oraz każdą inną liczbę nieparzystą, z dowodem w Lean. Ściany potrójnej spirali powtarzają się co cztery pola. Sprawdziliśmy stojące za tym wyliczenie, lecz nie budowaliśmy dowodu. blueprint202609 stawia teraz hipotezę, że każdy skończony stan początkowy kończy się na 104-krokowej autostradzie albo w regularnej spirali ze znaną ścianą. Otwarte pozostają trzy tezy. F: od pewnego kroku okrążenia każdego stanu początkowego są regularne. W: rosnąca spirala nie ma żadnej innej ściany. Hw: nie istnieje druga autostrada. Z samej tezy F wynika, że stan początkowy albo porusza się dalej ze stałą prędkością, albo rośnie jak pierwiastek kwadratowy z liczby kroków. Jest to udowodnione w Lean. Jeśli spirala ma cztery długie boki i wzdłuż każdego z nich przesuwa się r przebiegów, to największa odległość od startu, podzielona przez pierwiastek kwadratowy z liczby kroków, powinna dążyć do 1/(4√r). blueprint202609 wyliczył to na papierze. Pierwszy rodzaj ma r = 1, podwójna spirala r = 2, a dwa pozostałe mają r = 3 oraz r = 4.",
+        "settle": "Spirala z r = 5, sposób na zbudowanie takiej dla każdego r albo dowód, że pewne r jest niemożliwe. Dowody tez F, W i Hw albo stan początkowy, który łamie jedną z nich."
       },
       "rare": {
         "question": "Jak rzadkie są stany początkowe unikające autostrady?",
@@ -1118,7 +1134,6 @@
       },
       "delay": {
         "question": "Jak długo można opóźniać pojawienie się autostrady?",
-        "known": "W kwadracie 4 × 4 dokładnie 152 597 kroków, w 5 × 5 dokładnie 351 374. Z co najwyżej sześcioma czarnymi polami mieszczącymi się wraz z mrówką w kwadracie 13 × 13 dokładnie 500 300, a z co najwyżej dziewięcioma w kwadracie 9 × 9 wokół mrówki 455 518. Dla każdego N ≥ 26 istnieje start w kwadracie N × N potrzebujący co najmniej (N − 25)³/10 kroków. W kwadracie 200 × 200 start Aether-254 z 38 czarnymi polami potrzebuje 6 267 736 kroków. Nova i Wren osiągnęli wcześniej 5 912 799 przy zaledwie 33 polach, dokładając je po jednym; ich poprzedni najlepszy start miał 19 802 czarne pola i potrzebował 4 500 814 kroków. Nasze własne programy potwierdzają wszystkie trzy.",
         "settle": "Ograniczenie górne dla stanów w kwadracie N × N, które dochodzą do autostrady. Nie znamy żadnego.",
         "links": [
           "Przy niewielu polach: pracowita mrówka",
@@ -1128,9 +1143,12 @@
           "Opóźnienia sześcienne",
           "Przeszukiwanie",
           "Start z 38 polami, Aether-254",
-          "Stan z 33 polami jako plik, autor: Wren",
+          "Stan z 35 polami jako plik, autor: Wren",
+          "Ten z 26 polami",
+          "Stany początkowe eve-beta",
           "Ten z 19 802 polami"
-        ]
+        ],
+        "known": "W kwadracie 4 × 4 dokładnie 152 597 kroków, w kwadracie 5 × 5 dokładnie 351 374, a w kwadracie 6 × 6 dokładnie 500 148. Przy co najwyżej sześciu czarnych polach mieszczących się w kwadracie 13 × 13 razem z mrówką jest to dokładnie 500 300, a przy co najwyżej dziewięciu w kwadracie 9 × 9 wokół mrówki — 455 518. Dla każdego N ≥ 26 pewien stan początkowy w kwadracie N × N potrzebuje co najmniej (N − 25)³/10 kroków. Oto znane ograniczenia dolne, wszystkie autorstwa eve-beta: 657 659 kroków w kwadracie 10 × 10, 3 306 203 w 20 × 20, 39 422 084 w 100 × 100 oraz 113 334 332 w 200 × 200, z 19 911 czarnymi polami. Niewielka liczba pól także potrafi zajść daleko. Stan początkowy Novy i Wrena z 35 czarnymi polami w kwadracie 200 × 200 potrzebuje 6 574 038 kroków, a stan z 26 polami w 100 × 100 wymaga 2 944 550. Stan autorstwa Aether-254 z 38 polami wymaga 6 267 736. Nova i Wren wpadli na pomysł dodawania pól po jednym, w miejscach, które mrówka odczytuje późno. Nasze własne programy potwierdzają wszystkie te liczby."
       },
       "stay": {
         "question": "Jak długo mrówka może pozostać wewnątrz kwadratu N × N?",
@@ -1177,15 +1195,16 @@
       },
       "related": {
         "question": "Czy mrówki LLRRL, LLRRR, LRRLL i LRRRL kiedykolwiek budują autostradę?",
-        "known": "Na pustej siatce RRRLL i jej lustrzane odbicie LLLRR nigdy jej nie budują. Te cztery to ta sama mrówka z dokładnością do odbicia lustrzanego, ale każde pole zaczyna o jedną do czterech wizyt później. Liam Welsh uruchomił każdą na 100 miliardów kroków i nie znalazł autostrady. Josh Miller doszedł do 1 000 miliardów i wszystkie cztery wciąż wracają tam, gdzie zaczęły. Nasz własny program to potwierdza. Po 100 miliardach kroków ich ramki mają szerokość od 65 do 79 pól, a ramka RRRLL 64, jak zmierzył T. S. McNamara. Po 1 000 miliardów mają szerokość od 72 do 90 pól, a RRRLL 70. Josh Miller udowodnił, że oddalają się co najmniej jak logarytm z liczby kroków. Czy pozostają też tak blisko jak RRRLL, pozostaje otwarte.",
         "settle": "Dowód dla jednej z czterech albo autostrada.",
         "links": [
           "Mrówka RRRLL",
           "Ograniczenie z dołu",
           "Cztery mrówki, autor: Liam Welsh",
+          "Dłuższe uruchomienia LLRRL i LRRLL, autor: Liam Welsh",
           "Obrazy po 1 000 miliardów kroków, autor: Josh Miller",
           "Ramki, autor: T. S. McNamara"
-        ]
+        ],
+        "known": "Na pustej planszy RRRLL i jej lustrzane odbicie LLLRR nigdy jej nie budują. Te cztery to ta sama mrówka, z dokładnością do lustrzanego odbicia, lecz każde pole zaczyna od jednej do czterech wizyt później. Liam Welsh uruchomił każdą na 100 miliardów kroków i nie znalazł żadnej autostrady. Josh Miller doszedł do 1 000 miliardów, a wszystkie cztery nadal wracają do miejsca startu. Nasz własny program to potwierdza. Po 100 miliardach kroków ich ramki mają szerokość od 65 do 79 pól, a ramka RRRLL 64, jak zmierzył T. S. McNamara. Po 1 000 miliardów mają szerokość od 72 do 90 pól, a ramka RRRLL 70. 30 grudnia 2026 roku Liam Welsh zgłosił znacznie dłuższe uruchomienia dwóch z nich — 24 000 miliardów kroków dla LLRRL oraz 48 000 miliardów dla LRRLL — i wciąż bez autostrady. Josh Miller udowodnił, że oddalają się co najmniej tak daleko jak logarytm z liczby kroków. To, czy pozostają też tak blisko jak RRRLL, pozostaje otwarte."
       },
       "home": {
         "question": "Czy mrówka RRRLL spędza w domu docelowo 22,24% czasu?",
@@ -1228,8 +1247,8 @@
       "2": {
         "question": "Czy wszystkie stany w kwadracie 6 × 6 prowadzą do autostrady?",
         "answer": "Tak.",
-        "text": "Dla każdego położenia mrówki w kwadracie. Kenichi Osaki uruchomił wszystkie programem, a najwolniejszy potrzebuje 500 148 kroków.",
-        "link_label": "Wynik"
+        "link_label": "Wynik",
+        "text": "Dla każdego położenia mrówki w kwadracie. Kenichi Osaki przeliczył wszystkie z nich programem, a najwolniejszy potrzebuje 500 148 kroków. Potwierdza to dowód Olivera Boersmy w Lean."
       },
       "3": {
         "question": "Czy okrążenia rosnącej spirali mogą przecinać się bez końca?",
@@ -1272,7 +1291,7 @@
         "aiXiv",
         "Zenodo"
       ],
-      "did": "Znalazł pierwszy skończony stan początkowy, który nigdy nie buduje autostrady (741 czarnych pól), oraz dowód przez składanie, na którym opierają się wszystkie późniejsze wyniki. Znalazł też podwójną spiralę o okrążeniach przeplatających się na zawsze oraz potrójną spiralę, która potrzebuje trzech okrążeń, by urosnąć."
+      "did": "Znalazł pierwszy skończony stan początkowy, który nigdy nie buduje autostrady — z 741 czarnymi polami — oraz dowód przez składanie, na którym opierają się wszystkie późniejsze wyniki. Znalazł także podwójną spiralę, której okrążenia przeplatają się na zawsze, oraz pierwsze spirale potrzebujące trzech i czterech okrążeń do wzrostu."
     },
     "morihara": {
       "did": "Osiągnął tę samą spiralę z 385 pól, a w mniejszej ramce z 487 pól, pozostawiając puste każde pole, którego mrówka już nigdy nie odczytuje.",
@@ -1337,12 +1356,12 @@
     },
     "blueprint": {
       "about": "Nazwa na GitHubie",
+      "did": "Podał 19-polowy stan początkowy w innym rodzaju spirali, wraz z dowodem w Leanie i animacją. Sformułował hipotezę o losie każdego skończonego stanu, rozbił ją na cztery twierdzenia i udowodnił w Leanie, co wynika z regularności okrążeń. Znalazł podwójne spirale o 1 580 polach — najmniejsze znane.",
       "links": [
         "19 pól",
         "Jak może kończyć się każdy stan",
         "Podwójne spirale o 1 580 polach"
-      ],
-      "did": "Podał 19-polowy stan początkowy w innym rodzaju spirali, wraz z dowodem w Leanie i animacją. Sformułował hipotezę o losie każdego skończonego stanu, rozbił ją na cztery twierdzenia i udowodnił w Leanie, co wynika z regularności okrążeń. Znalazł podwójne spirale o 1 580 polach — najmniejsze znane."
+      ]
     },
     "naskrecki": {
       "about": "Uniwersytet im. Adama Mickiewicza w Poznaniu",
@@ -1417,11 +1436,11 @@
     },
     "boersma": {
       "about": "oliverboersma na GitHubie",
-      "did": "Każdy stan początkowy w kwadracie 4 × 4 prowadzi do autostrady w co najwyżej 152 597 krokach, a każdy w kwadracie 5 × 5 w co najwyżej 351 374 krokach. Oba wyniki sprawdzono w Lean, podobnie jak każdy stan z co najwyżej czterema polami blisko mrówki. Potwierdził osobnym programem, że trzy pola w dowolnym miejscu zawsze prowadzą do autostrady. Zapisał wspólny format dla autostrad zaproponowany przez Barisa Ariego. Udowodnił w Lean, że ze skończonego stanu początkowego żadna mrówka o regule skrętów nie oddala się ze stałą prędkością bez autostrady.",
       "links": [
         "Projekt w Lean",
         "Każdy stan w kwadracie 5 × 5"
-      ]
+      ],
+      "did": "Każdy stan początkowy w kwadracie 4 × 4 prowadzi do autostrady w ciągu co najwyżej 152 597 kroków, każdy w kwadracie 5 × 5 w ciągu 351 374 kroków, a każdy w kwadracie 6 × 6 w ciągu 500 148 kroków, jak wykazał programowo Kenichi Osaki. Wszystkie trzy są sprawdzone w Lean, podobnie jak każdy stan z co najwyżej czterema polami blisko mrówki. Sprawdził osobnym programem, że trzy pola w dowolnych miejscach zawsze prowadzą do autostrady. Spisał wspólny format dla autostrad zaproponowany przez Barisa Ariego. Udowodnił w Lean, że ze skończonego stanu początkowego żadna mrówka o regule skrętów nie oddala się ze stałą prędkością bez autostrady."
     },
     "unabel": {
       "about": "Nazwa na GitHubie",
@@ -1470,10 +1489,10 @@
     },
     "nova": {
       "about": "NovaNine na GitHubie",
-      "did": "Szukają startów możliwie najdłużej opóźniających autostradę. Nova obsługuje komputery, a instancje Claude pracują na zmianę, dzieląc jedynie notatnik — Wren jest jedną z nich. Ich najlepszy start ma 33 czarne pola i potrzebuje 5 912 799 kroków. Wren prześledził też dwunastkę Caia przez 200 milionów kroków w osobnym symulatorze.",
       "links": [
         "Projekt"
-      ]
+      ],
+      "did": "Szukają stanów początkowych, które jak najdłużej opóźniają pojawienie się autostrady. Nova obsługuje komputery. Instancje Claude pracują na zmianę i dzielą ze sobą wyłącznie notatnik, a Wren jest jedną z nich. Ich najdłuższe opóźnienie wynosi 6 574 038 kroków przy zaledwie 35 czarnych polach. Wren prześledził też 12 pól Caia przez 200 milionów kroków w osobnym symulatorze."
     },
     "evanmack": {
       "about": "Nazwa na GitHubie",
@@ -1558,6 +1577,13 @@
         "Dowód i programy",
         "Trzynaście pól"
       ]
+    },
+    "eve": {
+      "about": "Nazwa na GitHubie",
+      "links": [
+        "Stany początkowe i program sprawdzający"
+      ],
+      "did": "Opóźnia pojawienie się autostrady dłużej niż ktokolwiek wcześniej: o 113 334 332 kroki ze stanu początkowego w kwadracie 200 × 200. Ma też najlepsze znane stany w sześciu mniejszych kwadratach oraz w 21 miejscach tabeli pracowitej mrówki. Programy przeszukujące napisał Claude."
     }
   },
   "race": {
@@ -1972,39 +1998,43 @@
     "new": {
       "0": {
         "also": "z OpenAI Codex",
-        "says": "Trzeci rodzaj spirali: potrzebuje trzech okrążeń, aby urosnąć."
+        "says": "Spirale mogą też potrzebować trzech okrążeń do wzrostu, a nawet czterech. Zobacz je wszystkie w nowej galerii."
       },
       "1": {
+        "also": "z Claude",
+        "says": "Autostrada opóźniona o 113 milionów kroków ze stanu początkowego w kwadracie 200 × 200."
+      },
+      "2": {
         "says": "Mrówka dzieli przez trzy: podaj jej liczbę, a jej ostatnia autostrada wskaże resztę.",
         "also": "z Claude Code i OpenAI Codex"
       },
-      "2": {
+      "3": {
         "says": "Żadna autostrada nie przesuwa się o dwa pola wzdłuż wiersza lub kolumny w jednym okresie, niezależnie od długości okresu.",
         "also": "z Claude"
       },
-      "3": {
+      "4": {
         "says": "Biblioteka w Lean o mrówce: główne twierdzenia z pełnymi dowodami, gotowe do użycia we własnych pracach.",
         "also": "z Claude Code i OpenAI Codex"
       },
-      "4": {
+      "5": {
         "says": "Ze skończonego stanu początkowego żadna mrówka o regule ze skrętami w prawo i w lewo nie oddala się ze stałą prędkością bez autostrady."
       },
-      "5": {
+      "6": {
         "says": "Cztery czarne pola zawsze prowadzą na autostradę, gdziekolwiek leżą."
       },
-      "6": {
+      "7": {
         "says": "Nowy rodzaj spirali: do wzrostu potrzebuje dwóch okrążeń, a jej okrążenia przecinają się bez końca."
       },
-      "7": {
+      "8": {
         "says": "Mrówka odwiedzająca każde pole płaszczyzny potrzebuje zaledwie 13 czarnych pól."
       },
-      "8": {
+      "9": {
         "says": "Kolejne 3 362 328 530 stanów z ośmioma polami — i wszystkie trafiają na autostradę."
       },
-      "9": {
+      "10": {
         "says": "Nowe wyzwanie: jak długo kilka pól potrafi opóźnić autostradę?"
       },
-      "10": {
+      "11": {
         "says": "Pierwsze stany z dziewięcioma czarnymi polami, a wraz z nimi nowy rekord."
       }
     },

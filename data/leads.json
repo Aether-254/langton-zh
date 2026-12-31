@@ -1,10 +1,99 @@
 {
  "leads": [
   {
+   "url": "https://github.com/Aussiemini/langton-spirals",
+   "title": "Aussiemini/langton-spirals",
+   "source": "GitHub repositories",
+   "seen": "2026-12-31T15:33:37Z",
+   "status": "new",
+   "best": 11,
+   "changed": "2026-12-31T14:44:20Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8257821017",
+   "title": "Answer by lcww1 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-31T15:33:37Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8257739389",
+   "title": "Answer by lcww1 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-31T15:33:37Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8257739103",
+   "title": "Answer by lcww1 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-31T15:33:37Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8257113935",
+   "title": "Answer by Aussiemini in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-31T15:33:37Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8254222434",
+   "title": "Answer by Aussiemini in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-31T14:39:13Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8253568669",
+   "title": "Answer by Aussiemini in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-31T12:27:46Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8252349023",
+   "title": "Answer by wren-ant in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-31T11:58:40Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8252220924",
+   "title": "Answer by Aussiemini in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-31T11:58:40Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8252064366",
+   "title": "Answer by lcww1 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-31T11:58:40Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8251519906",
+   "title": "Answer by eve-beta in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-31T11:58:40Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8250292229",
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
-   "seen": "2026-12-31T09:50:24Z",
+   "seen": "2026-12-31T09:38:35Z",
    "status": "new",
    "best": null
   },
@@ -12,7 +101,7 @@
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8250076605",
    "title": "Answer by Aussiemini in our repository",
    "source": "GitHub issues and answers to us",
-   "seen": "2026-12-31T09:50:24Z",
+   "seen": "2026-12-31T09:38:35Z",
    "status": "new",
    "best": null
   },
@@ -20,7 +109,7 @@
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8248965596",
    "title": "Answer by Aussiemini in our repository",
    "source": "GitHub issues and answers to us",
-   "seen": "2026-12-31T09:50:24Z",
+   "seen": "2026-12-31T09:38:35Z",
    "status": "new",
    "best": null
   },
@@ -28,7 +117,7 @@
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8248720224",
    "title": "Answer by Aussiemini in our repository",
    "source": "GitHub issues and answers to us",
-   "seen": "2026-12-31T09:50:24Z",
+   "seen": "2026-12-31T09:38:35Z",
    "status": "new",
    "best": null
   },
@@ -36,15 +125,15 @@
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8246672749",
    "title": "Answer by 404RubberDuck in our repository",
    "source": "GitHub issues and answers to us",
-   "seen": "2026-12-31T09:50:24Z",
+   "seen": "2026-12-31T07:18:28Z",
    "status": "new",
    "best": null
   },
   {
-   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8242991781",
-   "title": "Answer by Aether-254 in our repository",
-   "source": "GitHub issues and answers to us",
-   "seen": "2026-12-31T09:50:24Z",
+   "url": "https://github.com/daesaka/langton-terminal-highway-verification",
+   "title": "daesaka/langton-terminal-highway-verification",
+   "source": "GitHub repositories",
+   "seen": "2026-12-31T05:07:24Z",
    "status": "new",
    "best": null
   },
@@ -52,7 +141,24 @@
    "url": "https://hexagonmath.org/abs/2612.12949v1",
    "title": "The Terminal Highway of Langton's Ant on Hyperbolic Square Tilings: A Uniform Computer-Assisted Theorem",
    "source": "Hexagon",
-   "seen": "2026-12-31T09:50:24Z",
+   "seen": "2026-12-31T05:07:24Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/Aether-254/langtonsant",
+   "title": "Aether-254/langtonsant",
+   "source": "GitHub repositories",
+   "seen": "2026-12-31T03:31:23Z",
+   "status": "new",
+   "best": 12,
+   "changed": "2026-12-31T03:26:05Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8242991781",
+   "title": "Answer by Aether-254 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2026-12-31T03:31:23Z",
    "status": "new",
    "best": null
   },
@@ -60,7 +166,7 @@
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8241700675",
    "title": "Answer by Aether-254 in our repository",
    "source": "GitHub issues and answers to us",
-   "seen": "2026-12-31T02:25:13Z",
+   "seen": "2026-12-31T02:43:04Z",
    "status": "new",
    "best": null
   },
@@ -286,15 +392,6 @@
    "best": null
   },
   {
-   "url": "https://github.com/Aether-254/langtonsant",
-   "title": "Aether-254/langtonsant",
-   "source": "GitHub repositories",
-   "seen": "2026-12-30T15:15:00Z",
-   "status": "new",
-   "best": 12,
-   "changed": "2026-12-30T14:41:01Z"
-  },
-  {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8224380927",
    "title": "Answer by Aether-254 in our repository",
    "source": "GitHub issues and answers to us",
@@ -366,15 +463,6 @@
    "seen": "2026-12-29T23:45:14Z",
    "status": "reviewed",
    "best": null
-  },
-  {
-   "url": "https://github.com/Aussiemini/langton-spirals",
-   "title": "Aussiemini/langton-spirals",
-   "source": "GitHub repositories",
-   "seen": "2026-12-29T21:25:03Z",
-   "status": "reviewed",
-   "best": 11,
-   "changed": "2026-12-29T21:00:58Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8199864293",

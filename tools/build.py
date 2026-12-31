@@ -948,6 +948,78 @@ def ask_page(tr=None, locales=None, default_locale="en", asset_prefix=""):
     return text
 
 
+def spirals_version():
+    spirals = SITE / "spirals"
+    if not spirals.exists():
+        return version()
+    return hashlib.sha256(
+        b"".join(f.read_bytes() for f in sorted(spirals.iterdir()) if f.is_file()) + version().encode()
+    ).hexdigest()[:10]
+
+
+def spirals_page(tr=None, locales=None, default_locale="en", asset_prefix=""):
+    tr = _tr(tr)
+    locales = locales or [tr.locale]
+    is_root = tr.locale == default_locale
+    sp_asset_prefix = "../" + asset_prefix
+    sp_prefix = "" if is_root else "../../spirals/"
+    canonical = f"{SITE_URL}spirals/" if is_root else f"{SITE_URL}{tr.locale}/spirals/"
+    tr_params = {"spirals_prefix": sp_prefix}
+    fields = {
+        "html_lang": tr.html_lang,
+        "dir": tr.direction,
+        "asset_prefix": sp_asset_prefix,
+        "spirals_prefix": sp_prefix,
+        "canonical_url": canonical,
+        "hreflang_links": hreflang_links(tr, locales, default_locale, subpath="spirals/"),
+        "locale_switcher": locale_switcher(tr, locales, default_locale, subpath="spirals/"),
+        "locale_redirect": locale_redirect(tr, locales, default_locale, subpath="spirals/"),
+        "lap_1": tr.t("spirals.lap_n", n=1),
+        "lap_2": tr.t("spirals.lap_n", n=2),
+        "lap_3": tr.t("spirals.lap_n", n=3),
+    }
+    raw = {"hreflang_links", "locale_switcher", "locale_redirect"}
+    text = (SITE / "spirals/index.html").read_text(encoding="utf-8")
+    text = T_TAG_RE.sub(
+        lambda m: tr.t(m.group(2), **tr_params) if m.group(1) == "tr" else tr.te(m.group(2), **tr_params),
+        text,
+    )
+    for key, value in fields.items():
+        text = text.replace("{{" + key + "}}", str(value) if key in raw else e(value))
+    card_ids = ("g741", "g8318", "w6253", "n6297", "s5929", "c2560", "b1580", "t25568")
+    cards = {}
+    for cid in card_ids:
+        entry = {"title": tr.t(f"spirals.card_{cid}_title")}
+        if cid != "g741":
+            entry["look"] = tr.t(f"spirals.card_{cid}_look")
+        cards[cid] = entry
+    bundle = {
+        "locale": tr.html_lang,
+        "messages": {
+            "play": tr.t("js.play"),
+            "pause": tr.t("js.pause"),
+            "lap_n": tr.t("spirals.lap_n"),
+            "lap_one": tr.t("spirals.js_lap_one"),
+            "lap_other": tr.t("spirals.js_lap_other"),
+            "moved_one": tr.t("spirals.js_moved_one"),
+            "moved_other": tr.t("spirals.js_moved_other"),
+            "the_start": tr.t("spirals.js_the_start"),
+            "step": tr.t("spirals.js_step"),
+            "shown_start": tr.t("spirals.js_shown_start"),
+            "start_item": tr.t("spirals.js_start_item"),
+            "open_aria": tr.t("spirals.js_open_aria"),
+        },
+        "cards": cards,
+    }
+    text = text.replace("{{spirals_i18n_json}}", json.dumps(bundle, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
+    assert "{{" not in text, text[text.index("{{"):][:60]
+    ver, mark = version(), spirals_version()
+    text = text.replace(f'"{sp_asset_prefix}site.css"', f'"{sp_asset_prefix}site.css?v={ver}"')
+    text = text.replace(f'"{sp_prefix}spirals.css"', f'"{sp_prefix}spirals.css?v={mark}"')
+    text = text.replace(f'"{sp_prefix}spirals.js"', f'"{sp_prefix}spirals.js?v={mark}"')
+    return text
+
+
 # --- output ------------------------------------------------------------------------
 
 def version():
@@ -1052,6 +1124,12 @@ def _write_locale(locale_out, tr, private, locales, default_locale, asset_prefix
             ask_page(tr=tr, locales=locales, default_locale=default_locale, asset_prefix=asset_prefix),
             encoding="utf-8",
         )
+    if (SITE / "spirals/index.html").exists():
+        (locale_out / "spirals").mkdir(parents=True, exist_ok=True)
+        (locale_out / "spirals/index.html").write_text(
+            spirals_page(tr=tr, locales=locales, default_locale=default_locale, asset_prefix=asset_prefix),
+            encoding="utf-8",
+        )
     (locale_out / "data").mkdir(parents=True, exist_ok=True)
     for name, data in (("results.json", proved(boards, tr)), ("open.json", asked(boards, tr))):
         (locale_out / "data" / name).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -1109,6 +1187,15 @@ def write(out, private, locale=None, default_locale=None):
             text = re.sub(r"'(\.\./js/[a-z0-9_]+\.js)'", rf"'\1?v={ver}'", f.read_text(encoding="utf-8"))
             text = text.replace("'boards.json'", f"'boards.json?v={mark}'")
             (out / "ask" / f.name).write_text(text, encoding="utf-8")
+    if (SITE / "spirals").exists():
+        spirals, mark = SITE / "spirals", spirals_version()
+        (out / "spirals").mkdir(exist_ok=True)
+        for f in spirals.iterdir():
+            if f.suffix in (".js", ".css", ".json", ".py", ".txt"):
+                text = f.read_text(encoding="utf-8").replace("'spirals.json'", f"'spirals.json?v={mark}'")
+                (out / "spirals" / f.name).write_text(text, encoding="utf-8")
+            elif f.suffix == ".png":
+                (out / "spirals" / f.name).write_bytes(f.read_bytes())
     for sub in ("data/boards", "data/certificates", "img", "media"):
         (out / sub).mkdir(parents=True, exist_ok=True)
 

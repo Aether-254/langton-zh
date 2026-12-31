@@ -349,6 +349,10 @@
      "how": "lean",
      "links": [
       [
+       "Watch them in the gallery",
+       "spirals/"
+      ],
+      [
        "The double spiral",
        "https://github.com/404RubberDuck/langton-ant-research/tree/619c3193a6d0965a8d3f2414e0a1348cce75ced7/two-lap-spiral"
       ],
@@ -393,13 +397,18 @@
     },
     {
      "id": "triple",
-     "says": "A spiral can also need three laps to grow. After three rounds all four sides have moved out by two squares, and so on for ever. Benjamin Gundersen found the first start that does this, with 25,568 black squares. The greatest distance from the start, divided by the square root of the number of steps, tends to 1/√48.",
+     "says": "A spiral can also need three laps to grow. After three rounds all four sides have moved out by two squares, and so on for ever. Benjamin Gundersen found the first start that does this, with 25,568 black squares. Aether-254 has shortened its straight sides and needs only 17,262. The greatest distance from the start, divided by the square root of the number of steps, tends to 1/√48.",
      "by": [
-      "gundersen"
+      "gundersen",
+      "aether"
      ],
      "when": "2026-12-31",
      "how": "lean",
      "links": [
+      [
+       "Watch it in the gallery",
+       "spirals/"
+      ],
       [
        "The triple spiral",
        "https://github.com/404RubberDuck/langton-ant-research/tree/8a7263887d03ba181848d70d5db5312a57de6476/three-lap-spiral"
@@ -409,11 +418,44 @@
        "https://404rubberduck.github.io/langton-ant-research/three-lap-spiral/watch.html"
       ],
       [
+       "17,262 squares, by Aether-254",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8242991781"
+      ],
+      [
        "In the open thread",
        "https://github.com/nasqret/langton/issues/1#issuecomment-8240766514"
       ]
      ],
-     "note": "An earlier search by blueprint202609, in a few shapes, had found none. The value 1/√48 is the one that blueprint202609 had worked out for three laps. A program of ours proves that the start grows for ever, and a second one counts exactly three rounds for every step of the growth. Both are our own and use only the list of black squares. We have not built the Lean proof."
+     "note": "An earlier search by blueprint202609, in a few shapes, had found none. The value 1/√48 is the one that blueprint202609 had worked out for three laps. A program of ours proves that both starts grow for ever, and a second one counts exactly three rounds for every step of the growth. Both are our own and use only the list of black squares. We have not built the Lean proof, which is for the 25,568 squares."
+    },
+    {
+     "id": "quadruple",
+     "says": "There is a spiral with four laps, too. After four rounds all four sides have moved out by two squares, and so on for ever. Benjamin Gundersen found the first start that does this, with 208,649 black squares. Its laps cross each other for ever. The greatest distance from the start, divided by the square root of the number of steps, tends to 1/8.",
+     "by": [
+      "gundersen"
+     ],
+     "when": "2026-12-31",
+     "how": "lean",
+     "also": "with OpenAI’s Codex",
+     "links": [
+      [
+       "See it in the gallery",
+       "spirals/"
+      ],
+      [
+       "The four-lap spiral",
+       "https://github.com/404RubberDuck/langton-ant-research/tree/2d3283b1dbff050d3784381c18f35a6c7dffd5ef/four-lap-spiral"
+      ],
+      [
+       "Watch it, in the browser",
+       "https://404rubberduck.github.io/langton-ant-research/four-lap-spiral/watch.html"
+      ],
+      [
+       "In the open thread",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8246672749"
+      ]
+     ],
+     "note": "A program of ours proves that this start grows for ever, and a second one counts exactly four rounds for every step of the growth. Both are our own and use only the list of black squares. We have not built the Lean proof."
     },
     {
      "id": "outlines",
@@ -1107,12 +1149,21 @@
      "says": "Everything that fits into a 6 × 6 square together with the ant, after at most 500,148 steps. One pattern needs that many. With the four directions of the ant these are 9,895,604,649,984 starts.",
      "by": [
       "tomarigi",
+      "boersma",
       "whosedreams",
       "mira"
      ],
      "when": "2026-12-26",
-     "how": "program",
+     "how": "native",
      "links": [
+      [
+       "Lean proof",
+       "https://github.com/oliverboersma/langtons-ant-4x4/blob/7ff6889438c2b8fe6e27f7159eb1ab56242e7505/lean/Box6.lean"
+      ],
+      [
+       "The complete build",
+       "https://github.com/nasqret/langton/issues/1#issuecomment-8244867221"
+      ],
       [
        "What was run",
        "https://github.com/nasqret/langton/issues/1#issuecomment-8105048313"
@@ -1128,17 +1179,9 @@
       [
        "Another, by Mira",
        "https://github.com/prestonericson7-lang/miras-ant"
-      ],
-      [
-       "The Lean proof that still needs its computation",
-       "https://github.com/oliverboersma/langtons-ant-4x4/tree/fc71d43caa52e8aeecf24ce58a554c67753505cc/lean#66-the-proof-is-written-the-computation-is-not-done"
-      ],
-      [
-       "Ask for a range of parts",
-       "https://github.com/nasqret/langton/issues/1#issuecomment-8107177293"
       ]
      ],
-     "note": "whosedreams ran the first place of the ant on 21 October, Mira the second on 26 November 2026. Kenichi Osaki ran all 36 and finds the same longest delays for these two. Our own program confirms the slowest start for each of the 36 places, and ran a million others, chosen at random. Nobody has repeated the whole count yet, and it has not been refereed. Help is wanted: Oliver Boersma has written a proof in Lean, but its computation has not been done. It has 1,536 independent parts of about 80 minutes each on one core. Whoever has cores to spare can ask for a range of parts in the thread.",
+     "note": "whosedreams ran the first place of the ant on 21 October, Mira the second on 26 November 2026. Kenichi Osaki ran all 36 and finds the same longest delays for these two. Our own program confirms the slowest start for each of the 36 places. Since 31 December 2026 it is a theorem in Lean, with the exact number of steps: Oliver Boersma wrote the proof, and its 1,536 parts were computed by Kenichi Osaki, Oliver Boersma and this project, together about 2,300 hours on one core. All parts were then put together on one computer. No person has refereed it yet.",
      "top": true
     },
     {

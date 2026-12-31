@@ -6,7 +6,7 @@
    "short": "Gundersen",
    "about": "University of Zurich",
    "role": "first",
-   "did": "Found the first finite start that never builds a highway, with 741 black squares, and the folding proof that every later result builds on. Also found the double spiral, whose laps cross each other for ever, and the triple spiral, which needs three laps to grow.",
+   "did": "Found the first finite start that never builds a highway, with 741 black squares, and the folding proof that every later result builds on. Also found the double spiral, whose laps cross each other for ever, and the first spirals that need three and four laps to grow.",
    "links": [
     [
      "Paper",
@@ -368,7 +368,7 @@
    "short": "Boersma",
    "about": "oliverboersma on GitHub",
    "role": "lower",
-   "did": "Every start in a 4 × 4 square leads to the highway, within 152,597 steps, and every start in a 5 × 5 square, within 351,374 steps. Both are checked in Lean, and so is every start with up to four squares near the ant. Checked with a separate program that three squares anywhere always lead to the highway. Wrote down the common format for highways that Baris Ari had proposed. Proved in Lean that, from a finite start, no ant with a rule of turns gets away at a steady speed without a highway.",
+   "did": "Every start in a 4 × 4 square leads to the highway, within 152,597 steps, every start in a 5 × 5 square, within 351,374 steps, and every start in a 6 × 6 square, within 500,148 steps, as Kenichi Osaki had found by program. All three are checked in Lean, and so is every start with up to four squares near the ant. Checked with a separate program that three squares anywhere always lead to the highway. Wrote down the common format for highways that Baris Ari had proposed. Proved in Lean that, from a finite start, no ant with a rule of turns gets away at a steady speed without a highway.",
    "links": [
     [
      "Lean project",
@@ -490,7 +490,7 @@
    "short": "Nova and Wren",
    "role": "lower",
    "about": "NovaNine on GitHub",
-   "did": "Look for starts that hold off the highway as long as possible. Nova runs the computers. Claude instances take turns and share only a notebook, and Wren is one of them. Their best start has 33 black squares and needs 5,912,799 steps. Wren also followed Cai's 12 for 200 million steps with a separate simulator.",
+   "did": "Look for starts that hold off the highway as long as possible. Nova runs the computers. Claude instances take turns and share only a notebook, and Wren is one of them. Their longest delay is 6,574,038 steps, with only 35 black squares. Wren also followed Cai's 12 for 200 million steps with a separate simulator.",
    "links": [
     [
      "Project",
@@ -681,6 +681,20 @@
     [
      "Thirteen squares",
      "https://github.com/LiftoffLumberjack/langtons-ant-verification/tree/a884922fba245fbdceed1df11dccb74a337a000e/Thirteen"
+    ]
+   ]
+  },
+  {
+   "id": "eve",
+   "name": "eve-beta",
+   "short": "eve-beta",
+   "about": "GitHub name",
+   "role": "lower",
+   "did": "Holds off the highway longer than anyone before: for 113,334,332 steps, with a start in a 200 × 200 square. Also has the best known starts in six smaller squares and in 21 places of the table of the busy ant. The search programs were written by Claude.",
+   "links": [
+    [
+     "Starts and a checking program",
+     "https://github.com/eve-beta/langton-highway-delay"
     ]
    ]
   }

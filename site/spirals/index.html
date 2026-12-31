@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="{{html_lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{t:spirals.meta_title}}</title>
+<meta name="description" content="{{t:spirals.meta_description}}">
+<meta name="theme-color" content="#005b8c">
+<link rel="icon" href="{{asset_prefix}}mark.svg" type="image/svg+xml">
+<link rel="canonical" href="{{canonical_url}}">
+{{hreflang_links}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&amp;display=swap">
+<link rel="stylesheet" href="{{asset_prefix}}site.css">
+<link rel="stylesheet" href="{{spirals_prefix}}spirals.css">
+{{locale_redirect}}
+<script>document.documentElement.className = 'js'</script>
+<script type="application/json" id="spirals-i18n">{{spirals_i18n_json}}</script>
+<script type="module" src="{{spirals_prefix}}spirals.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><img src="{{asset_prefix}}mark.svg" alt="" width="36" height="36">{{t:common.brand}}</a>
+  <nav aria-label="{{t:spirals.nav_aria}}"><a href="#double">{{t:spirals.nav_double}}</a><a href="#triple">{{t:spirals.nav_triple}}</a><a href="#four">{{t:spirals.nav_four}}</a><a href="#check">{{t:spirals.nav_check}}</a>{{locale_switcher}}</nav>
+</header>
+<main>
+<section class="opening" id="compare">
+  <h1>{{t:spirals.h1}}</h1>
+  <p>{{t:spirals.intro}}</p>
+  <div class="row">
+    <figure id="g741"><canvas role="img" aria-label="{{t:spirals.g741_aria}}"></canvas>
+      <figcaption><h2>{{t:spirals.one_lap}}</h2><output></output><ul class="laps"><li class="lap1">{{t:spirals.every_lap}}</li></ul><p>{{tr:spirals.g741_caption}}</p></figcaption></figure>
+    <figure id="g8318"><canvas role="img" aria-label="{{t:spirals.g8318_aria}}"></canvas>
+      <figcaption><h2>{{t:spirals.two_laps}}</h2><output></output><ul class="laps"><li class="lap1">{{lap_1}}</li><li class="lap2">{{lap_2}}</li></ul><p>{{tr:spirals.g8318_caption}}</p></figcaption></figure>
+    <figure id="t25568"><canvas role="img" aria-label="{{t:spirals.t25568_aria}}"></canvas>
+      <figcaption><h2>{{t:spirals.three_laps}}</h2><output></output><ul class="laps"><li class="lap1">{{lap_1}}</li><li class="lap2">{{lap_2}}</li><li class="lap3">{{lap_3}}</li></ul><p>{{tr:spirals.t25568_caption}}</p></figcaption></figure>
+  </div>
+  <div class="deck"><button class="go" aria-pressed="false">{{t:viewer.play}}</button><input type="range" min="0" max="24" step="0.01" value="0" aria-label="{{t:spirals.growth_aria}}"><span class="time"></span></div>
+  <p class="explain">{{t:spirals.explain}}</p>
+</section>
+
+<section id="double">
+  <h2>{{t:spirals.two_laps}}</h2>
+  <p>{{t:spirals.double_intro}}</p>
+  <ul class="cards" id="kind-two"></ul>
+</section>
+
+<div class="beside">
+<section id="triple">
+  <h2>{{t:spirals.three_laps}}</h2>
+  <ul class="cards" id="kind-three"></ul>
+</section>
+<section id="four">
+  <h2>{{t:spirals.four_laps}}</h2>
+  <div class="views">
+    <figure><a href="{{spirals_prefix}}four.png"><img src="{{spirals_prefix}}four.png" width="738" height="1500" loading="lazy" alt="{{t:spirals.four_fig1_alt}}"></a><figcaption>{{t:spirals.four_fig1_cap}}</figcaption></figure>
+    <figure><a href="{{spirals_prefix}}four-crossing.png"><img src="{{spirals_prefix}}four-crossing.png" width="900" height="900" loading="lazy" alt="{{t:spirals.four_fig2_alt}}"></a><figcaption>{{t:spirals.four_fig2_cap}}</figcaption></figure>
+  </div>
+  <h3>{{t:spirals.four_h3}}</h3>
+  <ul class="starts"><li>{{tr:spirals.four_start}}</li></ul>
+  <p>{{tr:spirals.four_watch}}</p>
+</section>
+</div>
+<section id="more">
+  <h2>{{t:spirals.more_heading}}</h2>
+  <div class="free">
+    <p>{{t:spirals.more_p1}}</p>
+    <p>{{tr:spirals.more_p2}}</p>
+    <p>{{t:spirals.more_p3}}</p>
+    <p><a class="go" href="https://github.com/nasqret/langton/issues/1">{{t:spirals.more_cta}}</a></p>
+  </div>
+</section>
+
+<section id="check" class="end">
+  <h2>{{t:spirals.check_heading}}</h2>
+  <p>{{t:spirals.check_intro}}</p>
+  <ul>
+    <li>{{tr:spirals.check_li1}}</li>
+    <li>{{tr:spirals.check_li2}}</li>
+    <li>{{tr:spirals.check_li3}}</li>
+  </ul>
+</section>
+</main>
+
+<dialog id="large" aria-labelledby="large-title">
+  <div class="view"><canvas role="img" aria-label="{{t:spirals.dialog_canvas_aria}}"></canvas>
+  <div class="deck"><button class="go" aria-pressed="false">{{t:viewer.play}}</button><input type="range" min="0" max="60" step="0.01" value="20" aria-label="{{t:spirals.growth_aria}}"><span class="time"></span></div></div>
+  <div class="words"><button class="close" autofocus>{{t:spirals.dialog_close}}</button><h2 id="large-title"></h2><p class="about"></p><ul class="laps"></ul><ul class="starts"></ul><p class="shown-start"></p></div>
+</dialog>
+
+<footer>
+  <p>{{tr:spirals.footer}}</p>
+</footer>
+</body>
+</html>
