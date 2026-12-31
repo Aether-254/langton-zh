@@ -205,7 +205,8 @@ def main() -> int:
     todo = untranslated(old, new)
     report = [f"Upstream {git('rev-parse', '--short', REF)}: {len(changed)} files of data and media."]
     if todo:
-        report += ["", "Not translated yet, shown in English:"] + [f"* {'/'.join(p)}" for p, _ in todo]
+        fmt = lambda p: "/".join(f"[{s[1:]}]" if s.startswith("#") else s for s in p)
+        report += ["", "Not translated yet, shown in English:"] + [f"* {fmt(p)}" for p, _ in todo]
     if by_hand:
         report += ["", "Not taken over, to be merged by hand:"] + [f"* {f}" for f in by_hand]
     summary("\n".join(report))
