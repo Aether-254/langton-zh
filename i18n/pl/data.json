@@ -394,6 +394,13 @@
           "W otwartym wątku"
         ]
       },
+      "triple": {
+        "links": [
+          null,
+          null,
+          "W otwartym wątku"
+        ]
+      },
       "outlines": {
         "says": "Spirala nie musi być zwykłym kwadratem. Może mieć kształt litery L, T, plusa albo schodków.",
         "note": "Wszystkie 26 plansz z repozytorium Mullera przechodzi także nasze dwa programy.",
@@ -1065,11 +1072,11 @@
       },
       "endings": {
         "question": "Jakie rodzaje rosnących spiral istnieją?",
-        "settle": "Spirala z r = 3 lub więcej albo dowód, że taka nie istnieje. Dowody F, W i Hw albo stan początkowy obalający jedną z nich.",
         "links": [
           "Podwójna spirala",
+          null,
           "Hipoteza, zaktualizowana 27 grudnia",
-          "Poszukiwanie trzech okrążeń",
+          null,
           null,
           "Recenzja, autor: Kenichi Osaki",
           "Teza F",
@@ -1251,7 +1258,6 @@
   "people": {
     "gundersen": {
       "about": "Uniwersytet w Zurychu",
-      "did": "Znalazł pierwszy skończony stan początkowy, który nigdy nie buduje autostrady, z 741 czarnymi polami, oraz dowód przez składanie, na którym opiera się każdy późniejszy wynik. Znalazł także podwójną spiralę, której okrążenia przecinają się bez końca.",
       "links": [
         "Artykuł",
         "Kod i dowód w Lean",
@@ -1955,36 +1961,39 @@
   "front": {
     "new": {
       "0": {
+        "also": "z OpenAI Codex"
+      },
+      "1": {
         "says": "Mrówka dzieli przez trzy: podaj jej liczbę, a jej ostatnia autostrada wskaże resztę.",
         "also": "z Claude Code i OpenAI Codex"
       },
-      "1": {
+      "2": {
         "says": "Żadna autostrada nie przesuwa się o dwa pola wzdłuż wiersza lub kolumny w jednym okresie, niezależnie od długości okresu.",
         "also": "z Claude"
       },
-      "2": {
+      "3": {
         "says": "Biblioteka w Lean o mrówce: główne twierdzenia z pełnymi dowodami, gotowe do użycia we własnych pracach.",
         "also": "z Claude Code i OpenAI Codex"
       },
-      "3": {
+      "4": {
         "says": "Ze skończonego stanu początkowego żadna mrówka o regule ze skrętami w prawo i w lewo nie oddala się ze stałą prędkością bez autostrady."
       },
-      "4": {
+      "5": {
         "says": "Cztery czarne pola zawsze prowadzą na autostradę, gdziekolwiek leżą."
       },
-      "5": {
+      "6": {
         "says": "Nowy rodzaj spirali: do wzrostu potrzebuje dwóch okrążeń, a jej okrążenia przecinają się bez końca."
       },
-      "6": {
+      "7": {
         "says": "Mrówka odwiedzająca każde pole płaszczyzny potrzebuje zaledwie 13 czarnych pól."
       },
-      "7": {
+      "8": {
         "says": "Kolejne 3 362 328 530 stanów z ośmioma polami — i wszystkie trafiają na autostradę."
       },
-      "8": {
+      "9": {
         "says": "Nowe wyzwanie: jak długo kilka pól potrafi opóźnić autostradę?"
       },
-      "9": {
+      "10": {
         "says": "Pierwsze stany z dziewięcioma czarnymi polami, a wraz z nimi nowy rekord."
       }
     },
