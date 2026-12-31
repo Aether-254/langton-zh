@@ -23,9 +23,11 @@ from typing import Any, Iterator
 ROOT = Path(__file__).resolve().parent.parent
 UPSTREAM = "https://github.com/nasqret/langton.git"
 REF = "refs/remotes/upstream/main"
+UPSTREAM_REV = ROOT / "i18n/upstream-rev"
 FILES = ("boards", "people", "results", "open", "race", "links", "mentions", "front")
 BOARD_FIELDS = ("story", "licence", "more", "where", "tools", "tools_note")
 NAMES = ("where", "tools", "tools_note")            # mostly names, not worth a report
+IGNORED_META = {"README.md", "CONTRIBUTING.md", "LICENSE", "CITATION.cff", ".gitignore"}
 
 Slot = tuple[tuple[str, ...], str]                  # path in i18n/<locale>/data.json, English text
 
@@ -161,6 +163,26 @@ def summary(text: str) -> None:
             f.write(text + "\n")
 
 
+def needs_hand(path: str) -> bool:
+    """Whether an upstream change outside data/ and media/ needs a manual merge."""
+    if path.startswith(("data/", "media/", ".github/")):
+        return False
+    name = Path(path).name
+    if name in IGNORED_META or path.endswith(".md"):
+        return False
+    return True
+
+
+def last_upstream_rev() -> str | None:
+    if not UPSTREAM_REV.exists():
+        return None
+    rev = UPSTREAM_REV.read_text(encoding="utf-8").strip()
+    if not rev:
+        return None
+    r = subprocess.run(["git", "cat-file", "-e", f"{rev}^{{commit}}"], cwd=ROOT, capture_output=True)
+    return rev if r.returncode == 0 else None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dry-run", action="store_true")
@@ -169,8 +191,9 @@ def main() -> int:
     git("fetch", "--quiet", "--no-tags", UPSTREAM, f"+refs/heads/main:{REF}")
     if git("status", "--porcelain", "--untracked-files=no"):
         raise SystemExit("There are changes that are not committed.")
-    ahead = git("diff", "--name-only", f"HEAD...{REF}").splitlines()
-    by_hand = [f for f in ahead if not f.startswith(("data/", "media/")) and f != "README.md"]
+    base = last_upstream_rev()
+    ahead = git("diff", "--name-only", f"{base}..{REF}" if base else f"HEAD...{REF}").splitlines()
+    by_hand = [f for f in ahead if needs_hand(f)]
     # leads.json is only a note book of the web sweep, not worth a commit of its own
     changed = [f for f in git("diff", "--name-only", "HEAD", REF, "--", "data", "media").splitlines() if f != "data/leads.json"]
     if not changed:
@@ -194,6 +217,8 @@ def main() -> int:
         raw = path.read_bytes().decode("utf-8")
         text = json.dumps(realign(json.loads(raw), old, new), ensure_ascii=False, indent=2) + "\n"
         path.write_bytes((text.replace("\n", "\r\n") if "\r\n" in raw else text).encode("utf-8"))
+    if not by_hand:
+        UPSTREAM_REV.write_text(git("rev-parse", REF) + "\n", encoding="utf-8")
     git("add", "data", "media", "i18n")
     git("commit", "--quiet", "-m", "Sync data from upstream\n\n" + "\n".join(report))
     tell(changed="true", by_hand="true" if by_hand else "false")

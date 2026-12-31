@@ -46,6 +46,27 @@ class SyncTests(unittest.TestCase):
             self.assertNotIn("known", entry, code)
             self.assertEqual(entry["question"], ov["open"]["items"][q["id"]]["question"], code)
 
+    def test_needs_hand_filters_docs_and_metadata(self):
+        for ignored in (
+            "data/results.json",
+            "media/12-0.png",
+            "README.md",
+            "few-squares/lean/README.md",
+            "lean/CONTRIBUTING.md",
+            "LICENSE",
+            "CITATION.cff",
+            ".gitignore",
+            ".github/workflows/site.yml",
+        ):
+            self.assertFalse(sync.needs_hand(ignored), ignored)
+        for manual in (
+            "site/page.html",
+            "site/ask/ask.js",
+            "tools/build.py",
+            "lean/reader/reader.js",
+        ):
+            self.assertTrue(sync.needs_hand(manual), manual)
+
 
 if __name__ == "__main__":
     unittest.main()

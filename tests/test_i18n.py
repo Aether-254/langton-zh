@@ -39,9 +39,14 @@ class I18nCoreTests(unittest.TestCase):
 
     def test_locale_redirect_is_balanced(self):
         """One brace too many once kept browsers from running this script at all."""
-        script = build.locale_redirect(i18n.Translator("zh-CN"), ["zh-CN", "en", "ja", "pl"], "zh-CN")
-        for a, b in ("{}", "()", "[]"):
-            self.assertEqual(script.count(a), script.count(b))
+        for subpath in ("", "ask/"):
+            script = build.locale_redirect(i18n.Translator("zh-CN"), ["zh-CN", "en", "ja", "pl"], "zh-CN", subpath=subpath)
+            for a, b in ("{}", "()", "[]"):
+                self.assertEqual(script.count(a), script.count(b), subpath)
+        ask_script = build.locale_redirect(i18n.Translator("zh-CN"), ["zh-CN", "en", "ja", "pl"], "zh-CN", subpath="ask/")
+        self.assertIn('"../"', ask_script)
+        self.assertIn('"ask/"', ask_script)
+        self.assertEqual(build.locale_redirect(i18n.Translator("en"), ["zh-CN", "en"], "zh-CN", subpath="ask/"), "")
 
     def test_date_and_since_formatting(self):
         en = i18n.Translator("en")
@@ -135,6 +140,12 @@ class I18nCoreTests(unittest.TestCase):
                 self.assertNotIn("{{", ask_html)
                 self.assertIn("data-locale-switch", ask_html)
                 self.assertIn('id="ask-i18n"', ask_html)
+                if rel == "ask/index.html":
+                    self.assertIn("navigator.languages", ask_html)
+                    self.assertIn('"../"', ask_html)
+                    self.assertIn('"ask/"', ask_html)
+                else:
+                    self.assertNotIn("navigator.languages", ask_html)
 
 
 if __name__ == "__main__":

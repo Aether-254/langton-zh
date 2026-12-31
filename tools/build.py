@@ -845,21 +845,25 @@ def locale_switcher(tr, locales, default_locale, subpath=""):
     )
 
 
-def locale_redirect(tr, locales, default_locale):
+def locale_redirect(tr, locales, default_locale, subpath=""):
     """Inline head script on root locale page to redirect first-time visitors by navigator.languages."""
     if tr.locale != default_locale or len(locales) <= 1:
         return ""
     reg = tr.registry["locales"]
     match_map = {code: reg[code].get("match", [code.lower()]) for code in locales}
+    depth = len([p for p in subpath.split("/") if p])
+    prefix = "../" * depth
     d_json = json.dumps(default_locale)
     m_json = json.dumps(match_map, separators=(",", ":"))
+    p_json = json.dumps(prefix)
+    sub_json = json.dumps(subpath)
     return (
-        f'<script>(function(){{try{{var d={d_json},m={m_json},s=localStorage.getItem("langton-locale");'
-        'if(s){if(s!==d&&m[s])location.replace(s+"/"+location.hash);return;}'
+        f'<script>(function(){{try{{var d={d_json},m={m_json},p={p_json},u={sub_json},s=localStorage.getItem("langton-locale");'
+        'if(s){if(s!==d&&m[s])location.replace(p+s+"/"+u+location.hash);return;}'
         'var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];'
         'for(var i=0;i<ls.length;i++){var tag=String(ls[i]||"").toLowerCase();'
         'for(var k in m){var ps=m[k];for(var j=0;j<ps.length;j++){'
-        'if(tag===ps[j]||tag.indexOf(ps[j]+"-")===0){if(k!==d)location.replace(k+"/"+location.hash);return;}}}}'
+        'if(tag===ps[j]||tag.indexOf(ps[j]+"-")===0){if(k!==d)location.replace(p+k+"/"+u+location.hash);return;}}}}'
         '}catch(e){}})();</script>'
     )
 
@@ -902,6 +906,7 @@ def ask_page(tr=None, locales=None, default_locale="en", asset_prefix=""):
         "canonical_url": canonical,
         "hreflang_links": hreflang_links(tr, locales, default_locale, subpath="ask/"),
         "locale_switcher": locale_switcher(tr, locales, default_locale, subpath="ask/"),
+        "locale_redirect": locale_redirect(tr, locales, default_locale, subpath="ask/"),
         "row_0_0": cell("0", 2912),
         "row_0_1": cell("1", 12988),
         "row_0_end": cell("(2, 2)", 66),
@@ -912,7 +917,7 @@ def ask_page(tr=None, locales=None, default_locale="en", asset_prefix=""):
         "row_2_1": cell("2", 2912),
         "row_2_end": cell("(2, −2)", 5693),
     }
-    raw = {"hreflang_links", "locale_switcher"}
+    raw = {"hreflang_links", "locale_switcher", "locale_redirect"}
     text = (SITE / "ask/index.html").read_text(encoding="utf-8")
     text = T_TAG_RE.sub(
         lambda m: tr.t(m.group(2), **tr_params) if m.group(1) == "tr" else tr.te(m.group(2), **tr_params),
