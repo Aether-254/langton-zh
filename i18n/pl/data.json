@@ -381,12 +381,11 @@
         ]
       },
       "double": {
-        "says": "Spirala może potrzebować dwóch okrążeń, aby urosnąć tyle, ile pierwsza w jednym. Jej okrążenia krzyżują się wtedy bez końca. Benjamin Gundersen znalazł pierwszy taki start z 8 318 czarnymi polami, blueprint202609 zszedł do 5 929, a cyj-hashtag do 2 560. Aether-254 zmniejszył ten ostatni do 1 592. Największa odległość od startu podzielona przez pierwiastek z liczby kroków dąży do 1/√32; dla wcześniej znanych spiral wynosi ona 1/4.",
-        "note": "To obala hipotezę blueprint202609. W tym samym szkicu obliczono, jak szybko rosłaby taka spirala, ale nie znano żadnego przykładu. cyj-hashtag i my niezależnie potwierdziliśmy własnymi programami przebieg i wzrost dla 8 318 pól. Przeczytaliśmy stwierdzenia w Lean, lecz nie kompilowaliśmy dowodów. Dowód w Lean dotyczy 8 318 pól. Dla 5 929 istnieje ścisłe sprawdzenie dwoma programami blueprint202609, a własnym programem prześledziliśmy 28 serii po cztery okrążenia. Dla 2 560 program cyj-hashtag dowodzi, że proces trwa wiecznie, a Aether-254 użył programu tego samego rodzaju dla 1 592. Nasz własny program ponownie dowodzi obu bez korzystania z tamtych.",
         "links": [
           "Podwójna spirala",
           "Animacja",
           "Twierdzenie w Lean",
+          null,
           "Start z 1 592 polami, Aether-254",
           "Ta z 2 560 polami, autor: cyj-hashtag",
           "Sześć kolejnych podwójnych spiral, w tym jedna z 5 929 polami, autor: blueprint202609",
@@ -1032,7 +1031,6 @@
       },
       "second": {
         "question": "Czy istnieje druga autostrada?",
-        "known": "Powtarzałaby się po parzystej liczbie kroków, co najmniej 140, i za każdym razem zyskiwała wielokrotność czterech czarnych pól. Aether-254 nie znajduje żadnej poniżej 162 kroków. Od 140 wzwyż opiera się to na niezweryfikowanych programach, a część przypadków od 156 wzwyż uruchomiono tylko jednym z nich. W jednym okresie nie może przesuwać się o dwa pola wzdłuż wiersza lub kolumny ani o jedno pole wzdłuż przekątnej. cyj-hashtag znalazł czarną linię, którą mrówka przemiata w nieskończoność, ale jeden z jej końców potrzebuje nowego czarnego pola w każdym cyklu. Koniec niepotrzebujący żadnego, na linii zachowującej swoją długość, dałby drugą autostradę. cyj-hashtag szukał takiego końca i nie znalazł żadnego, podobnie jak nasz własny program w tych samych granicach. cyj-hashtag próbował też końców przesuwających się na zewnątrz. blueprint202609 stawia hipotezę, że nie istnieje druga autostrada.",
         "settle": "Skończony stan początkowy kończący się innym wzorem okresowym albo dowód, że znana autostrada jest jedyna.",
         "links": [
           "Hipoteza, że nie istnieje",
@@ -1040,6 +1038,9 @@
           "Poszukiwanie końca, autor: cyj-hashtag",
           "Kroki, które są zbyt małe",
           "Okresy poniżej 140",
+          null,
+          null,
+          null,
           "Poszukiwania poniżej 162 kroków, autor: Aether-254",
           "Najkrótsza autostrada"
         ]
@@ -1321,10 +1322,10 @@
     },
     "blueprint": {
       "about": "Nazwa na GitHubie",
-      "did": "Podał stan z 19 polami w innym rodzaju spirali, z dowodem w Lean i animacją. Sformułował hipotezę o zakończeniu każdego skończonego stanu, rozbił ją na cztery tezy i udowodnił w Lean, co wynika z regularności okrążeń.",
       "links": [
         "19 pól",
-        "Jak może kończyć się każdy stan"
+        "Jak może kończyć się każdy stan",
+        null
       ]
     },
     "naskrecki": {
