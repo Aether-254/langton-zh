@@ -269,7 +269,8 @@
         "note": "Pierwszy taki stan ma 741 czarnych pól.",
         "links": [
           "Artykuł",
-          "Dowód w Lean"
+          "Dowód w Lean",
+          null
         ]
       },
       "9": {
@@ -1133,7 +1134,6 @@
       },
       "delay": {
         "question": "Jak długo można opóźniać pojawienie się autostrady?",
-        "known": "W kwadracie 4 × 4 dokładnie 152 597 kroków, w kwadracie 5 × 5 dokładnie 351 374, a w kwadracie 6 × 6 dokładnie 500 148. Przy co najwyżej sześciu czarnych polach mieszczących się w kwadracie 13 × 13 razem z mrówką jest to dokładnie 500 300, a przy co najwyżej dziewięciu w kwadracie 9 × 9 wokół mrówki — 455 518. Dla każdego N ≥ 26 pewien stan początkowy w kwadracie N × N potrzebuje co najmniej (N − 25)³/10 kroków. Oto znane ograniczenia dolne, wszystkie autorstwa eve-beta: 657 659 kroków w kwadracie 10 × 10, 3 306 203 w 20 × 20, 39 422 084 w 100 × 100 oraz 113 334 332 w 200 × 200, z 19 911 czarnymi polami. Niewielka liczba pól także potrafi zajść daleko. Stan początkowy Novy i Wrena z 35 czarnymi polami w kwadracie 200 × 200 potrzebuje 6 574 038 kroków, a stan z 26 polami w 100 × 100 wymaga 2 944 550. Stan autorstwa Aether-254 z 38 polami wymaga 6 267 736. Nova i Wren wpadli na pomysł dodawania pól po jednym, w miejscach, które mrówka odczytuje późno. Nasze własne programy potwierdzają wszystkie te liczby.",
         "settle": "Ograniczenie górne dla stanów w kwadracie N × N, które dochodzą do autostrady. Nie znamy żadnego.",
         "links": [
           "Przy niewielu polach: pracowita mrówka",
@@ -1146,6 +1146,7 @@
           "Stan z 35 polami jako plik, autor: Wren",
           "Ten z 26 polami",
           "Stany początkowe eve-beta",
+          null,
           "Ten z 19 802 polami"
         ]
       },
@@ -1578,9 +1579,13 @@
     },
     "eve": {
       "about": "Nazwa na GitHubie",
-      "did": "Opóźnia pojawienie się autostrady dłużej niż ktokolwiek wcześniej: o 113 334 332 kroki ze stanu początkowego w kwadracie 200 × 200. Ma też najlepsze znane stany w sześciu mniejszych kwadratach oraz w 21 miejscach tabeli pracowitej mrówki. Programy przeszukujące napisał Claude.",
       "links": [
         "Stany początkowe i program sprawdzający"
+      ]
+    },
+    "uriel": {
+      "links": [
+        null
       ]
     }
   },
@@ -1967,6 +1972,10 @@
         [
           "henriquebalieiro/langton-ant-10-squares",
           "Po angielsku i portugalsku, z dowodem w Lean dla stanu z dziewięcioma polami znalezionego przez oryginalną stronę"
+        ],
+        [
+          null,
+          null
         ]
       ]
     },
