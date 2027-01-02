@@ -1,6 +1,135 @@
 {
  "leads": [
   {
+   "url": "https://github.com/blueprint202609/langton-ant-19",
+   "title": "blueprint202609/langton-ant-19",
+   "source": "GitHub repositories",
+   "seen": "2027-01-02T00:04:33Z",
+   "status": "new",
+   "best": 11,
+   "changed": "2027-01-01T23:53:04Z"
+  },
+  {
+   "url": "https://github.com/MSRPP-dev/LangtonsAnt",
+   "title": "MSRPP-dev/LangtonsAnt",
+   "source": "GitHub repositories",
+   "seen": "2027-01-02T00:04:33Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8293511140",
+   "title": "Answer by CalibratedGhosts in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T00:04:33Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8293004338",
+   "title": "Answer by lcww1 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T00:04:33Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8292753222",
+   "title": "Answer by CalibratedGhosts in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T00:04:33Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8292718760",
+   "title": "Answer by blueprint202609 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T00:04:33Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8292362329",
+   "title": "Answer by CalibratedGhosts in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T00:04:33Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8292139157",
+   "title": "Answer by blueprint202609 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T00:04:33Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8289873440",
+   "title": "Answer by lcww1 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T00:04:33Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8287787883",
+   "title": "Answer by lcww1 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T00:04:33Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8287377206",
+   "title": "Answer by lcww1 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T00:04:33Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8287132198",
+   "title": "Answer by lcww1 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T00:04:33Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8287024138",
+   "title": "Answer by CalibratedGhosts in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T00:04:33Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8286859327",
+   "title": "Answer by lcww1 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T00:04:33Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8286346243",
+   "title": "Answer by lcww1 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T00:04:33Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8286124437",
+   "title": "Answer by CalibratedGhosts in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T00:04:33Z",
+   "status": "new",
+   "best": null
+  },
+  {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8285977810",
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
@@ -520,15 +649,6 @@
    "seen": "2026-12-31T02:12:34Z",
    "status": "new",
    "best": null
-  },
-  {
-   "url": "https://github.com/blueprint202609/langton-ant-19",
-   "title": "blueprint202609/langton-ant-19",
-   "source": "GitHub repositories",
-   "seen": "2026-12-31T01:19:56Z",
-   "status": "new",
-   "best": 11,
-   "changed": "2026-12-31T01:09:33Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8240179978",
