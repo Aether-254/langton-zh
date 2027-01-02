@@ -419,6 +419,15 @@
           "W otwartym wątku"
         ]
       },
+      "quintuple": {
+        "links": [
+          "Zobacz w galerii",
+          null,
+          null,
+          null,
+          "W otwartym wątku"
+        ]
+      },
       "outlines": {
         "says": "Spirala nie musi być zwykłym kwadratem. Może mieć kształt litery L, T, plusa albo schodków.",
         "note": "Wszystkie 26 plansz z repozytorium Mullera przechodzi także nasze dwa programy.",
@@ -1092,13 +1101,13 @@
       },
       "endings": {
         "question": "Jakie rodzaje rosnących spiral istnieją?",
-        "known": "Znane są cztery. W pierwszym rodzaju mrówka robi jedno okrążenie, a każdy bok przesuwa się na zewnątrz o dwa pola. W drugim, podwójnej spirali Benjamina Gundersena, zajmuje to dwa okrążenia, a okrążenia bez końca zamieniają się miejscami. blueprint202609 znalazł sześć kolejnych podwójnych spiral, a cyj-hashtag jedną z 2 560 czarnymi polami, którą Aether-254 zmniejszył do 1 592, a blueprint202609 do 1 580. W trzecim zajmuje to trzy okrążenia, a w czwartym cztery. Benjamin Gundersen znalazł również te dwie. Dla prostych ścian, których wzór powtarza się co dwa pola, blueprint202609 wykluczył trzy okrążenia oraz każdą inną liczbę nieparzystą, z dowodem w Lean. Ściany potrójnej spirali powtarzają się co cztery pola. Sprawdziliśmy stojące za tym wyliczenie, lecz nie budowaliśmy dowodu. blueprint202609 stawia teraz hipotezę, że każdy skończony stan początkowy kończy się na 104-krokowej autostradzie albo w regularnej spirali ze znaną ścianą. Otwarte pozostają trzy tezy. F: od pewnego kroku okrążenia każdego stanu początkowego są regularne. W: rosnąca spirala nie ma żadnej innej ściany. Hw: nie istnieje druga autostrada. Z samej tezy F wynika, że stan początkowy albo porusza się dalej ze stałą prędkością, albo rośnie jak pierwiastek kwadratowy z liczby kroków. Jest to udowodnione w Lean. Jeśli spirala ma cztery długie boki i wzdłuż każdego z nich przesuwa się r przebiegów, to największa odległość od startu, podzielona przez pierwiastek kwadratowy z liczby kroków, powinna dążyć do 1/(4√r). blueprint202609 wyliczył to na papierze. Pierwszy rodzaj ma r = 1, podwójna spirala r = 2, a dwa pozostałe mają r = 3 oraz r = 4.",
-        "settle": "Spirala z r = 5, sposób na zbudowanie takiej dla każdego r albo dowód, że pewne r jest niemożliwe. Dowody tez F, W i Hw albo stan początkowy, który łamie jedną z nich.",
         "links": [
-          "Galeria spiral o dwóch, trzech i czterech okrążeniach",
+          null,
           "Podwójna spirala",
           "Potrójna spirala",
           "Spirala o czterech okrążeniach",
+          null,
+          null,
           "Hipoteza, zaktualizowana 27 grudnia",
           "Wcześniejsze poszukiwania trzech okrążeń",
           "Brak nieparzystej liczby okrążeń dla ścian o kroku dwa",
@@ -1356,11 +1365,11 @@
     },
     "blueprint": {
       "about": "Nazwa na GitHubie",
-      "did": "Podał 19-polowy stan początkowy w innym rodzaju spirali, wraz z dowodem w Leanie i animacją. Sformułował hipotezę o losie każdego skończonego stanu, rozbił ją na cztery twierdzenia i udowodnił w Leanie, co wynika z regularności okrążeń. Znalazł podwójne spirale o 1 580 polach — najmniejsze znane.",
       "links": [
         "19 pól",
         "Jak może kończyć się każdy stan",
-        "Podwójne spirale o 1 580 polach"
+        "Podwójne spirale o 1 580 polach",
+        null
       ]
     },
     "naskrecki": {
