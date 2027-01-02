@@ -22,7 +22,7 @@
 <body>
 <header class="top">
   <a class="brand" href="../"><img src="{{asset_prefix}}mark.svg" alt="" width="36" height="36">{{t:common.brand}}</a>
-  <nav aria-label="{{t:spirals.nav_aria}}"><a href="#double">{{t:spirals.nav_double}}</a><a href="#triple">{{t:spirals.nav_triple}}</a><a href="#four">{{t:spirals.nav_four}}</a><a href="#check">{{t:spirals.nav_check}}</a>{{locale_switcher}}</nav>
+  <nav aria-label="{{t:spirals.nav_aria}}"><a href="#double">{{t:spirals.nav_double}}</a><a href="#triple">{{t:spirals.nav_triple}}</a><a href="#four">{{t:spirals.nav_four}}</a><a href="#five">{{t:spirals.nav_five}}</a><a href="#visits">{{t:spirals.nav_visits}}</a><a href="#check">{{t:spirals.nav_check}}</a>{{locale_switcher}}</nav>
 </header>
 <main>
 <section class="opening" id="compare">
@@ -58,10 +58,23 @@
     <figure><a href="{{spirals_prefix}}four-crossing.png"><img src="{{spirals_prefix}}four-crossing.png" width="900" height="900" loading="lazy" alt="{{t:spirals.four_fig2_alt}}"></a><figcaption>{{t:spirals.four_fig2_cap}}</figcaption></figure>
   </div>
   <h3>{{t:spirals.four_h3}}</h3>
-  <ul class="starts"><li>{{tr:spirals.four_start}}</li></ul>
+  <ul class="starts"><li>{{tr:spirals.four_start}}</li><li>{{tr:spirals.four_start_2}}</li></ul>
   <p>{{tr:spirals.four_watch}}</p>
 </section>
 </div>
+<section id="five">
+  <h2>{{t:spirals.five_laps}}</h2>
+  <div class="views">
+    <figure><a href="{{spirals_prefix}}five.png"><img src="{{spirals_prefix}}five.png" width="1000" height="942" loading="lazy" alt="{{t:spirals.five_fig_alt}}"></a><figcaption>{{t:spirals.five_fig_cap}}</figcaption></figure>
+    <div>
+      <h3>{{t:spirals.five_h3}}</h3>
+      <ul class="starts"><li>{{tr:spirals.five_start_1}}</li><li>{{tr:spirals.five_start_2}}</li></ul>
+      <p>{{t:spirals.five_p1}}</p>
+      <p>{{tr:spirals.five_p2}}</p>
+      <p>{{tr:spirals.five_p3}}</p>
+    </div>
+  </div>
+</section>
 <section id="more">
   <h2>{{t:spirals.more_heading}}</h2>
   <div class="free">
@@ -72,9 +85,27 @@
   </div>
 </section>
 
+<section id="visits">
+  <h2>{{t:spirals.visits_heading}}</h2>
+  <p>{{tr:spirals.visits_p1}}</p>
+  <div class="wide"><table>
+    <thead><tr><th scope="col">{{t:spirals.visits_col_laps}}</th><th scope="col">{{t:spirals.visits_col_inf}}</th><th scope="col">{{t:spirals.visits_col_usual}}</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">{{t:spirals.visits_row_1}}</th><td>{{t:spirals.visits_inf_1}}</td><td>2 (¼), 4 (½), 6 (¼)</td></tr>
+      <tr><th scope="row">{{t:spirals.visits_row_2}}</th><td>{{t:spirals.visits_inf_2}}</td><td>6 (½), 10 (½)</td></tr>
+      <tr><th scope="row">{{t:spirals.visits_row_3}}</th><td>{{t:spirals.visits_inf_3}}</td><td>8 (3/16), 10 (¼), 12 (⅛), 14 (¼), 16 (3/16)</td></tr>
+      <tr><th scope="row">{{t:spirals.visits_row_4}}</th><td>{{t:spirals.visits_inf_4}}</td><td>{{t:spirals.visits_usual_4}}</td></tr>
+      <tr><th scope="row">{{t:spirals.visits_row_5}}</th><td>{{t:spirals.visits_inf_5}}</td><td>18 (¼), 20 (½), 22 (¼)</td></tr>
+    </tbody>
+  </table></div>
+  <p>{{tr:spirals.visits_p2}}</p>
+  <p>{{tr:spirals.visits_p3}}</p>
+</section>
+
 <section id="check" class="end">
   <h2>{{t:spirals.check_heading}}</h2>
   <p>{{t:spirals.check_intro}}</p>
+  <p>{{tr:spirals.check_p2}}</p>
   <ul>
     <li>{{tr:spirals.check_li1}}</li>
     <li>{{tr:spirals.check_li2}}</li>

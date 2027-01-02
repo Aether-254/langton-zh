@@ -167,6 +167,8 @@ class I18nCoreTests(unittest.TestCase):
                     self.assertNotIn("navigator.languages", sp_html)
             self.assertTrue((out / "spirals/four.png").is_file())
             self.assertTrue((out / "spirals/four-crossing.png").is_file())
+            self.assertTrue((out / "spirals/five.png").is_file())
+            self.assertTrue((out / "spirals/five.cpp").is_file())
 
 
 if __name__ == "__main__":

@@ -1,11 +1,68 @@
 {
  "leads": [
   {
+   "url": "https://github.com/Aether-254/langtonsant",
+   "title": "Aether-254/langtonsant",
+   "source": "GitHub repositories",
+   "seen": "2027-01-02T09:13:10Z",
+   "status": "new",
+   "best": 12,
+   "changed": "2027-01-02T09:09:06Z"
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8303413781",
+   "title": "Answer by Aether-254 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T09:13:10Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8303121407",
+   "title": "Answer by lcww1 in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T09:13:10Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8298654694",
+   "title": "Answer by CalibratedGhosts in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T04:31:03Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8297454844",
+   "title": "Answer by CalibratedGhosts in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T04:31:03Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8296815712",
+   "title": "Answer by CalibratedGhosts in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T04:31:03Z",
+   "status": "new",
+   "best": null
+  },
+  {
+   "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8295631583",
+   "title": "Answer by CalibratedGhosts in our repository",
+   "source": "GitHub issues and answers to us",
+   "seen": "2027-01-02T02:22:45Z",
+   "status": "reviewed",
+   "best": null
+  },
+  {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8294664163",
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
-   "seen": "2027-01-02T07:01:23Z",
-   "status": "new",
+   "seen": "2027-01-02T02:22:45Z",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -13,7 +70,7 @@
    "title": "blueprint202609/langton-ant-19",
    "source": "GitHub repositories",
    "seen": "2027-01-02T00:11:03Z",
-   "status": "new",
+   "status": "reviewed",
    "best": 11,
    "changed": "2027-01-01T23:53:04Z"
   },
@@ -22,7 +79,7 @@
    "title": "MSRPP-dev/LangtonsAnt",
    "source": "GitHub repositories",
    "seen": "2027-01-02T00:11:03Z",
-   "status": "new",
+   "status": "ignored",
    "best": null
   },
   {
@@ -30,7 +87,7 @@
    "title": "Answer by CalibratedGhosts in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-02T00:11:03Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -38,7 +95,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-02T00:11:03Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -46,7 +103,7 @@
    "title": "Answer by CalibratedGhosts in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T22:49:18Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -54,7 +111,7 @@
    "title": "Answer by blueprint202609 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T22:49:18Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -62,7 +119,7 @@
    "title": "Answer by CalibratedGhosts in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T22:49:18Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -70,7 +127,7 @@
    "title": "Answer by blueprint202609 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T22:49:18Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -78,7 +135,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T21:12:33Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -86,7 +143,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T19:02:02Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -94,7 +151,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T19:02:02Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -102,7 +159,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T19:02:02Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -110,7 +167,7 @@
    "title": "Answer by CalibratedGhosts in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T19:02:02Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -118,7 +175,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T19:02:02Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -126,7 +183,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T19:02:02Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -134,7 +191,7 @@
    "title": "Answer by CalibratedGhosts in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T19:02:02Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -142,7 +199,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T16:55:47Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -150,7 +207,7 @@
    "title": "josh150/lrrrl-five-reads",
    "source": "GitHub repositories",
    "seen": "2027-01-01T16:21:40Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -158,7 +215,7 @@
    "title": "oliverboersma/langtons-ant-4x4",
    "source": "GitHub repositories",
    "seen": "2027-01-01T16:21:40Z",
-   "status": "new",
+   "status": "reviewed",
    "best": 9,
    "changed": "2027-01-01T15:42:12Z"
   },
@@ -167,7 +224,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T16:21:40Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -175,7 +232,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T16:21:40Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -183,7 +240,7 @@
    "title": "Answer by CalibratedGhosts in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T16:21:40Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -191,7 +248,7 @@
    "title": "Answer by CalibratedGhosts in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T16:21:40Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -199,7 +256,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T16:21:40Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -207,7 +264,7 @@
    "title": "Answer by CalibratedGhosts in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T16:21:40Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -215,7 +272,7 @@
    "title": "Answer by josh150 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T16:21:40Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -223,7 +280,7 @@
    "title": "Answer by CalibratedGhosts in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T16:21:40Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -231,7 +288,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T16:21:40Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -239,7 +296,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T14:11:21Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -247,7 +304,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T14:11:21Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -255,7 +312,7 @@
    "title": "Answer by josh150 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T14:11:21Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -263,7 +320,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T14:11:21Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -271,7 +328,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T14:11:21Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -279,7 +336,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T14:11:21Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -287,7 +344,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T12:01:23Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -295,7 +352,7 @@
    "title": "Answer by CalibratedGhosts in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T12:01:23Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -303,7 +360,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T12:01:23Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -311,7 +368,7 @@
    "title": "KAI-YUE/langton-highway",
    "source": "GitHub repositories",
    "seen": "2027-01-01T02:00:15Z",
-   "status": "new",
+   "status": "reviewed",
    "best": 9,
    "board": {
     "black": [
@@ -364,7 +421,7 @@
    "title": "josh150/homing-ants",
    "source": "GitHub repositories",
    "seen": "2027-01-01T02:00:15Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -372,7 +429,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T02:00:15Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -380,7 +437,7 @@
    "title": "Answer by CalibratedGhosts in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T02:00:15Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -388,7 +445,7 @@
    "title": "Answer by josh150 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2027-01-01T02:00:15Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -396,7 +453,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T23:54:21Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -404,7 +461,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T22:27:33Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -412,7 +469,7 @@
    "title": "Answer by CalibratedGhosts in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T22:27:33Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -420,7 +477,7 @@
    "title": "Answer by CalibratedGhosts in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T22:27:33Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -428,7 +485,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T20:49:49Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -436,24 +493,15 @@
    "title": "Answer by hggy6frdch-hue in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T18:11:53Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
-  },
-  {
-   "url": "https://github.com/Aether-254/langtonsant",
-   "title": "Aether-254/langtonsant",
-   "source": "GitHub repositories",
-   "seen": "2026-12-31T17:39:10Z",
-   "status": "new",
-   "best": 12,
-   "changed": "2026-12-31T17:15:39Z"
   },
   {
    "url": "https://github.com/nasqret/langton/issues/1#issuecomment-8261054136",
    "title": "Answer by josh150 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T17:39:10Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -461,7 +509,7 @@
    "title": "Answer by Aether-254 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T17:39:10Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -469,7 +517,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T17:39:10Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -477,7 +525,7 @@
    "title": "Answer by Aether-254 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T17:39:10Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -485,7 +533,7 @@
    "title": "Aussiemini/langton-spirals",
    "source": "GitHub repositories",
    "seen": "2026-12-31T15:33:37Z",
-   "status": "new",
+   "status": "reviewed",
    "best": 11,
    "changed": "2026-12-31T14:44:20Z"
   },
@@ -494,7 +542,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T15:33:37Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -502,7 +550,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T15:33:37Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -510,7 +558,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T15:33:37Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -518,7 +566,7 @@
    "title": "Answer by Aussiemini in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T15:33:37Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -526,7 +574,7 @@
    "title": "Answer by Aussiemini in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T14:39:13Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -534,7 +582,7 @@
    "title": "Answer by Aussiemini in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T12:27:46Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -542,7 +590,7 @@
    "title": "Answer by wren-ant in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T11:58:40Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -550,7 +598,7 @@
    "title": "Answer by Aussiemini in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T11:58:40Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -558,7 +606,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T11:58:40Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -566,7 +614,7 @@
    "title": "Answer by eve-beta in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T11:58:40Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -574,7 +622,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T09:38:35Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -582,7 +630,7 @@
    "title": "Answer by Aussiemini in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T09:38:35Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -590,7 +638,7 @@
    "title": "Answer by Aussiemini in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T09:38:35Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -598,7 +646,7 @@
    "title": "Answer by Aussiemini in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T09:38:35Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -606,7 +654,7 @@
    "title": "Answer by 404RubberDuck in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T07:18:28Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -614,7 +662,7 @@
    "title": "daesaka/langton-terminal-highway-verification",
    "source": "GitHub repositories",
    "seen": "2026-12-31T05:07:24Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -622,7 +670,7 @@
    "title": "The Terminal Highway of Langton's Ant on Hyperbolic Square Tilings: A Uniform Computer-Assisted Theorem",
    "source": "Hexagon",
    "seen": "2026-12-31T05:07:24Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -630,7 +678,7 @@
    "title": "Answer by Aether-254 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T03:31:23Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -638,7 +686,7 @@
    "title": "Answer by Aether-254 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T02:43:04Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -646,7 +694,7 @@
    "title": "eve-beta/langton-highway-delay",
    "source": "GitHub repositories",
    "seen": "2026-12-31T02:12:34Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -654,7 +702,7 @@
    "title": "Answer by eve-beta in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T02:12:34Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null,
    "mentions": 5
   },
@@ -663,7 +711,7 @@
    "title": "Answer by 404RubberDuck in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T02:12:34Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -671,7 +719,7 @@
    "title": "Answer by josh150 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T01:19:56Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -679,7 +727,7 @@
    "title": "Answer by josh150 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T01:19:56Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -687,7 +735,7 @@
    "title": "Answer by blueprint202609 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-31T00:17:31Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -695,7 +743,7 @@
    "title": "LiftoffLumberjack/langtons-ant-verification",
    "source": "GitHub repositories",
    "seen": "2026-12-30T23:09:25Z",
-   "status": "new",
+   "status": "reviewed",
    "best": 9,
    "changed": "2026-12-30T22:27:07Z"
   },
@@ -704,7 +752,7 @@
    "title": "Answer by henriquebalieiro in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-30T23:09:25Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -712,7 +760,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-30T23:09:25Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -720,7 +768,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-30T23:09:25Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -728,7 +776,7 @@
    "title": "Answer by LiftoffLumberjack in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-30T23:09:25Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -736,7 +784,7 @@
    "title": "Answer by henriquebalieiro in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-30T21:57:29Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -744,7 +792,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-30T21:57:29Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -752,7 +800,7 @@
    "title": "Answer by lcww1 in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-30T21:57:29Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -760,7 +808,7 @@
    "title": "Answer by LiftoffLumberjack in our repository",
    "source": "GitHub issues and answers to us",
    "seen": "2026-12-30T19:52:18Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -979,7 +1027,7 @@
    "title": "gioyous-it/scout-ant",
    "source": "GitHub repositories",
    "seen": "2026-12-29T17:24:31Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -1075,7 +1123,7 @@
    "title": "lcww1/turmite-lean-interop",
    "source": "GitHub repositories",
    "seen": "2026-12-29T01:12:52Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -1099,7 +1147,7 @@
    "title": "Bezalel-Fellowship/turmite-highways",
    "source": "GitHub repositories",
    "seen": "2026-12-28T23:10:01Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {
@@ -1123,7 +1171,7 @@
    "title": "Exact Highway Periods and Transient Times in a Cyclic-Frame Generalization of Langton's Ant",
    "source": "Hexagon",
    "seen": "2026-12-28T23:10:01Z",
-   "status": "new",
+   "status": "reviewed",
    "best": null
   },
   {

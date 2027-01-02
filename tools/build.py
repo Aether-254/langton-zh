@@ -1194,7 +1194,7 @@ def write(out, private, locale=None, default_locale=None):
             if f.suffix in (".js", ".css", ".json", ".py", ".txt"):
                 text = f.read_text(encoding="utf-8").replace("'spirals.json'", f"'spirals.json?v={mark}'")
                 (out / "spirals" / f.name).write_text(text, encoding="utf-8")
-            elif f.suffix == ".png":
+            elif f.suffix in (".png", ".cpp"):
                 (out / "spirals" / f.name).write_bytes(f.read_bytes())
     for sub in ("data/boards", "data/certificates", "img", "media"):
         (out / sub).mkdir(parents=True, exist_ok=True)
